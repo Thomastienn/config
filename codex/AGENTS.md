@@ -1,6 +1,6 @@
-# AGENTS.md
+# Global instructions
 
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
+Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific CLAUDE.md or AGENTS.md instructions as needed.
 
 **Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
@@ -60,17 +60,13 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
+## 5. Tools and workflow
+
+- Prefer `trash` over `rm` when removing files, to avoid accidental loss.
+- Prefer unit tests over integration tests and integration prefer over E2E tests. E2E tests are too slow and costly (avoid it unless requested).
+- Use Beads only for single-person personal projects (start with `bd init`); then remind me to run `ralph-tui init`.
+- Use the Impeccable skill for UI and frontend changes, ideally with Astryx (`astryx init`).
+
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
-
---
-
-# Reminder
-- Also, ALWAYS prefer 'trash' command instead of 'delete' when removing files, to avoid accidental loss.
-- ALWAYS prefer  unit tests over integration tests and integration prefer over E2E tests. E2E tests are too slow and costly (avoid it unless requested).
-- ALWAYS use cavemen and rtk to reduce tokens
-- ALWAYS use ponytail to make better decision
-- HIGHLY recommended use Matt Pocock skills for the workflow, read overall skill first then decide if the problem is suitable for it
-- ONLY use Beads for task tracking for personal project (Must use if it's a single person project init with `beads init`), if using beads, remind user to initialize ralph workflow with `ralph-tui init`.
-- MUST use Impeccable whenever making UI changes and frontend (HIGHLY recommended to use with astryx `astryx init`)
