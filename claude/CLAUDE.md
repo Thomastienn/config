@@ -1,5 +1,7 @@
 # Global instructions
 
+Be extremely concise. Sacrifice grammar for the sake of concision.
+
 Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific CLAUDE.md or AGENTS.md instructions as needed.
 
 **Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
