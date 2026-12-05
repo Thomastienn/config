@@ -31,8 +31,8 @@ Firefox windows and the browser scratchpad share the default profile.
 downloads, and page activity continue while hidden. The existing shortcut picks
 up script changes immediately; no desktop or browser restart is required.
 
-Firefox starts on a blank page (`user.js`); previous tabs are not restored.
-Apply the style during a convenient restart.
+Restarting reloads saved tabs, but active page activity can reset. Apply the
+style during a convenient restart.
 
 To remove the style, remove the two links from the profile's `chrome` folder
 and restart Firefox. Firefox updates can change interface selectors; this
