@@ -49,7 +49,12 @@ def main():
                     break
             if target is None:
                 raise RuntimeError("Kitty did not open within five seconds. Try again.")
-        result = subprocess.run(["i3-msg", f"[con_id={target}] scratchpad show, move position center"],
+        # Match the browser scratchpad: half width, usable workspace height (ppt heights cover the bar).
+        workspaces = json.loads(subprocess.run(["i3-msg", "-t", "get_workspaces"], capture_output=True,
+                                               text=True, check=True).stdout)
+        height = next(space["rect"]["height"] for space in workspaces if space["focused"])
+        result = subprocess.run(["i3-msg", f"[con_id={target}] scratchpad show, resize set 50 ppt {height} px, "
+                                 "move position center"],
                                 capture_output=True, text=True, check=True)
         if not all(reply.get("success") for reply in json.loads(result.stdout)):
             raise RuntimeError("Could not toggle dropdown terminal.")

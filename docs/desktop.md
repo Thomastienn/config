@@ -183,15 +183,15 @@ For isolated setup/theme checks, copy the repository into the temporary director
 as well as using an isolated home. Its `themes/.generated` link belongs to that
 checkout; repointing the live checkout at temporary state can break the next login.
 
-## ChatGPT context shortcuts
+## Browser paste shortcuts
 
 The Firefox toggle normalizes a redundant outer tabbed/stacked workspace when
 its only child is another tabbed/stacked container. This avoids an i3 4.23 gap
 rendering bug that resizes background windows on floating focus changes; inner
 tabs, stacks, splits, and configured gaps remain intact.
 
-Keep a signed-in ChatGPT chat open in the Firefox scratchpad (`Super+G`). These
-shortcuts capture context before showing Firefox and paste into the current draft:
+These shortcuts capture context, show the Firefox scratchpad (`Super+G`), and
+paste into whatever field the current page has focused:
 
 | Shortcut | Context |
 | --- | --- |
@@ -199,34 +199,10 @@ shortcuts capture context before showing Firefox and paste into the current draf
 | `Super+Shift+G` | Screenshot of a region you select |
 | `Super+Alt+G` | Screenshot of the monitor containing the pointer |
 
-Type your question directly in ChatGPT afterward, then send it yourself. Existing
-draft text and attachments are preserved. `Super+G` still only toggles Firefox.
-Find these bindings by searching “ChatGPT” in `Super+F1`.
-
-`./setup.sh apply` installs the accessibility dependencies and enables desktop
-accessibility. On an existing machine with those packages installed, use
-`./setup.sh apply --configs-only`, then reload i3's configuration. Firefox uses
-your regular profile; sign-in stays local and is not copied by setup. No browser
-extension or API key is needed.
-
-Capture is on demand. Screenshots become image attachments rather than OCR text;
-attaching them uploads them to ChatGPT. Selected text is appended with a blank
-line separating it from an existing draft. Cancelling region selection changes
-neither the clipboard nor the browser. Successful captures replace the clipboard;
-normal CopyQ history behavior still applies.
-
-The helper verifies a ChatGPT page and a unique editable multiline prompt through
-Linux accessibility before pasting. If Firefox shows another website, login,
-multiple editable message fields, or an inaccessible prompt, it reports an error
-and leaves the captured context on the clipboard for manual pasting. It does not
-change tabs, start a new conversation, or submit a message. If accessibility is
-unavailable, check the desktop accessibility setting and reopen Firefox when
-convenient. ChatGPT website changes can require updating the prompt locator.
-
-Root GUI apps such as `pkexec gufw` can point the X `AT_SPI_BUS` property at
-root's accessibility bus. The helper always asks the session D-Bus for the
-correct bus and restores the property. Firefox opened while it was wrong has no
-accessibility until restarted.
+Nothing is submitted. Cancelling region selection changes neither the clipboard
+nor the browser. Successful captures replace the clipboard, so if the page has no
+focused field you can paste manually. Find these bindings by searching “Browser”
+in `Super+F1`.
 
 ## Screenshot text
 

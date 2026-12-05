@@ -148,12 +148,12 @@ bindsym $mod+grave exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scr
 bindsym $mod+g exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/dropdown-browser.py
 # shortcut: Toggle Live Captions at bottom center
 bindsym $mod+Ctrl+c exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/live-captions.py
-# shortcut: ChatGPT: insert selected text
-bindsym --release $mod+Ctrl+g exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/chatgpt-context.py selection
-# shortcut: ChatGPT: attach a selected screen region
-bindsym --release $mod+Shift+g exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/chatgpt-context.py region
-# shortcut: ChatGPT: attach the screen containing the pointer
-bindsym --release $mod+Mod1+g exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/chatgpt-context.py screen
+# shortcut: Browser: paste selected text
+bindsym --release $mod+Ctrl+g exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/browser-context.py selection
+# shortcut: Browser: paste a selected screen region
+bindsym --release $mod+Shift+g exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/browser-context.py region
+# shortcut: Browser: paste the screen containing the pointer
+bindsym --release $mod+Mod1+g exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/browser-context.py screen
 # shortcut: Open project in main tmux
 bindsym $mod+p exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/project-launcher.py
 # shortcut: Find folder in Nemo
@@ -434,7 +434,7 @@ for_window [class="Brave-browser"] border pixel 2
 # Floating windows
 for_window [class="^quick-tools$"] floating enable, resize set 80 ppt 75 ppt, move position center
 for_window [class="(?i)^copyq$"] floating enable, resize set 640 px 480 px, move position center
-for_window [class="^task-dropdown$"] floating enable, resize set 80 ppt 50 ppt, move position center, move scratchpad
+for_window [class="^task-dropdown$"] floating enable, move scratchpad
 for_window [class="Pavucontrol"] floating enable
 for_window [class="Lxappearance"] floating enable
 for_window [window_role="pop-up"] floating enable
