@@ -1,0 +1,9 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "notifications": true,
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.gemini/antigravity-cli/statusline-command.sh",
+    "enabled": true
+  }
+}

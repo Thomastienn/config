@@ -1,0 +1,25 @@
+{
+  "rtk-rewrite": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/thomas_config/agy/hooks/rtk-rewrite.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "desktop-notify": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bash ~/thomas_config/agy/hooks/notify.sh",
+        "timeout": 5
+      }
+    ]
+  }
+}

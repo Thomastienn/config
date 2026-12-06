@@ -17,6 +17,7 @@ import sys
 import tools
 import power
 import graphics
+import agy
 import claude
 import codex
 import hermes
@@ -113,7 +114,7 @@ def link(source, target, apply=True):
 def configured_links():
     yield REPO, HOME / "thomas_config"
     for source, target in json.loads((ROOT / "links.json").read_text()).items():
-        if not choices()["extras"] and source.startswith(("claude/", "codex/", "hermes/", "opencode/")):
+        if not choices()["extras"] and source.startswith(("agy/", "claude/", "codex/", "hermes/", "opencode/")):
             continue
         yield REPO / source, HOME / target
     if choices()["extras"] and (RALPH / "bin").is_dir():
@@ -178,6 +179,7 @@ def apply_links():
         directory.chmod(0o700)
     print(f"Applied {len(changes)} links. Existing conflicts backed up under {BACKUP}.")
     if choices()["extras"]:
+        agy.configuration(HOME, backup)
         codex.configuration(HOME, backup)
         hermes.configuration(HOME, backup)
         opencode.configuration(HOME, backup)
@@ -328,7 +330,7 @@ def packages(extras):
 def check():
     gaps = power.check() + zram.check()
     if choices()["extras"]:
-        gaps += codex.configuration(HOME) + hermes.configuration(HOME) + opencode.configuration(HOME)
+        gaps += agy.configuration(HOME) + codex.configuration(HOME) + hermes.configuration(HOME) + opencode.configuration(HOME)
     gaps += theme.check() + theme.bridge(check=True)
     for source, target in [*configured_links(), *firefox_links()]:
         gaps.extend("link: " + path for path in link(source, target, apply=False))
@@ -469,6 +471,7 @@ def main():
     if args.command == "apply":
         login_tracking.install(run)
         if choices()["extras"] and not args.configs_only:
+            agy.install(HOME, CACHE, run)
             codex.install(HOME, run)
             claude.install(HOME, CACHE, run)
         power.install(run)

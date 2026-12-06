@@ -45,8 +45,8 @@ def install(home, cache, run):
     blender_mcp(home, cache, command, spec["mcp"]["blender"], run)
 
 
-def blender_mcp(home, cache, command, spec, run):
-    """Official Blender Lab MCP: add-on built into Flathub Blender, server registered for Claude Code."""
+def ensure_blender_addon(home, cache, spec, run):
+    """Build and install the pinned Blender Lab MCP add-on into Flathub Blender."""
     blender = next((path for path in (Path("/var/lib/flatpak/exports/bin/org.blender.Blender"),
                                       home / ".local/share/flatpak/exports/bin/org.blender.Blender")
                     if path.exists()), None)
@@ -65,6 +65,12 @@ def blender_mcp(home, cache, command, spec, run):
         run([blender, "--command", "extension", "install-file", "-r", "user_default", "-e", package])
         marker.parent.mkdir(parents=True, exist_ok=True)
         marker.write_text(spec["rev"])
+    return blender
+
+
+def blender_mcp(home, cache, command, spec, run):
+    """Official Blender Lab MCP: add-on built into Flathub Blender, server registered for Claude Code."""
+    blender = ensure_blender_addon(home, cache, spec, run)
 
     server = f"git+{spec['url']}@{spec['rev']}#subdirectory=mcp"
     current = subprocess.run([command, "mcp", "get", "blender"], capture_output=True, text=True)
