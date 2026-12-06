@@ -143,7 +143,10 @@
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5-5": {
-      "autoCompactWindow": "auto"
+      "autoCompactWindow": 170000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 300000
     }
   },
   "autoMemoryEnabled": false,
@@ -183,5 +186,6 @@
       "**Org-specific CLIs**: None configured — personal/hobby tooling observed (bd, npx, trash, astryx, agent-browser, sqlite3) are routine dev CLIs, not org-specific"
     ]
   },
-  "hasCompletedOnboarding": true
+  "hasCompletedOnboarding": true,
+  "skipWorkflowUsageWarning": true
 }
