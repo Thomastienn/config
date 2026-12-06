@@ -264,6 +264,12 @@ runs only while the panel is open and resets an unresponsive Eww process; Close 
 timeouts, locking, and passive click detection. The existing Eww links and
 generated i3 configuration carry these changes.
 
+**Controls → Conky** stops or restarts all desktop Conky panels. While off, the
+flag `~/.local/state/thomas-config/conky-off` keeps i3 reloads and later logins
+from starting them; switch the tile back on (or delete the file and run
+`~/thomas_config/conky/run.sh`) to restore them. The tile is disabled while
+Battery Saver is on.
+
 ## Polybar timer
 
 Open Eww Quick Settings by clicking the clock or status area, then choose

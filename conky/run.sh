@@ -13,6 +13,8 @@ exec 9>"$runtime/conky-start.lock"
 flock 9
 /usr/bin/python3 "$directory/../scripts/battery-mode.py" conky-stop
 [[ -f $runtime/thomas-battery-mode/active ]] && exit 0
+# Quick Settings "Conky" toggle; persists across reboots until switched back on.
+[[ -f ${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/conky-off ]] && exit 0
 
 source "$directory/../theme.sh"
 TEMP_DIR="$runtime/thomas-conky"

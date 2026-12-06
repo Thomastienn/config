@@ -6,6 +6,7 @@ DIR=$(dirname "$(readlink -f "$0")")
 # Polybar/i3 don't read bashrc, so eww's build dir may not be on PATH.
 EWW=("$(command -v eww || echo "$HOME/eww/target/release/eww")" -c "$DIR/..")
 PB=$HOME/thomas_config/polybar/shapes/scripts
+CONKY_OFF=${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/conky-off
 source "$HOME/thomas_config/scripts/backlight.sh"
 
 # Do not let the daemon inherit the lock held by its launcher.
@@ -41,7 +42,7 @@ raise_flyout() {
 }
 
 status() {
-    local vol vol_muted mic_muted bright engine kbd hz wifi gpu media playing battery
+    local vol vol_muted mic_muted bright engine kbd hz wifi gpu media playing battery conky
     vol=$(pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | grep -oP '\d+(?=%)' | head -1)
     pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | grep -q yes && vol_muted=true || vol_muted=false
     pactl get-source-mute @DEFAULT_SOURCE@ 2>/dev/null | grep -q yes && mic_muted=true || mic_muted=false
@@ -56,9 +57,10 @@ status() {
     [ "$(playerctl status 2>/dev/null)" = Playing ] && playing=true || playing=false
     battery=$(/usr/bin/python3 "$HOME/thomas_config/scripts/battery-mode.py" status 2>/dev/null) ||
         battery='{"enabled":false,"available":false,"detail":"Unavailable","issues":[]}'
-    printf '{"vol":%s,"vol_muted":%s,"mic_muted":%s,"bright":%s,"kbd":%s,"hz":%s,"wifi":%s,"gpu":%s,"media":%s,"playing":%s,"battery":%s}\n' \
+    [[ -f $CONKY_OFF ]] && conky=false || conky=true
+    printf '{"vol":%s,"vol_muted":%s,"mic_muted":%s,"bright":%s,"kbd":%s,"hz":%s,"wifi":%s,"gpu":%s,"media":%s,"playing":%s,"battery":%s,"conky":%s}\n' \
         "$(num "$vol")" "$vol_muted" "$mic_muted" "$(num "$bright")" "$(json_str "$kbd")" "$(num "$hz")" \
-        "$(json_str "$wifi")" "$(json_str "${gpu^}")" "$(json_str "$media")" "$playing" "$battery"
+        "$(json_str "$wifi")" "$(json_str "${gpu^}")" "$(json_str "$media")" "$playing" "$battery" "$conky"
 }
 
 close() {
@@ -110,6 +112,11 @@ case $1 in
     kbd) "$PB/keyboard-switch.sh" >/dev/null 2>&1 ;;
     hz) "$PB/toggle-refresh-rate.sh" >/dev/null 2>&1 ;;
     battery) /usr/bin/python3 "$HOME/thomas_config/scripts/battery-mode.py" toggle >/dev/null ;;
+    # The launcher stops all panels, then starts them only when the flag is absent.
+    conky)
+        mkdir -p "${CONKY_OFF%/*}" || exit 1
+        if [[ -f $CONKY_OFF ]]; then rm -f "$CONKY_OFF"; else : > "$CONKY_OFF"; fi || exit 1
+        setsid -f "$HOME/thomas_config/conky/run.sh" >/dev/null 2>&1 ;;
     wifi) close; setsid -f kitty -e nmtui >/dev/null 2>&1 9>&- ;;
     timer) close; setsid -f /usr/bin/python3 "$HOME/thomas_config/scripts/polybar-timer.py" menu >/dev/null 2>&1 9>&- ;;
     apps-search) setsid -f /usr/bin/python3 "$HOME/thomas_config/scripts/desktop-controls.py" pick-app >/dev/null 2>&1 ;;
@@ -120,5 +127,5 @@ case $1 in
     bright) b=$(num "${2%.*}"); "${backlight[@]}" -q s "$(( b < 5 ? 5 : b ))%" ;;
     prev|next) playerctl "$1" ;;
     play) playerctl play-pause ;;
-    *) echo "usage: $0 status|toggle|controls|close|page N|mic|kbd|hz|battery|wifi|timer|apps-search|updates|vol N|mute|bright N|prev|play|next" >&2; exit 1 ;;
+    *) echo "usage: $0 status|toggle|controls|close|page N|mic|kbd|hz|battery|conky|wifi|timer|apps-search|updates|vol N|mute|bright N|prev|play|next" >&2; exit 1 ;;
 esac

@@ -10,7 +10,7 @@
   "/usr/bin/python3 $HOME/thomas_config/scripts/desktop-controls.py status")
 
 (defpoll qs :interval "1s"
-  :initial '{"vol":0,"vol_muted":false,"mic_muted":false,"bright":0,"kbd":"--","hz":0,"wifi":"","gpu":"","media":"","playing":false,"battery":{"enabled":false,"available":false,"detail":"Loading…"}}'
+  :initial '{"vol":0,"vol_muted":false,"mic_muted":false,"bright":0,"kbd":"--","hz":0,"wifi":"","gpu":"","media":"","playing":false,"battery":{"enabled":false,"available":false,"detail":"Loading…"},"conky":true}'
   "$HOME/thomas_config/eww/scripts/qs.sh status")
 
 (defpoll theme_event :interval "600s" :initial ""
@@ -156,7 +156,15 @@
               :cmd "${desktop_cmd} login-tracking")
         (tile :icon "󰔛" :text "Timer" :detail "Stopwatch too" :on false
               :tooltip "Start a countdown or stopwatch. Active timers appear beside the clock."
-              :cmd "${qs_cmd} timer")))))
+              :cmd "${qs_cmd} timer"))
+      (box :spacing 10 :space-evenly true
+        ;; Battery Saver owns the panels while on and restores only those it stopped.
+        (tile :icon "󰕮" :text "Conky" :detail {qs.battery.enabled ? "Battery Saver" : (qs.conky ? "On" : "Off")}
+              :tooltip "Show or hide all desktop Conky panels. Stays off after reboot until switched back on."
+              :on {qs.conky && !qs.battery.enabled} :active {!qs.battery.enabled} :timeout "30s"
+              :cmd "${qs_cmd} conky")
+        (box)
+        (box)))))
 
 (defwidget flyout []
   (box :class "qs-panel" :orientation "v" :space-evenly false :spacing 20
