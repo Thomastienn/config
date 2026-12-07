@@ -45,6 +45,8 @@ picom=$HOME/.local/bin/picom
 while true; do
     config="$directory/picom.conf"
     [[ -f $runtime/thomas-battery-mode/active ]] && config="$directory/battery.conf"
+    # Clean mode (scripts/clean-mode.sh) borrows the same effect-free profile.
+    [[ -e ${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/clean-mode ]] && config="$directory/battery.conf"
     "$picom" --config "$config" &
     child=$!
     wait "$child"

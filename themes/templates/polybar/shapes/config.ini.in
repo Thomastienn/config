@@ -313,3 +313,57 @@ compositing-border = over
 pseudo-transparency = false
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
+
+;; Clean mode bar (scripts/clean-mode.sh): plain text for screen sharing.
+;; launch.sh starts this bar instead of bar/main while clean mode is on.
+
+[bar/clean]
+width = 100%
+height = 28
+background = {{colors.background}}
+foreground = {{colors.text}}
+font-0 = "DejaVu Sans Mono:pixelsize=13;3"
+line-size = 2
+padding = 2
+module-margin = 2
+modules-left = clean-workspaces
+modules-right = clean-network clean-battery clean-date
+enable-ipc = true
+
+[module/clean-workspaces]
+type = internal/xworkspaces
+pin-workspaces = true
+label-active = %name%
+label-active-foreground = {{colors.text}}
+label-active-underline = {{colors.text}}
+label-active-padding = 1
+label-occupied = %name%
+label-occupied-foreground = {{colors.muted}}
+label-occupied-padding = 1
+label-urgent = %name%
+label-urgent-foreground = {{colors.text}}
+label-urgent-padding = 1
+label-empty =
+
+[module/clean-network]
+type = internal/network
+interface-type = wireless
+interval = 5
+label-connected = %essid%
+label-disconnected = offline
+
+[module/clean-battery]
+type = internal/battery
+battery = ${env:THOMAS_BATTERY:BAT0}
+adapter = ${env:THOMAS_ADAPTER:ADP0}
+label-charging = %percentage%% charging
+label-discharging = %percentage%%
+label-full = 100%
+
+; Click the clock for Quick Settings, as on the main bar.
+[module/clean-date]
+type = internal/date
+interval = 30
+time = %I:%M %p
+format = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}<label>%{A}"
+label = %time%

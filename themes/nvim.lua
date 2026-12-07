@@ -65,6 +65,16 @@ return {
     end,
   },
   {
+    -- Clean mode (scripts/clean-mode.sh) drops the name banner from the dashboard.
+    "folke/snacks.nvim",
+    opts = function(_, opts)
+      local state = vim.env.XDG_STATE_HOME or vim.env.HOME .. "/.local/state"
+      if vim.uv.fs_stat(state .. "/thomas-config/clean-mode") then
+        opts.dashboard = vim.tbl_deep_extend("force", opts.dashboard or {}, { preset = { header = "" } })
+      end
+    end,
+  },
+  {
     "AstroNvim/astroui",
     opts = function(_, opts)
       local data = read()

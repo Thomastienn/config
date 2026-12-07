@@ -153,6 +153,32 @@ xterm*|rxvt*)
     ;;
 esac
 
+# Clean mode (scripts/clean-mode.sh): plain prompt, ls without icons, no ble.sh marks.
+# Checked before every prompt so open shells follow the toggle.
+clean_mode_file=${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/clean-mode
+clean_mode_shown=0
+eza_icons=--icons
+clean_mode_check() {
+    local on=0
+    [[ -e $clean_mode_file ]] && on=1
+    ((on == clean_mode_shown)) && return
+    clean_mode_shown=$on
+    if ((on)); then
+        prompt_fancy=$PS1
+        PS1='\w$(__git_ps1 " (%s)" 2>/dev/null) \$ '
+        eza_icons=
+        if [[ ${BLE_VERSION-} ]]; then
+            clean_mode_marks=$(bleopt exec_errexit_mark exec_elapsed_mark exec_exit_mark)
+            bleopt exec_errexit_mark= exec_elapsed_mark= exec_exit_mark=
+        fi
+    else
+        PS1=$prompt_fancy
+        eza_icons=--icons
+        [[ ${clean_mode_marks-} ]] && eval "$clean_mode_marks"
+    fi
+}
+PROMPT_COMMAND="clean_mode_check; $PROMPT_COMMAND"
+
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
@@ -169,9 +195,9 @@ fi
 #export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 # Enhanced ls aliases with colors and icons
-alias ls='eza --color=auto --icons'
+alias ls='eza --color=auto $eza_icons'
 alias ll='ls -alF --group-directories-first'
-alias la='eza -la --icons --color=auto'
+alias la='eza -la $eza_icons --color=auto'
 alias l='ls -CF --group-directories-first'
 alias lt='ls -alFtr'  # Sort by time, newest last
 alias lh='ls -alFh'   # Human readable sizes
@@ -345,8 +371,8 @@ else
     GREETING="Good Night, Thomas"
 fi
 
-# Neovim terminals set $NVIM; keep the banner to real shells.
-if [ -z "$NVIM" ]; then
+# Neovim terminals set $NVIM; keep the banner to real shells. Clean mode hides it too.
+if [ -z "$NVIM" ] && [ ! -e "$clean_mode_file" ]; then
     echo
     echo -e "  ${THEME_COLOR3}${THEME_BOLD}${GREETING}${THEME_RESET}"
     echo

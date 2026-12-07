@@ -29,7 +29,9 @@ if pgrep -x polybar >/dev/null 2>&1; then
     sleep 0.2
 fi
 
-# Launch polybar
-polybar -q main -c "$DIR/config.ini" &
+# Launch polybar; clean mode (scripts/clean-mode.sh) swaps in the plain bar
+bar=main
+[[ -e ${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/clean-mode ]] && bar=clean
+polybar -q "$bar" -c "$DIR/config.ini" &
 
 disown

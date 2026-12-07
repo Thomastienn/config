@@ -241,6 +241,28 @@ keep `border pixel` in `themes/templates/i3/config.in` equal to `WIDTH` in
 `themes/templates/picom/shaders/`, and each `client.*` title border equal to its
 background. Stacked containers keep flat titles.
 
+## Clean mode for screen sharing
+
+`Super+Shift+I`, `clean-mode` or the Eww **Clean mode** tile toggles a plain look
+for interviews and screen shares; `clean-mode on|off|status` also work. While it is on:
+
+- i3 has no gaps and flat grey frames and tabs (`i3/clean-mode.conf`). Picom runs the
+  effect-free Battery Saver profile: no shaders, corners, blur, shadows or fades.
+- Polybar shows a plain text bar: workspaces, Wi-Fi, battery, clock. Click the clock
+  for Quick Settings, which turn flat, square and icon-free.
+- Conky panels hide. The Conky tile reads "Clean mode"; its own On/Off choice returns
+  when clean mode ends.
+- Kitty uses a solid background and DejaVu Sans Mono (`kitty/clean-mode.py`).
+- tmux shows only ` 1 nvim  2 bash `, without the session badge or glyphs.
+- The prompt is `~/project (main) $`, `ls`/`la` drop icons, ble.sh hides its
+  exit and run-time marks, and new shells skip the greeting banner.
+- Neovim's dashboard has no name banner (new Neovim sessions only).
+
+Everything open switches immediately (shells at their next prompt). The state is
+`~/.local/state/thomas-config/clean-mode`, a link to the i3 overrides that the i3 config
+includes, so it survives a reboot until toggled off. The wallpaper and notifications
+are unchanged; turn on Do not disturb separately.
+
 ## Polybar and Eww Quick Settings
 
 Polybar is one line across the screen. The window title is the coloured plate at

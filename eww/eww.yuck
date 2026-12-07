@@ -10,7 +10,7 @@
   "/usr/bin/python3 $HOME/thomas_config/scripts/desktop-controls.py status")
 
 (defpoll qs :interval "1s"
-  :initial '{"vol":0,"vol_muted":false,"mic_muted":false,"bright":0,"kbd":"--","hz":0,"wifi":"","gpu":"","media":"","playing":false,"battery":{"enabled":false,"available":false,"detail":"Loading…"},"conky":true}'
+  :initial '{"vol":0,"vol_muted":false,"mic_muted":false,"bright":0,"kbd":"--","hz":0,"wifi":"","gpu":"","media":"","playing":false,"battery":{"enabled":false,"available":false,"detail":"Loading…"},"conky":true,"clean":false}'
   "$HOME/thomas_config/eww/scripts/qs.sh status")
 
 (defpoll theme_event :interval "600s" :initial ""
@@ -26,7 +26,7 @@
     (button :class "tile ${on ? (tone ?: 'on') : ''}" :timeout {timeout ?: "10s"} :active {active ?: true}
             :tooltip {tooltip ?: "${text}: ${detail}"} :onclick cmd
       (box :orientation "v" :space-evenly false :spacing 8
-        (label :class "tile-icon" :xalign 0 :text icon)
+        (label :class "tile-icon" :xalign 0 :visible {!qs.clean} :text icon)
         (box :orientation "v" :space-evenly false :spacing 2
           (label :class "tile-text" :xalign 0 :text text)
           (label :class "tile-detail" :xalign 0 :limit-width 15 :text detail))))
@@ -159,15 +159,19 @@
               :cmd "${qs_cmd} timer"))
       (box :spacing 10 :space-evenly true
         ;; Battery Saver owns the panels while on and restores only those it stopped.
-        (tile :icon "󰕮" :text "Conky" :detail {qs.battery.enabled ? "Battery Saver" : (qs.conky ? "On" : "Off")}
+        ;; Clean mode hides them too; the Conky choice returns when it turns off.
+        (tile :icon "󰕮" :text "Conky"
+              :detail {qs.battery.enabled ? "Battery Saver" : (qs.clean ? "Clean mode" : (qs.conky ? "On" : "Off"))}
               :tooltip "Show or hide all desktop Conky panels. Stays off after reboot until switched back on."
-              :on {qs.conky && !qs.battery.enabled} :active {!qs.battery.enabled} :timeout "30s"
+              :on {qs.conky && !qs.battery.enabled && !qs.clean} :active {!qs.battery.enabled && !qs.clean} :timeout "30s"
               :cmd "${qs_cmd} conky")
-        (box)
+        (tile :icon "󰃢" :text "Clean mode" :tone "mode" :detail {qs.clean ? "On" : "Off"}
+              :tooltip "Plain look for screen sharing: windows, Polybar, this panel, terminal, tmux and prompt. Hides Conky. Super+Shift+I."
+              :on {qs.clean} :timeout "30s" :cmd "${qs_cmd} clean")
         (box)))))
 
 (defwidget flyout []
-  (box :class "qs-panel" :orientation "v" :space-evenly false :spacing 20
+  (box :class "qs-panel ${qs.clean ? 'clean' : ''}" :orientation "v" :space-evenly false :spacing 20
     (box :class "header" :space-evenly false :spacing 16
       ;; Same two-tone tile as the bar clock that opens this panel.
       (box :class "clock" :space-evenly false :valign "center"

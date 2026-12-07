@@ -136,3 +136,4 @@ ninja-build
 nim
 uthash-dev
 fonts-lato
+fonts-dejavu-core

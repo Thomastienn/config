@@ -168,6 +168,17 @@ setw -g clock-mode-colour "$line"
 setw -g clock-mode-style 12
 
 # ----------------------------------------------------------------
+# CLEAN MODE (scripts/clean-mode.sh): plain window list, no session badge or glyphs
+# ----------------------------------------------------------------
+if-shell '[ -e "${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/clean-mode" ]' {
+    set -g status-left ""
+    set -g status-right ""
+    setw -g window-status-separator ""
+    setw -g window-status-format " #I #W "
+    setw -g window-status-current-format "#[bold] #I #W #[default]"
+}
+
+# ----------------------------------------------------------------
 # PLUGIN CONFIGURATION (Commented out but ready to use)
 # ----------------------------------------------------------------
 # List of plugins

@@ -167,6 +167,20 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 .device.selected label { color: $mint; }
 
+// Clean mode (scripts/clean-mode.sh): flat and neutral for screen sharing; tiles also drop their icons.
+.qs-panel.clean {
+  background-color: $ink;
+  border-radius: 0;
+  &, * { font-family: "DejaVu Sans Mono"; }
+  * { border-radius: 0; transition: none; }
+  .clock-time, .clock-half { background-image: none; background-color: transparent; color: $fg; padding: 8px 4px; }
+  .tile.on, .tile.mode, .media-play, .fat highlight, .stop.here .stop-dot { background-color: $surface-hi; }
+  .tile.on label, .tile.mode label, .media-play label, .fat-icon.lit label, .fat-value.lit { color: $fg; }
+  .section-label, .stop.here .stop-name, .device.selected label, .event, .footer-btn label { color: $fg; }
+  .stop-dot { border-color: $dim; }
+  .line { background-image: none; }
+}
+
 button:focus, scale:focus { outline: 2px solid $lavender; outline-offset: -2px; }
 button:disabled { opacity: 0.5; }
 scrollbar { padding-left: 4px; }

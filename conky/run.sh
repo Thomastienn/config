@@ -15,6 +15,8 @@ flock 9
 [[ -f $runtime/thomas-battery-mode/active ]] && exit 0
 # Quick Settings "Conky" toggle; persists across reboots until switched back on.
 [[ -f ${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/conky-off ]] && exit 0
+# Clean mode (scripts/clean-mode.sh) hides the panels without touching that toggle.
+[[ -e ${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/clean-mode ]] && exit 0
 
 source "$directory/../theme.sh"
 TEMP_DIR="$runtime/thomas-conky"

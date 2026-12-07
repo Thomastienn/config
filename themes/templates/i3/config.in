@@ -154,6 +154,8 @@ bindsym --release $mod+Ctrl+g exec --no-startup-id /usr/bin/python3 $HOME/thomas
 bindsym --release $mod+Shift+g exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/browser-context.py region
 # shortcut: Browser: paste the screen containing the pointer
 bindsym --release $mod+Mod1+g exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/browser-context.py screen
+# shortcut: Toggle clean mode for screen sharing
+bindsym $mod+Shift+i exec --no-startup-id $HOME/thomas_config/scripts/clean-mode.sh
 # shortcut: Open project in main tmux
 bindsym $mod+p exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/project-launcher.py
 # shortcut: Find folder in Nemo
@@ -439,3 +441,6 @@ for_window [class="Pavucontrol"] floating enable
 for_window [class="Lxappearance"] floating enable
 for_window [window_role="pop-up"] floating enable
 for_window [window_role="task_dialog"] floating enable
+
+# Clean mode (scripts/clean-mode.sh): this path exists only while it is on.
+include ${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/clean-mode
