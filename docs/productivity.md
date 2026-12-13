@@ -156,7 +156,7 @@ can still prevent restoration; the GPIO method is specific to calibrated hardwar
 
 ## PDF contents
 
-`Super+Ctrl+P` still opens document filenames. **Ctrl+Tab** switches to PDF contents
+`Super+Ctrl+P` still opens files by name: documents, HTML and video. **Ctrl+Tab** switches to PDF contents
 and back, keeping your query. Enter search words, then select a matching PDF.
 Submitting text that matches no filename also switches to the content query.
 Escape from results returns to the query; Escape from the query closes search.

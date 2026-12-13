@@ -12,6 +12,7 @@ import sys
 DOCUMENT_EXTENSIONS = {
     ".pdf", ".doc", ".docx", ".odt", ".rtf", ".txt", ".md", ".rst", ".org",
     ".typ", ".tex", ".ppt", ".pptx", ".odp", ".xls", ".xlsx", ".ods", ".csv",
+    ".html", ".htm", ".mp4", ".mkv", ".webm", ".mov", ".avi", ".m4v",
 }
 
 
@@ -22,26 +23,26 @@ def scan_command(documents=False):
 
 def scan_folders(documents=False):
     excluded = {"node_modules", "target", "venv", "__pycache__", "build", "dist"}
-    pending = deque([Path(".")])
+    pending = deque([""])
     if not documents:
         print("~/")
     while pending:
         parent = pending.popleft()
         try:
-            with os.scandir(parent) as entries:
+            with os.scandir(parent or ".") as entries:
                 for entry in entries:
-                    path = parent / entry.name
+                    path = f"{parent}/{entry.name}" if parent else entry.name
                     # ponytail: one path per menu line; encode labels if newline names are needed.
-                    if entry.name.startswith(".") or entry.name in excluded or "\n" in entry.name or path == Path("go/pkg"):
+                    if entry.name.startswith(".") or entry.name in excluded or "\n" in entry.name or path == "go/pkg":
                         continue
                     try:
                         if entry.is_dir():
                             if not documents:
-                                print("~/" + str(path))
+                                print("~/" + path)
                             if not entry.is_symlink():
                                 pending.append(path)
-                        elif documents and path.suffix.lower() in DOCUMENT_EXTENSIONS and entry.is_file():
-                            print("~/" + str(path))
+                        elif documents and os.path.splitext(entry.name)[1].lower() in DOCUMENT_EXTENSIONS and entry.is_file():
+                            print("~/" + path)
                     except OSError:
                         continue
         except OSError:
