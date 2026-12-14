@@ -22,6 +22,7 @@
   "claude/keybindings.json": ".claude/keybindings.json",
   "claude/settings.json": ".claude/settings.json",
   "claude/themes/desktop.json": ".claude/themes/desktop.json",
+  "claude/kitty-images": ".claude/skills/kitty-images",
   "opencode/themes/desktop.json": ".config/opencode/themes/desktop.json",
   "hermes/SOUL.md": ".hermes/SOUL.md",
   "XResource/Xresources": ".Xresources",
