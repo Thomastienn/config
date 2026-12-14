@@ -6,7 +6,7 @@
 (defvar qs_page 0)
 (defvar afk_cmd "/usr/bin/python3 $HOME/thomas_config/scripts/afk.py")
 (defvar listen_cmd "/usr/bin/python3 $HOME/thomas_config/scripts/listen.py")
-;; Pushed by listen.py while it works on an answer.
+;; Pushed by listen.py and translate.py while they work on an answer.
 (defvar ask '{"title":"","body":"","clean":false}')
 (defpoll desktop :interval "1s"
   :initial '{"outputs":[],"inputs":[],"audio_available":false,"audio_error":"Loading audio…","afk":false,"dnd":false,"dnd_available":false,"apps":[],"apps_available":false,"apps_editable":false,"apps_error":"Loading apps…","allowed_count":0,"notifications":[],"history_available":false,"login_tracking":{"available":false,"enabled":false,"setup":false}}'
@@ -213,7 +213,7 @@
   :windowtype "dialog"
   (flyout))
 
-;; Answer from Listen mode. It takes the flyout's place and never takes keyboard focus.
+;; Answer from Listen mode or a translation. It takes the flyout's place and never takes keyboard focus.
 (defwidget answer []
   (box :class "qs-panel ${ask.clean ? 'clean' : ''}" :orientation "v" :space-evenly false :spacing 12
     (box :space-evenly false :spacing 16

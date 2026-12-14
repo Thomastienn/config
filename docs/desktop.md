@@ -332,6 +332,21 @@ selected in Handy is tried. `./setup.sh apply` installs Handy and the Parakeet m
 (700 MB); Claude Code comes with the optional AI tools and needs
 a sign-in. Recorder errors: `journalctl --user -u thomas-listen`.
 
+## Translate highlighted text
+
+Highlight text in any app and press `Super+Shift+T`. Claude translates it to Vietnamese
+and shows the result at the top right in two to three seconds, without taking focus or
+changing the clipboard. `Super+Escape` closes it. It shares the panel with Listen mode, so
+the newer request replaces a running one. The limit is 1500 characters.
+
+Claude also gets a screenshot of the active window. That shows who is speaking to whom and
+what the topic is, which decides Vietnamese pronouns and technical terms. Everything visible
+in that window goes to Anthropic, so do not use it with passwords or private data on screen.
+Claude runs without tools, as Sonnet with low effort. `LANGUAGE` and `MODEL` at the top of
+`scripts/translate.py` change the target language and the model.
+
+Dragging with the mouse in tmux counts as highlighting. Claude Code must be installed and signed in.
+
 ## Polybar timer
 
 Open Eww Quick Settings by clicking the clock or status area, then choose

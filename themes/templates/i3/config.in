@@ -160,6 +160,8 @@ bindsym $mod+Shift+i exec --no-startup-id $HOME/thomas_config/scripts/clean-mode
 bindsym $mod+Shift+slash exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/listen.py toggle
 # shortcut: Ask Claude about the last minute of audio
 bindsym $mod+slash exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/listen.py ask
+# shortcut: Translate highlighted text to Vietnamese
+bindsym $mod+Shift+t exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/translate.py
 # shortcut: Open project in main tmux
 bindsym $mod+p exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/project-launcher.py
 # shortcut: Find folder in Nemo

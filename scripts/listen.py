@@ -2,6 +2,7 @@
 """Listen mode: keep the last minute of audio in RAM; on request, transcribe it and ask Claude."""
 
 from array import array
+from contextlib import contextmanager
 import fcntl
 import json
 import os
@@ -216,9 +217,9 @@ def split_answer(text):
     return title.strip(), body.strip()[:1200]
 
 
-def replies(claude, transcript):
+def replies(claude, content):
     """Yield the reply so far; a tool call empties it, because the real answer comes after."""
-    claude.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": transcript}}) + "\n")
+    claude.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": content}}) + "\n")
     claude.stdin.close()
     text, result = "", {}
     for line in claude.stdout:
@@ -282,13 +283,16 @@ def answer(quick, full, transcript):
     draw(now=True)
 
 
-def ask():
+@contextmanager
+def own_panel():
+    """Give the answer panel to this process, replacing a running question; yields False for a held key."""
     with (RUNTIME / f"{UNIT}.lock").open("a+") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             # A new press replaces a running question, but a held key must not restart it over and over.
             if time.time() - os.stat(lock.fileno()).st_mtime < 2:
+                yield False
                 return
             lock.seek(0)
             os.kill(int(lock.read()), signal.SIGTERM)
@@ -297,6 +301,13 @@ def ask():
         lock.write(str(os.getpid()))
         lock.flush()
         signal.signal(signal.SIGTERM, lambda *_: sys.exit())  # Runs the cleanup below.
+        yield True
+
+
+def ask():
+    with own_panel() as owned:
+        if not owned:
+            return
         if not listening():
             notify("Listen is off", "Turn it on with Super+Shift+/ or the Quick Settings tile.")
             return
