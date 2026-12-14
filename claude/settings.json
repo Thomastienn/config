@@ -145,6 +145,7 @@
   "theme": "custom:desktop",
   "switchModelsOnFlag": false,
   "agentPushNotifEnabled": true,
+  "remoteControlAtStartup": true,
   "autoMode": {
     "allow": [
       "$defaults",
