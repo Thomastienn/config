@@ -156,6 +156,10 @@ bindsym --release $mod+Shift+g exec --no-startup-id /usr/bin/python3 $HOME/thoma
 bindsym --release $mod+Mod1+g exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/browser-context.py screen
 # shortcut: Toggle clean mode for screen sharing
 bindsym $mod+Shift+i exec --no-startup-id $HOME/thomas_config/scripts/clean-mode.sh
+# shortcut: Toggle Listen mode (buffer the last minute of audio)
+bindsym $mod+Shift+slash exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/listen.py toggle
+# shortcut: Ask Claude about the last minute of audio
+bindsym $mod+slash exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/listen.py ask
 # shortcut: Open project in main tmux
 bindsym $mod+p exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts/project-launcher.py
 # shortcut: Find folder in Nemo

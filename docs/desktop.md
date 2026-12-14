@@ -292,6 +292,46 @@ from starting them; switch the tile back on (or delete the file and run
 `~/thomas_config/conky/run.sh`) to restore them. The tile is disabled while
 Battery Saver is on.
 
+## Listen mode
+
+Listen keeps the last minute of microphone and desktop audio, and asks Claude
+about it when you press a key.
+
+- `Super+Shift+/` or the Eww **Listen** tile turns it on or off.
+- The pencil on the **Listen** tile opens your context file,
+  `~/.config/thomas-config/listen.txt`, in the default text editor. Write anything useful,
+  such as the topic, the people, or a project name, and save; every question
+  uses the saved text, even while Listen is on. Leave it empty to let Claude work it out.
+  The first lines can set `model:` (`haiku`, `sonnet`, `opus`, `fable` or a full model
+  name), `effort:` (`low`, `medium`, `high`, `xhigh` or `max`) and `fast:` (`on` or `off`).
+  Fast mode is Claude Code's quicker, more expensive mode. It needs extra usage turned on for
+  your Claude account and a model that supports it, such as `opus`. Otherwise the answer says it was not used.
+- `Super+/` transcribes the buffer and shows the answer at the top right without
+  taking focus. `Super+Escape` closes it. Opening Quick Settings also closes it.
+  Press it again to drop a running question and ask about the newest minute.
+
+Each press asks Claude twice at once. One answers from memory in two to three seconds; the
+other can search the web, which takes about 10 to 17 seconds, and then replaces that answer.
+"Looking it up…" marks an answer that is still being checked.
+
+Claude Code runs with web search, as Sonnet with high effort unless the file says otherwise. If the context names a
+folder known to zoxide, Claude can also read that folder; the longest name wins, so a
+common word such as "code" can match a folder called `code`. Otherwise it gets the folder
+open in your most recent tmux terminal. Hidden folders are never used. It cannot run commands, edit files, open
+arbitrary URLs, or read `.env*`, `local/`, `*.key` and `*.pem`.
+
+Audio stays in RAM under `$XDG_RUNTIME_DIR/thomas-listen/` and is deleted when Listen
+stops. Transcription is local. Each ask sends the transcript, your context, and any
+project files Claude reads to Anthropic. A muted microphone records silence.
+Desktop audio is still recorded while built-in speakers are muted, but not if the app or tab itself is muted.
+After switching speakers or headphones, turn Listen off and on to follow the new output. Listen
+records everyone in the room or call, so get their consent where it is required.
+
+Handy transcribes with Parakeet (English only). If that returns nothing, the model
+selected in Handy is tried. `./setup.sh apply` installs Handy and the Parakeet model
+(700 MB); Claude Code comes with the optional AI tools and needs
+a sign-in. Recorder errors: `journalctl --user -u thomas-listen`.
+
 ## Polybar timer
 
 Open Eww Quick Settings by clicking the clock or status area, then choose

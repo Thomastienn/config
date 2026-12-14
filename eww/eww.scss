@@ -117,6 +117,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
   border-radius: 16px;
   background-color: rgba($ink, 0.18);
   label { font-size: 16px; }
+  &.lit label { color: $ink; }
   &:hover { background-color: rgba($ink, 0.34); }
 }
 
@@ -175,7 +176,7 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
   * { border-radius: 0; transition: none; }
   .clock-time, .clock-half { background-image: none; background-color: transparent; color: $fg; padding: 8px 4px; }
   .tile.on, .tile.mode, .media-play, .fat highlight, .stop.here .stop-dot { background-color: $surface-hi; }
-  .tile.on label, .tile.mode label, .media-play label, .fat-icon.lit label, .fat-value.lit { color: $fg; }
+  .tile.on label, .tile.mode label, .tile-more.lit label, .media-play label, .fat-icon.lit label, .fat-value.lit { color: $fg; }
   .section-label, .stop.here .stop-name, .device.selected label, .event, .footer-btn label { color: $fg; }
   .stop-dot { border-color: $dim; }
   .line { background-image: none; }

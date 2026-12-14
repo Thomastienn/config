@@ -5,12 +5,15 @@
 (defvar desktop_cmd "/usr/bin/python3 $HOME/thomas_config/scripts/desktop-controls.py")
 (defvar qs_page 0)
 (defvar afk_cmd "/usr/bin/python3 $HOME/thomas_config/scripts/afk.py")
+(defvar listen_cmd "/usr/bin/python3 $HOME/thomas_config/scripts/listen.py")
+;; Pushed by listen.py while it works on an answer.
+(defvar ask '{"title":"","body":"","clean":false}')
 (defpoll desktop :interval "1s"
   :initial '{"outputs":[],"inputs":[],"audio_available":false,"audio_error":"Loading audio…","afk":false,"dnd":false,"dnd_available":false,"apps":[],"apps_available":false,"apps_editable":false,"apps_error":"Loading apps…","allowed_count":0,"notifications":[],"history_available":false,"login_tracking":{"available":false,"enabled":false,"setup":false}}'
   "/usr/bin/python3 $HOME/thomas_config/scripts/desktop-controls.py status")
 
 (defpoll qs :interval "1s"
-  :initial '{"vol":0,"vol_muted":false,"mic_muted":false,"bright":0,"kbd":"--","hz":0,"wifi":"","gpu":"","media":"","playing":false,"battery":{"enabled":false,"available":false,"detail":"Loading…"},"conky":true,"clean":false}'
+  :initial '{"vol":0,"vol_muted":false,"mic_muted":false,"bright":0,"kbd":"--","hz":0,"wifi":"","gpu":"","media":"","playing":false,"battery":{"enabled":false,"available":false,"detail":"Loading…"},"conky":true,"clean":false,"listen":false}'
   "$HOME/thomas_config/eww/scripts/qs.sh status")
 
 (defpoll theme_event :interval "600s" :initial ""
@@ -20,8 +23,8 @@
   "$HOME/thomas_config/polybar/shapes/scripts/updates.sh")
 
 ;; One quick toggle. tone "mode" (amber) marks states that bend normal behaviour.
-;; `more` adds a corner button; it floats so every tile keeps the same width.
-(defwidget tile [icon text detail on cmd ?tone ?active ?timeout ?tooltip ?more]
+;; `more` adds a corner button with its own icon and tooltip; it floats so every tile keeps the same width.
+(defwidget tile [icon text detail on cmd ?tone ?active ?timeout ?tooltip ?more ?more-icon ?more-tip]
   (overlay
     (button :class "tile ${on ? (tone ?: 'on') : ''}" :timeout {timeout ?: "10s"} :active {active ?: true}
             :tooltip {tooltip ?: "${text}: ${detail}"} :onclick cmd
@@ -30,8 +33,8 @@
         (box :orientation "v" :space-evenly false :spacing 2
           (label :class "tile-text" :xalign 0 :text text)
           (label :class "tile-detail" :xalign 0 :limit-width 15 :text detail))))
-    (button :class "tile-more" :visible {(more ?: "") != ""} :halign "end" :valign "start"
-            :tooltip "Choose apps allowed during Do not disturb" :onclick {more ?: ""} "󰘮")))
+    (button :class "tile-more ${on ? 'lit' : ''}" :visible {(more ?: "") != ""} :halign "end" :valign "start" :timeout "10s"
+            :tooltip {more-tip ?: ""} :onclick {more ?: ""} {more-icon ?: ""})))
 
 ;; Fat slider: icon and value sit inside the track and turn to ink once the fill reaches them.
 (defwidget fat-slider [icon text value cmd ?icon-cmd ?muted]
@@ -141,7 +144,8 @@
         (tile :icon {desktop.dnd ? "󰂛" : "󰂚"} :text "Do not disturb" :tone "mode"
               :detail {desktop.dnd_available ? (desktop.dnd ? (desktop.allowed_count > 0 ? "On · ${desktop.allowed_count} allowed" : "On") : "Off") : "Unavailable"}
               :tooltip "Silence notifications except allowed apps. Keep silenced notifications in History."
-              :on {desktop.dnd} :active {desktop.dnd_available} :cmd "${desktop_cmd} dnd" :more "${qs_cmd} page 3")
+              :on {desktop.dnd} :active {desktop.dnd_available} :cmd "${desktop_cmd} dnd" :more "${qs_cmd} page 3"
+              :more-icon "󰘮" :more-tip "Choose apps allowed during Do not disturb")
         (tile :icon "󰅶" :text "Keep awake" :tone "mode" :detail {desktop.afk ? "AFK on" : "Off"}
               :tooltip "Keep screen awake while lid is open. Lid close or sleep turns this off."
               :on {desktop.afk} :cmd "${afk_cmd} toggle"))
@@ -168,7 +172,10 @@
         (tile :icon "󰃢" :text "Clean mode" :tone "mode" :detail {qs.clean ? "On" : "Off"}
               :tooltip "Plain look for screen sharing: windows, Polybar, this panel, terminal, tmux and prompt. Hides Conky. Super+Shift+I."
               :on {qs.clean} :timeout "30s" :cmd "${qs_cmd} clean")
-        (box)))))
+        (tile :icon "󰟅" :text "Listen" :tone "mode" :detail {qs.listen ? "On" : "Off"}
+              :tooltip "Keep the last minute of microphone and desktop audio in memory. Super+/ sends its transcript to Claude and shows the answer."
+              :on {qs.listen} :cmd "${listen_cmd} toggle" :more "${listen_cmd} edit"
+              :more-icon "󰏫" :more-tip "Edit context, model and effort")))))
 
 (defwidget flyout []
   (box :class "qs-panel ${qs.clean ? 'clean' : ''}" :orientation "v" :space-evenly false :spacing 20
@@ -205,3 +212,21 @@
   :wm-ignore true
   :windowtype "dialog"
   (flyout))
+
+;; Answer from Listen mode. It takes the flyout's place and never takes keyboard focus.
+(defwidget answer []
+  (box :class "qs-panel ${ask.clean ? 'clean' : ''}" :orientation "v" :space-evenly false :spacing 12
+    (box :space-evenly false :spacing 16
+      (label :class "section-label" :hexpand true :xalign 0 :wrap true :width 440 :text {ask.title})
+      (button :class "close" :valign "start" :tooltip "Close answer (Super+Escape)"
+              :timeout "10s" :onclick "${qs_cmd} close" "󰅖"))
+    (label :visible {ask.body != ""} :xalign 0 :wrap true :wrap-mode "wordchar" :width 500
+           :text {ask.body})))
+
+(defwindow answer
+  :monitor 0
+  :geometry (geometry :x "-22px" :y "52px" :width "560px" :anchor "top right")
+  :stacking "fg"
+  :wm-ignore true
+  :windowtype "dialog"
+  (answer))

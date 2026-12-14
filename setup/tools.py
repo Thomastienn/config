@@ -108,10 +108,20 @@ def install(home, cache, link, nvim=True):
         run(["cargo", "install", "--locked", "--root", home / ".cargo", "xidlehook", "--version", "0.10.0"])
 
 
+def speech_model(home, url):
+    """Where Handy looks for a Hugging Face model: its cache, keyed by repository and revision."""
+    owner, name, _, revision, file = url.split("/")[3:]
+    return home / ".cache/huggingface/hub" / f"models--{owner}--{name}" / "snapshots" / revision / file
+
+
 def assets(home, cache):
     for spec in json.loads((ROOT / "assets.json").read_text()):
         if spec["kind"] in ("themes", "icons") and (Path("/usr/share") / spec["kind"] / spec["installed"]).is_dir():
             continue  # Mint's APT packages already supply these assets.
+        if spec["kind"] == "deb" and shutil.which(spec["command"]):
+            continue  # Keep an installed copy, whatever its version.
+        if spec["kind"] == "speech-model" and speech_model(home, spec["url"]).exists():
+            continue  # Already downloaded, here or inside Handy.
         destination = (home / ".local/opt" / spec["name"] if spec["kind"] == "app"
                        else home / ".local/share" / spec["kind"] / spec.get("installed", spec["name"]))
         marker = cache / (spec["name"] + ".sha256")
@@ -120,7 +130,7 @@ def assets(home, cache):
             continue
         archive = cache / Path(spec["url"]).name
         if not archive.exists() or hashlib.sha256(archive.read_bytes()).hexdigest() != spec["sha256"]:
-            run(["curl", "-fL", "--connect-timeout", "15", "--max-time", "300", "--retry", "2", spec["url"], "-o", archive])
+            run(["curl", "-fL", "--connect-timeout", "15", "--max-time", "1800", "--retry", "2", spec["url"], "-o", archive])
         if hashlib.sha256(archive.read_bytes()).hexdigest() != spec["sha256"]:
             raise RuntimeError(f"Checksum mismatch: {archive}")
         if spec["kind"] == "app":
@@ -146,6 +156,16 @@ def assets(home, cache):
             if destination.exists():
                 destination.replace(destination.with_name(destination.name + ".backup"))
             shutil.copy2(archive, destination)
+        elif spec["kind"] == "deb":
+            run(["sudo", "apt-get", "install", "-y", archive])
+        elif spec["kind"] == "speech-model":
+            model = speech_model(home, spec["url"])
+            revision = model.parent.name
+            model.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(archive, model)
+            reference = model.parents[2] / "refs" / revision
+            reference.parent.mkdir(exist_ok=True)
+            reference.write_text(revision)
         else:
             unpacked = cache / (spec["name"] + "-unpacked")
             run(["dpkg-deb", "-x", archive, unpacked])

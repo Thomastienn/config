@@ -335,10 +335,12 @@ def check():
     for source, target in [*configured_links(), *firefox_links()]:
         gaps.extend("link: " + path for path in link(source, target, apply=False))
     for command in (["i3", "picom", "eww", "dunst", "dunstctl", "kitty", "tmux", "task", "zoxide",
-                     "copyq", "tesseract", "xidlehook", "xidlehook-client", "xss-lock", "betterlockscreen", "boomer", "aw-qt", "recollq", "brave-browser", "sqlcipher", "fuser"]
+                     "copyq", "tesseract", "xidlehook", "xidlehook-client", "xss-lock", "betterlockscreen", "boomer", "aw-qt", "recollq", "brave-browser", "sqlcipher", "fuser", "handy"]
                     + (["omniroute"] if choices()["extras"] else [])):
         if not shutil.which(command):
             gaps.append("command: " + command)
+    gaps.extend("speech model: " + spec["name"] for spec in json.loads((ROOT / "assets.json").read_text())
+                if spec["kind"] == "speech-model" and not tools.speech_model(HOME, spec["url"]).exists())
     for command, revision in [("picom", "v12.5"), ("dunst", "1.13"), ("eww", "fddb4a09")]:
         try:
             if revision not in output([command, "--version"]):

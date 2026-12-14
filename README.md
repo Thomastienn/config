@@ -50,6 +50,7 @@ application. Running `omniroute` manually binds all interfaces unless
 `Super+Enter`: terminal · `Super+D`: launcher · `Super+F1`: shortcut finder.
 Click Polybar controls for audio, network, battery saver and timer.
 `Super+Shift+I`, `clean-mode` or the Eww **Clean mode** tile toggles a [plain desktop and terminal](docs/desktop.md#clean-mode-for-screen-sharing) for screen sharing.
+`Super+Shift+/` or the Eww **Listen** tile buffers the last minute of audio; `Super+/` [asks Claude about it](docs/desktop.md#listen-mode).
 **Login History** (`Super+Ctrl+Shift+L`) keeps seven days of encrypted records;
 [setup and recovery](docs/productivity.md#login-history) explain its password-protected Eww toggle.
 Eww **Controls → Do not disturb** silences notifications and keeps the latest 30 in

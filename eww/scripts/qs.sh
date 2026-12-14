@@ -43,7 +43,7 @@ raise_flyout() {
 }
 
 status() {
-    local vol vol_muted mic_muted bright engine kbd hz wifi gpu media playing battery conky clean
+    local vol vol_muted mic_muted bright engine kbd hz wifi gpu media playing battery conky clean listen
     vol=$(pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | grep -oP '\d+(?=%)' | head -1)
     pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | grep -q yes && vol_muted=true || vol_muted=false
     pactl get-source-mute @DEFAULT_SOURCE@ 2>/dev/null | grep -q yes && mic_muted=true || mic_muted=false
@@ -60,9 +60,10 @@ status() {
         battery='{"enabled":false,"available":false,"detail":"Unavailable","issues":[]}'
     [[ -f $CONKY_OFF ]] && conky=false || conky=true
     [[ -e $CLEAN_MODE ]] && clean=true || clean=false
-    printf '{"vol":%s,"vol_muted":%s,"mic_muted":%s,"bright":%s,"kbd":%s,"hz":%s,"wifi":%s,"gpu":%s,"media":%s,"playing":%s,"battery":%s,"conky":%s,"clean":%s}\n' \
+    systemctl --user is-active --quiet thomas-listen && listen=true || listen=false
+    printf '{"vol":%s,"vol_muted":%s,"mic_muted":%s,"bright":%s,"kbd":%s,"hz":%s,"wifi":%s,"gpu":%s,"media":%s,"playing":%s,"battery":%s,"conky":%s,"clean":%s,"listen":%s}\n' \
         "$(num "$vol")" "$vol_muted" "$mic_muted" "$(num "$bright")" "$(json_str "$kbd")" "$(num "$hz")" \
-        "$(json_str "$wifi")" "$(json_str "${gpu^}")" "$(json_str "$media")" "$playing" "$battery" "$conky" "$clean"
+        "$(json_str "$wifi")" "$(json_str "${gpu^}")" "$(json_str "$media")" "$playing" "$battery" "$conky" "$clean" "$listen"
 }
 
 close() {
