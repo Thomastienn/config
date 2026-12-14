@@ -77,26 +77,30 @@
     "canva@claude-plugins-official": false,
     "computer-use-linux@computer-use-linux": true,
     "understand-anything@understand-anything": false,
-    "cc-plugin-you-should-know@builtin": true
+    "cc-plugin-you-should-know@builtin": true,
+    "pstack@cursor-plugins": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
-      }
+      },
+      "autoUpdate": true
     },
     "caveman": {
       "source": {
         "source": "github",
         "repo": "JuliusBrussee/caveman"
-      }
+      },
+      "autoUpdate": true
     },
     "impeccable": {
       "source": {
         "source": "github",
         "repo": "pbakaus/impeccable"
-      }
+      },
+      "autoUpdate": true
     },
     "beads-marketplace": {
       "source": {
@@ -108,7 +112,8 @@
       "source": {
         "source": "github",
         "repo": "vercel-labs/agent-browser"
-      }
+      },
+      "autoUpdate": true
     },
     "drawio": {
       "source": {
@@ -127,6 +132,13 @@
         "source": "github",
         "repo": "Egonex-AI/Understand-Anything"
       }
+    },
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
+      },
+      "autoUpdate": true
     }
   },
   "effortLevel": "medium",
@@ -144,8 +156,8 @@
   "skipWorkflowUsageWarning": true,
   "theme": "custom:desktop",
   "switchModelsOnFlag": false,
-  "agentPushNotifEnabled": true,
   "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true,
   "autoMode": {
     "allow": [
       "$defaults",
