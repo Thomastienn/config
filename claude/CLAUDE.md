@@ -66,8 +66,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 Session hooks already load the caveman skill (mode `caveman`) and the ponytail
 skill (level `full`), so do not invoke them again. Follow both in every reply
-until I switch them off. Hooks also rewrite shell commands through rtk, so do
-not add `rtk` yourself.
+until I switch them off.
 
 - Prefer `trash` over `rm` when removing files, to avoid accidental loss.
 - Prefer unit tests over integration tests and integration prefer over E2E tests. E2E tests are too slow and costly (avoid it unless requested).
