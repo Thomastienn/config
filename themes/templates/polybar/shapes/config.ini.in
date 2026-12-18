@@ -194,7 +194,7 @@ font-6 = "{{fonts.proportional}}:style=Regular:pixelsize=14;3"
 modules-left = title sep lcap tray rcap sep lcap playerctl rcap sep lcap microphone rcap sep lcap keyboard rcap
 modules-center = workspaces
 ; Click Wi-Fi or battery for the eww quick-settings flyout (brightness, updates, GPU live there).
-modules-right = dnd afk lcap network rcap sep lcap vga rcap sep lcap refresh-rate rcap sep lcap alsa rcap sep lcap battery rcap timer sep date
+modules-right = mod-key dnd afk lcap network rcap sep lcap vga rcap sep lcap refresh-rate rcap sep lcap alsa rcap sep lcap battery rcap timer sep date
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 

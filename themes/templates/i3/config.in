@@ -415,6 +415,9 @@ bindsym $mod+Shift+r restart
 # Power menu
 # shortcut: Power menu
 bindsym $mod+Shift+e exec "~/thomas_config/polybar/shapes/scripts/powermenu.sh"
+# Works while Fn+Win locks the Super key.
+# shortcut: Power menu without Super
+bindsym Ctrl+Mod1+Delete exec --no-startup-id $HOME/thomas_config/polybar/shapes/scripts/powermenu.sh
 
 # ================================================================
 # STATUS BAR (Using Polybar)

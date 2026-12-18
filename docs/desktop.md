@@ -292,6 +292,24 @@ from starting them; switch the tile back on (or delete the file and run
 `~/thomas_config/conky/run.sh`) to restore them. The tile is disabled while
 Battery Saver is on.
 
+## Mod key warning
+
+ASUS gaming laptops lock the Win (Super) key in firmware with `Fn+Win`, with no
+light, and the lock may survive a reboot. Press `Fn+Win` again to unlock it.
+
+Polybar shows an amber **Win locked? Fn+Win** pill when you lock a working key, and it
+stays. Unlocking and pressing a locked key send the same code, so either one hides the
+pill after 3 seconds; a working Super press hides it at once. If pressing Super brings
+the pill back, the key is still locked. Clicking the pill shows the steps; Linux has no
+known way to release the lock itself.
+
+It cannot show the lock before a key press, does not appear in clean mode, and does not
+detect other causes, such as an app grabbing the keyboard or i3 resize mode (press Escape).
+
+The power menu (lock, sleep, logout, restart, shutdown) also opens without Super:
+`Ctrl+Alt+Delete`, or right-click the Polybar clock. If the desktop does not respond,
+press `Ctrl+Alt+F1`, log in and run `systemctl reboot`.
+
 ## Listen mode
 
 Listen keeps the last minute of microphone and desktop audio, and asks Claude

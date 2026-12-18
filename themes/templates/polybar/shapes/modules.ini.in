@@ -394,6 +394,21 @@ label = " %percentage%% "
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
+[module/mod-key]
+type = custom/script
+; exec: the script watches its parent, so it must be Polybar and not a shell.
+exec = exec /usr/bin/python3 $HOME/thomas_config/scripts/mod-key.py
+tail = true
+format = <label>
+format-prefix = "%{T4}%{T-}"
+format-prefix-foreground = ${color.warning}
+format-suffix = "%{T4}%{T-}%{O6}"
+format-suffix-foreground = ${color.warning}
+format-background = ${color.bar}
+label-background = ${color.warning}
+label-foreground = ${color.ink}
+click-left = notify-send -a "Mod key" "Win key may be locked" "Press Win. If this warning stays, press Fn+Win, then Win again."
+
 [module/dnd]
 type = custom/script
 exec = /usr/bin/python3 $HOME/thomas_config/scripts/desktop-controls.py watch-dnd
@@ -465,7 +480,7 @@ date = "%p"
 ; Available tags:
 ;   <label> (default)
 ; Caps live inside the click area so the whole pill opens the flyout.
-format = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}%{T4}%{F{{colors.primary}}}%{T-}%{F-}<label>%{T4}%{F{{colors.secondary}}}%{T-}%{F-}%{A}"
+format = "%{A3:$HOME/thomas_config/polybar/shapes/scripts/powermenu.sh &:}%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}%{T4}%{F{{colors.primary}}}%{T-}%{F-}<label>%{T4}%{F{{colors.secondary}}}%{T-}%{F-}%{A}%{A}"
 format-background = ${color.bar}
 format-padding = 0
 
