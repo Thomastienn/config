@@ -446,11 +446,6 @@ The settings turn off claude.ai sync: `disableClaudeAiConnectors` stops account
 connectors (Gmail, Drive, Docs) loading as MCP servers, and
 `syncClaudeAiPlugins`/`syncClaudeAiSkills` stop account plugins and skills.
 
-`claude/kitty-images` is a small plugin, linked into `~/.claude/skills`, that draws
-the images Claude reads or sends in kitty; click one to open it with `xdg-open`.
-Inside tmux it needs `allow-passthrough` and `focus-events`, both set in
-`tmux.conf`. It converts pictures with Homebrew's `magick`.
-
 `./setup.sh apply --extras` installs Claude Code through the official installer
 when `claude` is missing, copies the skills listed under `claude-code` in
 `setup/sources.json` into `~/.claude/skills` (replacing links into other agents'
