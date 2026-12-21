@@ -73,7 +73,8 @@ def main(show=False):
                 command(f"[con_id={target}] {action}")
                 return window["window"]
 
-        process = subprocess.Popen(["firefox"], start_new_session=True)
+        process = subprocess.Popen([str(Path(__file__).resolve().with_name("app-scope.sh")), "firefox"],
+                                   start_new_session=True)
         for _ in range(100):
             time.sleep(0.1)
             candidates = [window for target, window in get_windows().items() if target not in existing]

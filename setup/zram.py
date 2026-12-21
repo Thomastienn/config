@@ -1,9 +1,8 @@
 """Install compressed RAM swap (zram) ahead of the disk swapfile."""
 
-from datetime import datetime
 from pathlib import Path
 
-from power import matches, safe_parent
+from power import install_files, matches
 
 ROOT = Path(__file__).resolve().parent
 GENERATOR = Path('/usr/lib/systemd/system-generators/zram-generator')
@@ -29,19 +28,7 @@ def install(run):
     if not GENERATOR.is_file():
         print('Pending: install desktop dependencies with setup.sh apply for zram swap.')
         return
-    backup = Path('/var/backups/thomas-config') / datetime.now().strftime('%Y%m%d-%H%M%S-%f')
-    for source, target, mode in FILES:
-        if matches(source, target, mode):
-            continue
-        safe_parent(target)
-        if target.exists() or target.is_symlink():
-            saved = backup / target.relative_to('/')
-            run(['sudo', 'install', '-d', '-m', '755', saved.parent])
-            run(['sudo', 'cp', '-a', target, saved])
-            print(f'Backup: {target} -> {saved}')
-            if target.is_symlink():
-                run(['sudo', 'rm', '--', target])
-        run(['sudo', 'install', '-D', '-o', 'root', '-g', 'root', '-m', f'{mode:o}', source, target])
+    install_files(FILES, run)
     run(['sudo', 'sysctl', '-q', '-p', SYSCTL])
     if not active():
         run(['sudo', 'systemctl', 'daemon-reload'])

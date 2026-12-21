@@ -37,6 +37,22 @@ def safe_parent(target):
         raise RuntimeError(f'Battery helper directory is writable by other users: {parent}')
 
 
+def install_files(files, run):
+    backup = Path('/var/backups/thomas-config') / datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+    for source, target, mode in files:
+        if matches(source, target, mode):
+            continue
+        safe_parent(target)
+        if target.exists() or target.is_symlink():
+            saved = backup / target.relative_to('/')
+            run(['sudo', 'install', '-d', '-m', '755', saved.parent])
+            run(['sudo', 'cp', '-a', target, saved])
+            print(f'Backup: {target} -> {saved}')
+            if target.is_symlink():
+                run(['sudo', 'rm', '--', target])
+        run(['sudo', 'install', '-D', '-o', 'root', '-g', 'root', '-m', f'{mode:o}', source, target])
+
+
 def check():
     gaps = [f'battery helper: {target}' for source, target, mode in FILES if not matches(source, target, mode)]
     if not LINK.is_symlink() or os.readlink(LINK) != str(TARGET) or LINK.lstat().st_uid != 0:

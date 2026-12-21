@@ -15,6 +15,7 @@ dbus-x11
 dconf-cli
 dex
 dunst
+earlyoom # End the largest process before memory exhaustion freezes the desktop
 feh
 ffmpeg
 flameshot

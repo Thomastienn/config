@@ -664,6 +664,34 @@ cache. Check it with `swapon --show` or `zramctl`.
 installed. Setup never turns off a running zram device. A size or algorithm
 change takes effect after reboot.
 
+## Staying responsive under load
+
+Priority follows how a program was started, so there is no list of app names.
+A program inherits the systemd group of whatever launched it:
+
+- i3 and everything it starts (Rofi, the power menu, Polybar, the lock screen,
+  shortcut helpers) stay in the login session's scope. It gets ten times the CPU
+  weight of the apps group, and 1 GiB of memory the kernel avoids swapping out.
+  A new i3 shortcut gets this automatically. Xorg has similar protection.
+- Terminals' shells and Flatpaks already run in their own groups at normal
+  priority. Rofi app launches, Brave, Firefox, Nemo and virt-manager join them
+  through `scripts/app-scope.sh`. Use that script for any new i3 shortcut that
+  opens a heavy app.
+
+The limits only matter under contention. An idle machine gives apps everything.
+
+`earlyoom` ends the process with the highest kernel OOM score when available
+memory is at most 5% and free swap at most 45%. That is usually a browser tab.
+See what it ended with `journalctl -u earlyoom`.
+
+Disk bandwidth is not prioritised, so heavy disk writes can still cause delays.
+If even the power menu fails, hold Alt+SysRq and press S, U, B slowly. The kernel
+syncs disks, remounts them read-only and reboots, without a clean app shutdown.
+
+Setup installs the drop-ins from `setup/responsive/` and applies them live.
+Apps already open keep their old group until they are restarted. Check with
+`systemctl show session-$XDG_SESSION_ID.scope -p CPUWeight -p MemoryLow`.
+
 ## Remaining machine-specific steps
 
 - Launch Firefox once to create a default profile, then rerun `apply --configs-only`

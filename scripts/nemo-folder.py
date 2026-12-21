@@ -101,7 +101,8 @@ def main(documents=False):
     path = home / selected[2:]
     if not (path.is_file() if documents else path.is_dir()):
         raise RuntimeError(f"{'File' if documents else 'Folder'} no longer exists: {path}")
-    subprocess.Popen(["xdg-open" if documents else "nemo", str(path)], start_new_session=True)
+    subprocess.Popen([str(Path(__file__).resolve().with_name("app-scope.sh")), "xdg-open" if documents else "nemo", str(path)],
+                     start_new_session=True)
 
 
 if __name__ == "__main__":

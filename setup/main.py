@@ -23,6 +23,7 @@ import codex
 import hermes
 import opencode
 import login_tracking
+import responsive
 import zram
 
 ROOT = Path(__file__).resolve().parent
@@ -328,7 +329,7 @@ def packages(extras):
 
 
 def check():
-    gaps = power.check() + zram.check()
+    gaps = power.check() + zram.check() + responsive.check()
     if choices()["extras"]:
         gaps += agy.configuration(HOME) + codex.configuration(HOME) + hermes.configuration(HOME) + opencode.configuration(HOME)
     gaps += theme.check() + theme.bridge(check=True)
@@ -478,6 +479,7 @@ def main():
             claude.install(HOME, CACHE, run)
         power.install(run)
         zram.install(run)
+        responsive.install(run)
         if args.graphics:
             graphics.configure(args.graphics, run)
         settings()

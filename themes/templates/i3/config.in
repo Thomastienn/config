@@ -185,7 +185,7 @@ bindsym $mod+Return exec kitty
 # shortcut: Open Brave browser
 bindsym $mod+b exec brave; exec --no-startup-id "sleep 0.5 && i3-msg '[class=^Brave-browser$] border pixel 2'"
 # shortcut: Open Nemo file explorer
-bindsym $mod+Shift+m exec nemo
+bindsym $mod+Shift+m exec $HOME/thomas_config/scripts/app-scope.sh nemo
 # shortcut: Open Discord
 bindsym $mod+Shift+d exec flatpak run com.discordapp.Discord
 # shortcut: Open OBS Studio
@@ -210,7 +210,7 @@ bindsym $mod+m exec --no-startup-id rofi -show ssh
 
 # Virtualization
 # shortcut: Open virtual machine manager
-bindsym $mod+Shift+v exec virt-manager
+bindsym $mod+Shift+v exec $HOME/thomas_config/scripts/app-scope.sh virt-manager
 
 # Zooming
 # shortcut: Screen magnifier
