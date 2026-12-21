@@ -1,26 +1,30 @@
 #!/bin/bash
-# Status line (active desktop theme palette, Nerd Font icons, │ separators):
-#   model · token budget · 5h and weekly usage · prompt cache · folder · git branch and diff · cost and time
+# Status line in the active desktop theme palette with Nerd Font icons. Two spaced rows that share columns and fit
+# half a screen (~100 columns). Only the model is a pill; colour on a value means it needs attention:
+#   model · folder · git branch and diff
+#   token budget · 5h and weekly usage · prompt cache time left · cost and time
 input=$(cat)
 cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
 [ -z "$cwd" ] && cwd=$(pwd)
 
 # Colours follow the generated theme palette; Cozy Mint values are the fallback.
-c_line=#46534A c_text=#EEE8DC c_muted=#ABAFA4
+c_bg=#191B19 c_line=#46534A c_text=#EEE8DC c_muted=#ABAFA4
 c_mint=#A7CCAE c_sea=#8CC7BE c_lime=#DEC28A c_hot=#DBA0AA
 palette="${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/theme/generated/palette.json"
-if colours=$(jq -er '.colors | [.border, .text, .muted, .primary, (.accent // .secondary), .warning, .error] | join(" ")' "$palette" 2>/dev/null); then
-  read -r c_line c_text c_muted c_mint c_sea c_lime c_hot <<<"$colours"
+if colours=$(jq -er '.colors | [.background, .border, .text, .muted, .primary, (.accent // .secondary), .warning, .error] | join(" ")' "$palette" 2>/dev/null); then
+  read -r c_bg c_line c_text c_muted c_mint c_sea c_lime c_hot <<<"$colours"
 fi
-rgb() { printf '%d;%d;%d' "0x${1:1:2}" "0x${1:3:2}" "0x${1:5:2}"; }
-fg() { printf '\033[38;2;%sm' "$(rgb "$1")"; }
+fg() { printf '\033[38;2;%d;%d;%dm' "0x${1:1:2}" "0x${1:3:2}" "0x${1:5:2}"; }
+bg() { printf '\033[48;2;%d;%d;%dm' "0x${1:1:2}" "0x${1:3:2}" "0x${1:5:2}"; }
 reset=$'\033[0m'
-bold=$'\033[1m'
-# Nerd Font icons: folder, git branch, dollar, clock, memory, hourglass, calendar, refresh.
-i_dir=$'\uf07c' i_git=$'\ue0a0' i_cost=$'\uf155' i_time=$'\uf017'
-i_ctx=$'\U000f035b' i_cache=$'\uf2dc' i_five=$'\U000f051f' i_week=$'\U000f00ed' i_reset=$'\uf021'
+bold=$'\033[1m' plain=$'\033[22m'
+# Nerd Font icons: folder, git branch, snowflake.
+i_dir=$'\uf07c' i_git=$'\ue0a0' i_cache=$'\uf2dc'
 
 case "$cwd" in "$HOME"|"$HOME"/*) disp="~${cwd#"$HOME"}" ;; *) disp="$cwd" ;; esac
+# Long names are cut so the rows keep to half a screen.
+clip() { if [ "${#2}" -gt "$1" ]; then echo "${2:0:$1-1}…"; else echo "$2"; fi; }
+[ "${#disp}" -gt 20 ] && disp=$(clip 20 "…/${disp##*/}")
 
 branch=$(git -C "$cwd" --no-optional-locks symbolic-ref --short HEAD 2>/dev/null || git -C "$cwd" --no-optional-locks rev-parse --short HEAD 2>/dev/null)
 dirty=""
@@ -49,42 +53,43 @@ fmt_tok() {
 # Percent colour: mint below 70, lime to 90, rose above.
 level() { if [ "$1" -ge 90 ]; then echo "$c_hot"; elif [ "$1" -ge 70 ]; then echo "$c_lime"; else echo "$c_mint"; fi; }
 
-out=""
-# Model: bold accent text.
-pill() { out+="$(fg "$1")$bold$2$reset$(fg "$c_line")  │  $reset"; }
-# Section in bright text; callers colour icons and numbers.
-soft() { out+="$(fg "$c_text")$1$reset$(fg "$c_line")  │  $reset"; }
-# Coloured fragment inside a section, back to bright text afterwards.
-hue() { printf '%s%s%s' "$(fg "$1")" "$2" "$(fg "$c_text")"; }
+cells=() widths=()
+# cell <colour> <weight> <text>...: one column entry, keeping its printed width for the alignment.
+cell() {
+  local styled="" width=0
+  while [ $# -gt 0 ]; do styled+="$(fg "$1")$2$3" width=$(( width + ${#3} )); shift 3; done
+  cells+=("$styled$reset") widths+=("$width")
+}
+# meter <label> <percent> <colour> <value> [note]: label, slim bar, value; the value takes the colour only as a warning.
+meter() {
+  local n=$(( ($2 * 6 + 50) / 100 )) line="━━━━━━" value=$c_text
+  [ "$n" -gt 6 ] && n=6
+  [ "$2" -gt 0 ] && [ "$n" -eq 0 ] && n=1
+  [ "$3" != "$c_mint" ] && value=$3
+  cell "$c_muted" "$plain" "$1 " "$3" "$plain" "${line:0:n}" "$c_line" "$plain" "${line:n}" "$value" "$bold" " $4" "$c_muted" "$plain" "${5:+ $5}"
+}
 
 m="✻ $model"
 [ -n "$effort" ] && m="$m $effort"
-[ -n "$model" ] && pill "$c_mint" "$m"
+cell "$c_mint" "$plain" $'\ue0b6' "$c_bg" "$(bg "$c_mint")$bold" "" "$c_bg" "" "$m" "$c_mint" "$reset$(fg "$c_mint")" $'\ue0b4'
+cell "$c_sea" "$plain" "$i_dir  " "$c_text" "$plain" "$disp"
+if [ -n "$branch" ]; then
+  spans=("$c_mint" "$plain" "$i_git " "$c_text" "$plain" "$(clip 24 "$branch")" "$c_lime" "$plain" "$dirty")
+  [ "$added$removed" != "00" ] && spans+=("$c_mint" "$plain" " +$added" "$c_hot" "$plain" " -$removed")
+  cell "${spans[@]}"
+fi
+top=${#cells[@]}
 
 if [ -n "$used" ]; then
   # Per-conversation token budget, not the model window: mint below 100k, lime to 150k, rose beyond.
   budget=150000
   if [ "$used" -ge "$budget" ]; then colour=$c_hot; elif [ "$used" -ge 100000 ]; then colour=$c_lime; else colour=$c_mint; fi
-  filled=$(( used * 10 / budget )); [ "$filled" -gt 10 ] && filled=10
-  full=""; empty=""
-  for i in 1 2 3 4 5 6 7 8 9 10; do if [ "$i" -le "$filled" ]; then full+="━"; else empty+="━"; fi; done
-  tok="$bold$(fmt_tok "$used")$reset$(fg "$c_muted")"
-  [ -n "$size" ] && tok+="/$(fmt_tok "$size")"
-  soft "$(hue "$colour" "$i_ctx $full")$(hue "$c_line" "$empty") $(hue "$colour" "$tok")"
+  meter " ctx" $(( used * 100 / budget )) "$colour" "$(fmt_tok "$used")"
 fi
 
 # Usage limits with reset times: 5h as a clock time, weekly as day and time.
-limits=""
-if [ -n "$five" ]; then
-  limits+="$(hue "$(level "$five")" "$i_five") 5h $(hue "$(level "$five")" "$bold${five}%$reset")"
-  [ -n "$five_reset" ] && limits+=" $(hue "$c_muted" "$i_reset $(date -d "@$five_reset" +%H:%M)")"
-fi
-if [ -n "$week" ]; then
-  [ -n "$limits" ] && limits+="   "
-  limits+="$(hue "$(level "$week")" "$i_week") 7d $(hue "$(level "$week")" "$bold${week}%$reset")"
-  [ -n "$week_reset" ] && limits+=" $(hue "$c_muted" "$i_reset $(date -d "@$week_reset" '+%a %H:%M')")"
-fi
-[ -n "$limits" ] && soft "$limits"
+[ -n "$five" ] && meter 5h "$five" "$(level "$five")" "$five%" "${five_reset:+$(date -d "@$five_reset" +%H:%M)}"
+[ -n "$week" ] && meter 7d "$week" "$(level "$week")" "$week%" "${week_reset:+$(date -d "@$week_reset" '+%a %H:%M')}"
 
 # Prompt cache: time left since the last API call; 1h TTL when the last cache write used it, else 5m.
 transcript=$(echo "$input" | jq -r '.transcript_path // empty')
@@ -97,29 +102,40 @@ if [ -f "$transcript" ]; then
   if [ -n "$cache_ts" ]; then
     left=$(( cache_ts + cache_ttl - $(date +%s) ))
     if [ "$left" -le 0 ]; then
-      soft "$(hue "$c_hot" "$i_cache cold")"
+      cell "$c_hot" "$plain" "$i_cache cold"
     else
       if [ "$left" -ge 60 ]; then t="$((left / 60))m"; else t="${left}s"; fi
       if [ $(( left * 5 )) -le "$cache_ttl" ]; then colour=$c_lime; else colour=$c_mint; fi
-      soft "$(hue "$colour" "$i_cache") warm $(hue "$colour" "$t")"
+      cell "$colour" "$plain" "$i_cache " "$c_text" "$plain" "$t"
     fi
   fi
 fi
 
-soft "$(hue "$c_sea" "$i_dir")  $disp"
-if [ -n "$branch" ]; then
-  git_info="$(hue "$c_mint" "$i_git") $branch$(hue "$c_lime" "$dirty")"
-  [ "$added$removed" != "00" ] && git_info+="  $(hue "$c_mint" "+$added") $(hue "$c_hot" "-$removed")"
-  soft "$git_info"
-fi
-
 session=""
-[ -n "$cost" ] && session+="$(hue "$c_lime" "$i_cost") $(printf '%.2f' "$cost")"
+[ -n "$cost" ] && session="\$$(printf '%.2f' "$cost")"
 if [ -n "$ms" ]; then
   mins=$(( ms / 60000 ))
   if [ "$mins" -ge 60 ]; then t="$((mins / 60))h$(printf '%02d' $((mins % 60)))m"; else t="${mins}m"; fi
-  session+="  $(hue "$c_sea" "$i_time")  $t"
+  session+="${session:+ }$t"
 fi
-[ -n "$session" ] && soft "$session"
+[ -n "$session" ] && cell "$c_muted" "$plain" "$session"
 
-printf '%s\n' "${out%  │  *}"
+# row <first cell> <end>: every cell but the last is padded to the wider of its column's two entries.
+row() {
+  local i j pad line="" other=0 other_end=$top
+  [ "$1" -eq 0 ] && other=$top other_end=${#cells[@]}
+  for ((i = $1; i < $2; i++)); do
+    line+=${cells[i]}
+    [ $((i + 1)) -eq "$2" ] && break
+    j=$(( other + i - $1 )) pad=${widths[i]}
+    # The last cell of the other row may run on, so it does not widen the column.
+    [ $((j + 1)) -lt "$other_end" ] && [ "${widths[j]}" -gt "$pad" ] && pad=${widths[j]}
+    line+=$(printf '%*s' $(( pad - widths[i] + 3 )) "")
+  done
+  printf '%s\n' "$line"
+}
+row 0 "$top"
+if [ ${#cells[@]} -gt "$top" ]; then
+  printf '\u2800\n' # blank braille cell: Claude Code drops lines that are only whitespace
+  row "$top" ${#cells[@]}
+fi
