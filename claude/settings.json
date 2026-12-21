@@ -150,7 +150,6 @@
       "autoCompactWindow": 300000
     }
   },
-  "advisorModel": "fable",
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "skipWorkflowUsageWarning": true,
