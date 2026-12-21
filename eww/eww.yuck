@@ -23,57 +23,70 @@
   "$HOME/thomas_config/polybar/shapes/scripts/updates.sh")
 
 ;; One quick toggle. tone "mode" (amber) marks states that bend normal behaviour.
-;; `more` adds a corner button with its own icon and tooltip; it floats so every tile keeps the same width.
+;; `more` adds a button at the right with its own icon and tooltip; it floats so every tile keeps the same width.
 (defwidget tile [icon text detail on cmd ?tone ?active ?timeout ?tooltip ?more ?more-icon ?more-tip]
   (overlay
     (button :class "tile ${on ? (tone ?: 'on') : ''}" :timeout {timeout ?: "10s"} :active {active ?: true}
             :tooltip {tooltip ?: "${text}: ${detail}"} :onclick cmd
-      (box :orientation "v" :space-evenly false :spacing 8
-        (label :class "tile-icon" :xalign 0 :visible {!qs.clean} :text icon)
-        (box :orientation "v" :space-evenly false :spacing 2
+      (box :space-evenly false :spacing 12
+        (label :class "icon" :width 24 :visible {!qs.clean} :text icon)
+        (box :orientation "v" :space-evenly false :valign "center"
           (label :class "tile-text" :xalign 0 :text text)
-          (label :class "tile-detail" :xalign 0 :limit-width 15 :text detail))))
-    (button :class "tile-more ${on ? 'lit' : ''}" :visible {(more ?: "") != ""} :halign "end" :valign "start" :timeout "10s"
-            :tooltip {more-tip ?: ""} :onclick {more ?: ""} {more-icon ?: ""})))
+          (label :class "detail" :xalign 0 :limit-width 20 :text detail))))
+    (button :class "tile-more ${on ? 'lit' : ''}" :visible {(more ?: "") != ""} :halign "end" :valign "center" :timeout "10s"
+            :tooltip {more-tip ?: ""} :onclick {more ?: ""} (label :class "icon" :text {more-icon ?: ""}))))
 
-;; Fat slider: icon and value sit inside the track and turn to ink once the fill reaches them.
-(defwidget fat-slider [icon text value cmd ?icon-cmd ?muted]
-  (overlay
-    (scale :class "fat ${muted == true ? 'dim' : ''}" :min 0 :max 101 :value value :onchange cmd :tooltip text)
-    (button :class "fat-icon ${value > 9 && muted != true ? 'lit' : ''}" :halign "start" :tooltip text
-            :active {(icon-cmd ?: "") != ""} :onclick {icon-cmd ?: ""} icon)
-    (label :class "fat-value ${value > 90 && muted != true ? 'lit' : ''}" :halign "end" :text value)))
+;; Less frequent toggle: one plain row, with the state at the right.
+(defwidget mini [icon text detail on cmd tooltip ?tone ?active ?timeout]
+  (button :class "mini ${on ? (tone ?: 'on') : ''}" :timeout {timeout ?: "10s"} :active {active ?: true}
+          :tooltip tooltip :onclick cmd
+    (box :space-evenly false :spacing 12
+      (label :class "icon" :width 24 :visible {!qs.clean} :text icon)
+      (label :hexpand true :xalign 0 :text text)
+      ;; The limit lets wide fonts shorten this instead of widening the panel.
+      (label :class "detail" :limit-width 14 :text detail))))
+
+(defwidget slider [icon text value cmd ?icon-cmd ?muted]
+  (box :class "slider" :space-evenly false :spacing 4
+    (button :class "icon-btn" :tooltip text :active {(icon-cmd ?: "") != ""} :onclick {icon-cmd ?: ""}
+      (label :class "icon" :text icon))
+    (scale :class "${muted == true ? 'dim' : ''}" :hexpand true :min 0 :max 101 :value value :onchange cmd :tooltip text)
+    (label :class "slider-value" :width 36 :xalign 1 :text value)))
 
 (defwidget media []
-  (box :class "media" :space-evenly false :spacing 14
-    (button :class "media-play" :tooltip "Play / pause" :onclick "${qs_cmd} play" {qs.playing ? "󰏤" : "󰐊"})
-    (box :orientation "v" :space-evenly false :hexpand true :valign "center" :spacing 2
-      (label :class "media-title" :xalign 0 :limit-width 30 :tooltip {qs.media}
+  (box :class "media" :space-evenly false :spacing 4
+    (button :class "icon-btn" :tooltip "Play / pause" :onclick "${qs_cmd} play" (label :class "icon" :text {qs.playing ? "󰏤" : "󰐊"}))
+    (box :orientation "v" :space-evenly false :hexpand true :valign "center"
+      (label :class "strong" :xalign 0 :limit-width 38 :tooltip {qs.media}
              :text {qs.media == "" ? "Nothing playing" : replace(qs.media, "^.*? - ", "")})
-      (label :class "media-artist" :xalign 0 :limit-width 34 :visible {qs.media != ""}
+      (label :class "detail" :xalign 0 :limit-width 44 :visible {qs.media != ""}
              :text {replace(qs.media, " - .*$", "")}))
-    (button :class "media-btn" :tooltip "Previous" :onclick "${qs_cmd} prev" "󰒮")
-    (button :class "media-btn" :tooltip "Next" :onclick "${qs_cmd} next" "󰒭")))
+    (button :class "icon-btn" :tooltip "Previous" :onclick "${qs_cmd} prev" (label :class "icon" :text "󰒮"))
+    (button :class "icon-btn" :tooltip "Next" :onclick "${qs_cmd} next" (label :class "icon" :text "󰒭"))))
 
 (defwidget audio-devices []
   (box :orientation "v" :space-evenly false :spacing 24
     (label :visible {!desktop.audio_available} :class "muted" :xalign 0 :wrap true :width 480 :text {desktop.audio_error})
-    (box :visible {desktop.audio_available} :orientation "v" :space-evenly false :spacing 12
+    (box :visible {desktop.audio_available} :orientation "v" :space-evenly false :spacing 8
       (label :class "section-label" :xalign 0 :text "Sound output")
       (label :visible {arraylength(desktop.outputs) == 0} :class "muted" :xalign 0 :text "No output connected")
-      (box :orientation "v" :space-evenly false :spacing 10
+      (box :orientation "v" :space-evenly false :spacing 4
         (for device in {desktop.outputs}
           (button :timeout "10s" :class "device ${device.selected ? 'selected' : ''}"
                   :tooltip {device.name} :onclick "${desktop_cmd} audio output ${device.id}"
-            (label :xalign 0 :wrap true :wrap-mode "wordchar" :width 456 :text "${device.selected ? '󰗠' : '󰝦'}  ${device.name}")))))
-    (box :visible {desktop.audio_available} :orientation "v" :space-evenly false :spacing 12
+            (box :space-evenly false :spacing 12
+              (label :class "icon" :width 24 :text {device.selected ? "󰗠" : "󰝦"})
+              (label :xalign 0 :wrap true :wrap-mode "wordchar" :width 440 :text {device.name}))))))
+    (box :visible {desktop.audio_available} :orientation "v" :space-evenly false :spacing 8
       (label :class "section-label" :xalign 0 :text "Microphone")
       (label :visible {arraylength(desktop.inputs) == 0} :class "muted" :xalign 0 :text "No microphone connected")
-      (box :orientation "v" :space-evenly false :spacing 10
+      (box :orientation "v" :space-evenly false :spacing 4
         (for device in {desktop.inputs}
           (button :timeout "10s" :class "device ${device.selected ? 'selected' : ''}"
                   :tooltip {device.name} :onclick "${desktop_cmd} audio input ${device.id}"
-            (label :xalign 0 :wrap true :wrap-mode "wordchar" :width 456 :text "${device.selected ? '󰗠' : '󰝦'}  ${device.name}")))))))
+            (box :space-evenly false :spacing 12
+              (label :class "icon" :width 24 :text {device.selected ? "󰗠" : "󰝦"})
+              (label :xalign 0 :wrap true :wrap-mode "wordchar" :width 440 :text {device.name}))))))))
 
 (defwidget notification-history []
   (box :orientation "v" :space-evenly false :spacing 20
@@ -89,12 +102,8 @@
     (button :visible {arraylength(desktop.notifications) > 0} :class "compact-btn"
             :onclick "${desktop_cmd} clear-history" "Clear history")))
 
-;; One stop on the page line.
-(defwidget stop [text index]
-  (button :class "stop ${qs_page == index ? 'here' : ''}" :onclick "${qs_cmd} page ${index}"
-    (box :orientation "v" :space-evenly false :spacing 8
-      (box :class "stop-dot" :halign "center")
-      (label :class "stop-name" :text text))))
+(defwidget tab [text index]
+  (button :class "tab ${qs_page == index ? 'here' : ''}" :onclick "${qs_cmd} page ${index}" text))
 
 (defwidget allowed-apps []
   (box :orientation "v" :space-evenly false :spacing 20
@@ -111,36 +120,34 @@
     (label :visible {desktop.apps_available && arraylength(desktop.apps) == 0}
            :class "muted" :xalign 0 :wrap true :width 480
            :text "Apps appear here after sending a notification.")
-    (box :orientation "v" :space-evenly false :spacing 10
+    (box :orientation "v" :space-evenly false :spacing 4
       (for app in {desktop.apps}
         (button :timeout "10s" :class "device ${app.allowed ? 'selected' : ''}"
                 :active {desktop.dnd_available && desktop.apps_available && desktop.apps_editable}
                 :tooltip "${app.name}: ${app.allowed ? 'allowed during DND' : 'silenced during DND'}"
                 :onclick "${desktop_cmd} allow-app ${app.id}"
           (box :space-evenly false :spacing 12
-            (label :width 24 :text {app.allowed ? "󰗠" : "󰝦"})
-            (label :visible {arraylength(app.icons) == 0} :width 24 :text "󰍹")
+            (label :class "icon" :width 24 :text {app.allowed ? "󰗠" : "󰝦"})
+            (label :visible {arraylength(app.icons) == 0} :class "icon" :width 24 :text "󰍹")
             (for icon in {app.icons}
               (image :path icon :image-width 24 :image-height 24))
             (label :hexpand true :xalign 0 :limit-width 25 :tooltip {app.name} :text {app.name})
-            (label :text {app.allowed ? "Allowed" : "Silenced"})))))))
+            (label :class "detail" :text {app.allowed ? "Allowed" : "Silenced"})))))))
 
 (defwidget quick-controls []
   (box :orientation "v" :space-evenly false :spacing 16
     (media)
-    (box :orientation "v" :space-evenly false :spacing 10
-      (fat-slider :icon {qs.vol_muted ? "󰖁" : "󰕾"} :text {qs.vol_muted ? "Volume, muted. Click the icon to unmute." : "Volume. Click the icon to mute."}
-                  :value {qs.vol} :muted {qs.vol_muted} :cmd "${qs_cmd} vol {}" :icon-cmd "${qs_cmd} mute")
-      (fat-slider :icon "󰃟" :text "Brightness" :value {qs.bright} :cmd "${qs_cmd} bright {}"))
-    (box :orientation "v" :space-evenly false :spacing 10
-      (box :spacing 10 :space-evenly true
-        (tile :icon {qs.mic_muted ? "󰍭" : "󰍬"} :text "Microphone" :detail {qs.mic_muted ? "Muted" : "On"}
-              :on {!qs.mic_muted} :cmd "${qs_cmd} mic")
-        (tile :icon "󰌌" :text "Keyboard" :detail {qs.kbd} :on {qs.kbd == "VI"} :cmd "${qs_cmd} kbd")
-        (tile :icon "󰍹" :text "Display" :detail "${qs.hz} Hz" :on {qs.hz >= 144} :cmd "${qs_cmd} hz"))
-      (box :spacing 10 :space-evenly true
+    (box :orientation "v" :space-evenly false
+      (slider :icon {qs.vol_muted ? "󰖁" : "󰕾"} :text {qs.vol_muted ? "Volume, muted. Click the icon to unmute." : "Volume. Click the icon to mute."}
+              :value {qs.vol} :muted {qs.vol_muted} :cmd "${qs_cmd} vol {}" :icon-cmd "${qs_cmd} mute")
+      (slider :icon "󰃟" :text "Brightness" :value {qs.bright} :cmd "${qs_cmd} bright {}"))
+    (box :orientation "v" :space-evenly false :spacing 8
+      (box :spacing 8
         (tile :icon {qs.wifi == "" ? "󰖪" : "󰖩"} :text "Wi-Fi" :detail {qs.wifi == "" ? "Offline" : qs.wifi}
               :on {qs.wifi != ""} :cmd "${qs_cmd} wifi")
+        (tile :icon {qs.mic_muted ? "󰍭" : "󰍬"} :text "Microphone" :detail {qs.mic_muted ? "Muted" : "On"}
+              :on {!qs.mic_muted} :cmd "${qs_cmd} mic"))
+      (box :spacing 8
         (tile :icon {desktop.dnd ? "󰂛" : "󰂚"} :text "Do not disturb" :tone "mode"
               :detail {desktop.dnd_available ? (desktop.dnd ? (desktop.allowed_count > 0 ? "On · ${desktop.allowed_count} allowed" : "On") : "Off") : "Unavailable"}
               :tooltip "Silence notifications except allowed apps. Keep silenced notifications in History."
@@ -149,64 +156,67 @@
         (tile :icon "󰅶" :text "Keep awake" :tone "mode" :detail {desktop.afk ? "AFK on" : "Off"}
               :tooltip "Keep screen awake while lid is open. Lid close or sleep turns this off."
               :on {desktop.afk} :cmd "${afk_cmd} toggle"))
-      (box :spacing 10 :space-evenly true
-        (tile :icon "󰌪" :text "Battery Saver" :tone "mode" :detail {qs.battery.enabled ? "On" : "Off"}
+      (box :spacing 8
+        (tile :icon "󰌪" :text "Battery saver" :tone "mode" :detail {qs.battery.enabled ? "On" : "Off"}
               :tooltip {qs.battery.detail} :timeout "1m"
               :on {qs.battery.enabled} :active {qs.battery.available} :cmd "${qs_cmd} battery")
-        (tile :icon "󰢏" :text "Login tracking"
-              :detail {desktop.login_tracking.available ? (desktop.login_tracking.setup ? "Setup required" : (desktop.login_tracking.enabled ? "On" : "Off")) : "Unavailable"}
-              :tooltip "Require your application password to change future login recording. Existing history keeps its seven-day expiry."
-              :on {desktop.login_tracking.enabled} :active {desktop.login_tracking.available}
-              :cmd "${desktop_cmd} login-tracking")
-        (tile :icon "󰔛" :text "Timer" :detail "Stopwatch too" :on false
-              :tooltip "Start a countdown or stopwatch. Active timers appear beside the clock."
-              :cmd "${qs_cmd} timer"))
-      (box :spacing 10 :space-evenly true
-        ;; Battery Saver owns the panels while on and restores only those it stopped.
-        ;; Clean mode hides them too; the Conky choice returns when it turns off.
-        (tile :icon "󰕮" :text "Conky"
-              :detail {qs.battery.enabled ? "Battery Saver" : (qs.clean ? "Clean mode" : (qs.conky ? "On" : "Off"))}
-              :tooltip "Show or hide all desktop Conky panels. Stays off after reboot until switched back on."
-              :on {qs.conky && !qs.battery.enabled && !qs.clean} :active {!qs.battery.enabled && !qs.clean} :timeout "30s"
-              :cmd "${qs_cmd} conky")
-        (tile :icon "󰃢" :text "Clean mode" :tone "mode" :detail {qs.clean ? "On" : "Off"}
-              :tooltip "Plain look for screen sharing: windows, Polybar, this panel, terminal, tmux and prompt. Hides Conky. Super+Shift+I."
-              :on {qs.clean} :timeout "30s" :cmd "${qs_cmd} clean")
         (tile :icon "󰟅" :text "Listen" :tone "mode" :detail {qs.listen ? "On" : "Off"}
               :tooltip "Keep the last minute of microphone and desktop audio in memory. Super+/ sends its transcript to Claude and shows the answer."
               :on {qs.listen} :cmd "${listen_cmd} toggle" :more "${listen_cmd} edit"
-              :more-icon "󰏫" :more-tip "Edit context, model and effort")))))
+              :more-icon "󰏫" :more-tip "Edit context, model and effort"))
+      ;; These two pick a value rather than switch on, so they never fill.
+      (box :spacing 8
+        (tile :icon "󰌌" :text "Keyboard" :detail {qs.kbd} :on false :cmd "${qs_cmd} kbd")
+        (tile :icon "󰍹" :text "Display" :detail "${qs.hz} Hz" :on false :cmd "${qs_cmd} hz")))
+    (box :orientation "v" :space-evenly false
+      (box :spacing 8
+        ;; Battery Saver owns the panels while on and restores only those it stopped.
+        ;; Clean mode hides them too; the Conky choice returns when it turns off.
+        (mini :icon "󰕮" :text "Widgets"
+              :detail {qs.battery.enabled ? "Battery saver" : (qs.clean ? "Clean mode" : (qs.conky ? "On" : "Off"))}
+              :tooltip "Show or hide all desktop Conky panels. Stays off after reboot until switched back on."
+              :on {qs.conky && !qs.battery.enabled && !qs.clean} :active {!qs.battery.enabled && !qs.clean} :timeout "30s"
+              :cmd "${qs_cmd} conky")
+        (mini :icon "󰃢" :text "Clean mode" :tone "mode" :detail {qs.clean ? "On" : "Off"}
+              :tooltip "Plain look for screen sharing: windows, Polybar, this panel, terminal, tmux and prompt. Hides Conky. Super+Shift+I."
+              :on {qs.clean} :timeout "30s" :cmd "${qs_cmd} clean"))
+      (box :spacing 8
+        (mini :icon "󰔛" :text "Timer" :detail "Stopwatch too" :on false
+              :tooltip "Start a countdown or stopwatch. Active timers appear beside the clock."
+              :cmd "${qs_cmd} timer")
+        (mini :icon "󰢏" :text "Login tracking"
+              :detail {desktop.login_tracking.available ? (desktop.login_tracking.setup ? "Not set up" : (desktop.login_tracking.enabled ? "On" : "Off")) : "Unavailable"}
+              :tooltip "Require your application password to change future login recording. Existing history keeps its seven-day expiry."
+              :on {desktop.login_tracking.enabled} :active {desktop.login_tracking.available}
+              :cmd "${desktop_cmd} login-tracking")))))
 
 (defwidget flyout []
-  (box :class "qs-panel ${qs.clean ? 'clean' : ''}" :orientation "v" :space-evenly false :spacing 20
-    (box :class "header" :space-evenly false :spacing 16
-      ;; Same two-tone tile as the bar clock that opens this panel.
-      (box :class "clock" :space-evenly false :valign "center"
-        (label :class "clock-time" :text {formattime(EWW_TIME, "%I:%M")})
-        (label :class "clock-half" :text {formattime(EWW_TIME, "%p")}))
-      (box :orientation "v" :space-evenly false :hexpand true :valign "center" :spacing 2
-        (label :class "weekday" :xalign 0 :text {formattime(EWW_TIME, "%A")})
-        (label :class "date" :xalign 0 :text {formattime(EWW_TIME, "%d %B")})
-        (label :class "event" :xalign 0 :visible {theme_event != ""} :text "${theme_event} theme"))
-      (button :class "close" :valign "start" :tooltip "Close quick settings (Super+Escape)"
-              :timeout "10s" :onclick "${qs_cmd} close" "󰅖"))
+  (box :class "qs-panel ${qs.clean ? 'clean' : ''}" :orientation "v" :space-evenly false :spacing 16
+    (box :space-evenly false
+      (box :orientation "v" :space-evenly false :hexpand true
+        (label :class "clock" :xalign 0 :text {formattime(EWW_TIME, "%-I:%M %p")})
+        (label :class "muted" :xalign 0
+               :text "${formattime(EWW_TIME, '%A, %d %B')}${theme_event != '' ? ' · ' : ''}${theme_event}"))
+      (button :class "icon-btn" :valign "start" :tooltip "Close quick settings (Super+Escape)"
+              :timeout "10s" :onclick "${qs_cmd} close" (label :class "icon" :text "󰅖")))
+    (box :spacing 8
+      (tab :text "Controls" :index 0)
+      (tab :text "Audio" :index 1)
+      (tab :text "History" :index 2))
     (stack :selected qs_page :transition "none" :same-size false :vexpand true
       (scroll :vexpand true :hscroll false (quick-controls))
       (scroll :vexpand true :hscroll false (audio-devices))
       (scroll :vexpand true :hscroll false (notification-history))
       (scroll :vexpand true :hscroll false (allowed-apps)))
-    (box :class "line" :space-evenly true
-      (stop :text "Controls" :index 0)
-      (stop :text "Audio" :index 1)
-      (stop :text "History" :index 2))
     (box :class "footer" :space-evenly false :spacing 12
-      (label :class "footer-text" :hexpand true :xalign 0 :text "󰢮  ${qs.gpu}")
+      (label :class "icon muted" :width 24 :text "󰢮")
+      (label :class "detail" :hexpand true :xalign 0 :text {qs.gpu})
       (button :class "footer-btn" :onclick "${qs_cmd} updates" {updates}))))
 
 ;; 22px matches the i3 window edge; 52px sits just under the 8+36px bar.
 (defwindow flyout [?panel_height]
   :monitor 0
-  :geometry (geometry :x "-22px" :y "52px" :width "560px" :height {panel_height ?: "780px"} :anchor "top right")
+  :geometry (geometry :x "-22px" :y "52px" :width "560px" :height {panel_height ?: "720px"} :anchor "top right")
   :stacking "fg"
   ;; Keep the panel above fullscreen apps.
   :wm-ignore true
@@ -218,8 +228,8 @@
   (box :class "qs-panel ${ask.clean ? 'clean' : ''}" :orientation "v" :space-evenly false :spacing 12
     (box :space-evenly false :spacing 16
       (label :class "section-label" :hexpand true :xalign 0 :wrap true :width 440 :text {ask.title})
-      (button :class "close" :valign "start" :tooltip "Close answer (Super+Escape)"
-              :timeout "10s" :onclick "${qs_cmd} close" "󰅖"))
+      (button :class "icon-btn" :valign "start" :tooltip "Close answer (Super+Escape)"
+              :timeout "10s" :onclick "${qs_cmd} close" (label :class "icon" :text "󰅖")))
     (label :visible {ask.body != ""} :xalign 0 :wrap true :wrap-mode "wordchar" :width 500
            :text {ask.body})))
 

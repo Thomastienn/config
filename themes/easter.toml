@@ -1,43 +1,45 @@
-# Easter: Daffodil yellow and spring sky.
+# Easter: Spring-sky wall, daffodil yellow.
 # Apply with: theme apply themes/easter.toml
 name = "Easter Primrose"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1A1B1D"
-surface = "#292C30"
-text = "#E2E7EF"
-muted = "#AAAEB4"
-primary = "#E5C96B"
-secondary = "#9CC4DE"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#477695"
+background = "#101D27"
+surface = "#1C2B36"
+text = "#F1E8D6"
+muted = "#9EABB5"
+primary = "#F0D060"
+secondary = "#A5CCE0"
 warning = "#DCC38A"
 error = "#DBA0AB"
-border = "#4E535B"
-separator = "#656D79"
-selection = "#323D4A"
+border = "#3B4D5A"
+separator = "#596C79"
+selection = "#2D4656"
 urgent_background = "#382834"
-pane_border = "#32353A"
-gradient_start = "#302D22"
-gradient_end = "#232D37"
+pane_border = "#20303B"
+gradient_start = "#192E3C"
+gradient_end = "#152632"
 menu_text = "#FFFFFF"
-panel_separator = "#61676F"
-shade1 = "#242629"
-shade3 = "#2F3237"
-shade4 = "#33373D"
-shade5 = "#3A4049"
-shade6 = "#40464E"
-shade7 = "#454B53"
+panel_separator = "#566671"
+shade1 = "#17252E"
+shade3 = "#20303B"
+shade4 = "#253742"
+shade5 = "#2A3C48"
+shade6 = "#2F414D"
+shade7 = "#344653"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Sand"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1A1B1D", "#DC7083", "#9EBA6E", "#E2C291",
-  "#87B2BF", "#947FB8", "#87B2BF", "#E2E7EF",
-  "#4E535B", "#E48696", "#A4C76A", "#EEC991",
+  "#101D27", "#DC7083", "#9EBA6E", "#E2C291",
+  "#87B2BF", "#947FB8", "#87B2BF", "#F1E8D6",
+  "#677782", "#E48696", "#A4C76A", "#EEC991",
   "#86C1D4", "#A890D1", "#86C1D4", "#F6F0E8",
 ]
 bat = "Monokai Extended"

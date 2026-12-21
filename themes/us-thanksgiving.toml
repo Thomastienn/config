@@ -1,43 +1,45 @@
-# US Thanksgiving: Russet and corn gold.
+# US Thanksgiving: Russet wall, corn gold.
 # Apply with: theme apply themes/us-thanksgiving.toml
 name = "US Thanksgiving Harvest"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1D1A19"
-surface = "#302926"
-text = "#F0E7DC"
-muted = "#B6ABA4"
-primary = "#E5AC95"
-secondary = "#D2C68D"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#864834"
+background = "#261813"
+surface = "#36251F"
+text = "#F1E8D6"
+muted = "#B6A5A0"
+primary = "#E6B45A"
+secondary = "#DE9A7C"
 warning = "#DCC38A"
 error = "#DDA1A7"
-border = "#5A4B46"
-separator = "#78635B"
-selection = "#49382D"
+border = "#5A453E"
+separator = "#7A635C"
+selection = "#563B32"
 urgent_background = "#3C2727"
-pane_border = "#3A302E"
-gradient_start = "#372924"
-gradient_end = "#332921"
+pane_border = "#3B2923"
+gradient_start = "#3B251E"
+gradient_end = "#311F19"
 menu_text = "#FFFFFF"
-panel_separator = "#6F5F59"
-shade1 = "#292322"
-shade3 = "#362E2B"
-shade4 = "#3C322F"
-shade5 = "#483834"
-shade6 = "#4D3D39"
-shade7 = "#52433D"
+panel_separator = "#715E59"
+shade1 = "#2E1F1A"
+shade3 = "#3B2923"
+shade4 = "#422F28"
+shade5 = "#48342D"
+shade6 = "#4D3932"
+shade7 = "#533E38"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Orange"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1D1A19", "#E06E77", "#9DBB6D", "#E8C086",
-  "#86B3BE", "#9A7FAE", "#86B3BE", "#F0E7DC",
-  "#5A4B46", "#E9838A", "#A3C769", "#F3C887",
+  "#261813", "#E06E77", "#9DBB6D", "#E8C086",
+  "#86B3BE", "#9A7FAE", "#86B3BE", "#F1E8D6",
+  "#837069", "#E9838A", "#A3C769", "#F3C887",
   "#85C2D3", "#AE8FC7", "#85C2D3", "#F6F0E8",
 ]
 bat = "Monokai Extended"

@@ -16,7 +16,7 @@ SUPER = (133, 134)
 LOCKED = 248
 
 
-WARNING = "%{T7}󰌾%{T-} Win locked? Fn+Win"
+WARNING = "%{T3}󰌾%{O6}%{T2}Win locked? Fn+Win%{T-}"
 HIDE_MS = 3000
 
 

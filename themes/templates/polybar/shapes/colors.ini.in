@@ -11,9 +11,8 @@
 
 ;; Use pywal.sh in scripts directory to use colors from an image/wallpaper.
 
-;; Cozy Mint, coordinated with the wallpaper
-; Floating islands: modules sit on sage capsules over a transparent bar
 background = {{colors.surface}}
+; Solid pills on the painted wall
 bar = #00000000
 ink = {{colors.background}}
 foreground = {{colors.text}}

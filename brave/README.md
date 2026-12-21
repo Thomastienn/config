@@ -17,18 +17,18 @@ to **Dark** in browser settings.
 
 | Color | Hex | Use |
 | --- | --- | --- |
-| Near-black | `#191B19` | Window frame, inactive tabs, address bar |
-| Dark sage | `#272C27` | Toolbar and active tab surface |
-| Cream | `#EEE8DC` | Address bar, toolbar and bookmark text |
-| Mint | `#A7CCAE` | Active tab text and toolbar icons |
-| Muted sage | `#ABAFA4` | Inactive tab text |
-| Lavender | `#C0AFD5` | Chromium new-tab header |
+| Near-black blue | `#121D27` | Window frame, inactive tabs, address bar |
+| Dark slate | `#1E2B37` | Toolbar and active tab surface |
+| Cream | `#F1E8D6` | Address bar, toolbar and bookmark text |
+| Amber | `#E8A24A` | Active tab text and toolbar icons |
+| Muted slate | `#9FABB6` | Inactive tab text |
+| Mint | `#9CCBA8` | Chromium new-tab header |
 
 ## New tab page
 
 Brave manages its new-tab background separately. Open a new tab, click
 **Customize**, then choose a solid background or upload
-[`wallpapers/hoppers.png`](../wallpapers/hoppers.png) to match the desktop.
+`~/.local/state/thomas-config/theme/wallpaper.png` to match the desktop.
 The `ntp_*` colors also support Chromium's standard new-tab page.
 
 ## Edit or remove

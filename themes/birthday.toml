@@ -1,43 +1,45 @@
-# Birthday: Periwinkle and confetti pink.
+# Birthday: Periwinkle wall, candle yellow, confetti pink.
 # Apply with: theme apply themes/birthday.toml
 name = "Birthday Confetti"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1A1A1D"
-surface = "#2A2A30"
-text = "#ECE8E1"
-muted = "#A9AEB4"
-primary = "#A6BCDF"
-secondary = "#D1A6C3"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#4A5C94"
+background = "#171B28"
+surface = "#242938"
+text = "#F1E8D6"
+muted = "#A4A9B7"
+primary = "#F2C14E"
+secondary = "#EE9AA8"
 warning = "#E0BF8A"
 error = "#DBA0AA"
-border = "#4B4F5C"
-separator = "#61687A"
-selection = "#3D394B"
+border = "#434A5C"
+separator = "#61697B"
+selection = "#394259"
 urgent_background = "#362836"
-pane_border = "#31323A"
-gradient_start = "#2B2B38"
-gradient_end = "#2C2935"
+pane_border = "#282D3C"
+gradient_start = "#242B3E"
+gradient_end = "#1E2333"
 menu_text = "#FFFFFF"
-panel_separator = "#5E6270"
-shade1 = "#242429"
-shade3 = "#2F2F37"
-shade4 = "#33343D"
-shade5 = "#3A3B49"
-shade6 = "#3F404E"
-shade7 = "#444553"
+panel_separator = "#5D6373"
+shade1 = "#1E2230"
+shade3 = "#282D3C"
+shade4 = "#2E3444"
+shade5 = "#33394A"
+shade6 = "#383E4F"
+shade7 = "#3D4355"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Blue"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1A1A1D", "#D97283", "#A0B978", "#DFC391",
-  "#88B0C8", "#9281B7", "#88B0C8", "#ECE8E1",
-  "#4B4F5C", "#E28796", "#A6C674", "#EBCA91",
+  "#171B28", "#D97283", "#A0B978", "#DFC391",
+  "#88B0C8", "#9281B7", "#88B0C8", "#F1E8D6",
+  "#6E7484", "#E28796", "#A6C674", "#EBCA91",
   "#87BFDD", "#A591D1", "#87BFDD", "#F6F0E8",
 ]
 bat = "Monokai Extended"

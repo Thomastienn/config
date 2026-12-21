@@ -1,43 +1,45 @@
-# Valentine: Red rose and warm cream.
+# Valentine: Rose wall, warm cream, soft red.
 # Apply with: theme apply themes/valentine.toml
 name = "Valentine Rose"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1C1919"
-surface = "#2F2928"
-text = "#F2E0DE"
-muted = "#B7AAA9"
-primary = "#D95F6B"
-secondary = "#EFDCCB"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#A13B46"
+background = "#271717"
+surface = "#362424"
+text = "#F1E8D6"
+muted = "#B6A4A4"
+primary = "#EFD9BE"
+secondary = "#E8857A"
 warning = "#DFC18A"
 error = "#DCA0A9"
-border = "#594B4A"
-separator = "#776361"
-selection = "#46322F"
+border = "#5A4444"
+separator = "#7A6262"
+selection = "#56393A"
 urgent_background = "#3C2728"
-pane_border = "#393130"
-gradient_start = "#37272A"
-gradient_end = "#332C28"
+pane_border = "#3B2829"
+gradient_start = "#3C2425"
+gradient_end = "#321E1E"
 menu_text = "#FFFFFF"
-panel_separator = "#6E5F5E"
-shade1 = "#282323"
-shade3 = "#362E2D"
-shade4 = "#3B3332"
-shade5 = "#463938"
-shade6 = "#4C3E3D"
-shade7 = "#514342"
+panel_separator = "#715E5E"
+shade1 = "#2E1E1E"
+shade3 = "#3B2829"
+shade4 = "#432E2E"
+shade5 = "#483333"
+shade6 = "#4E3838"
+shade7 = "#533D3E"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Red"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1C1919", "#E16C7D", "#9EB976", "#E9BF8B",
-  "#87B1C7", "#9B7DB3", "#87B1C7", "#F2E0DE",
-  "#594B4A", "#EA828F", "#A4C672", "#F5C68B",
+  "#271717", "#E16C7D", "#9EB976", "#E9BF8B",
+  "#87B1C7", "#9B7DB3", "#87B1C7", "#F1E8D6",
+  "#836F6F", "#EA828F", "#A4C672", "#F5C68B",
   "#86C0DC", "#AF8ECC", "#86C0DC", "#F6F0E8",
 ]
 bat = "Monokai Extended"

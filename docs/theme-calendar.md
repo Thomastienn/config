@@ -23,10 +23,10 @@ afterward. Most smaller events start zero or one day early. Edit each window fre
 
 Each of the 38 enabled holiday events has its own complete preset and distinct palette.
 Cozy Mint is used only as the fallback outside event windows. Event presets color
-the desktop and terminal, with matching installed Mint-Y GTK accents. They share
-Cozy Mint's calibration: a near-neutral dark background with a slight event tint,
-quiet muted text and accents in the event's hues. Layout,
-fonts, icons, cursor and wallpaper stay unchanged. Edit the complete preset for
+the desktop, terminal and wall, with matching installed Mint-Y GTK accents. They share
+Cozy Mint's calibration: dark tones mixed from the wall, quiet muted text and
+accents in the event's hues. Layout, fonts, icons, cursor and the gecko stay
+unchanged. Edit the complete preset for
 further customization. Overlapping events still select just one winner.
 The normal theme engine renders templates into local generated state and reloads
 supported apps. Automatic switching also updates the local, gitignored
@@ -107,43 +107,43 @@ points to a separate editable preset.
 
 | Event | Preset | Palette |
 | --- | --- | --- |
-| New Year | [new-year.toml](../themes/new-year.toml) | Midnight blue, champagne gold, ice blue |
-| Valentine | [valentine.toml](../themes/valentine.toml) | Red rose and warm cream |
-| International Women Day | [international-women-day.toml](../themes/international-women-day.toml) | Violet, lilac, gold |
-| Earth Day | [earth-day.toml](../themes/earth-day.toml) | Forest green, leaf green, river blue |
-| Vietnam Reunification | [vietnam-reunification.toml](../themes/vietnam-reunification.toml) | Flag red and star gold |
-| International Labour Day | [international-labour-day.toml](../themes/international-labour-day.toml) | Iron brown, brick, brass |
-| Vietnam Children Day | [vietnam-children-day.toml](../themes/vietnam-children-day.toml) | Pool blue, sunshine yellow, aqua |
-| Canada Day | [canada-day.toml](../themes/canada-day.toml) | Maple red and warm white |
-| Vietnam War Invalids and Martyrs Day | [vietnam-martyrs-day.toml](../themes/vietnam-martyrs-day.toml) | Quiet earth, incense gold, muted red |
-| Vietnam National Day | [vietnam-national-day.toml](../themes/vietnam-national-day.toml) | Star gold and flag red on dark ochre |
-| Vietnam Women Day | [vietnam-women-day.toml](../themes/vietnam-women-day.toml) | Lotus pink and sage |
-| Halloween | [halloween.toml](../themes/halloween.toml) | Pumpkin orange and violet |
-| Remembrance Day | [remembrance.toml](../themes/remembrance.toml) | Poppy red and khaki on charcoal |
-| Vietnam Teachers Day | [vietnam-teachers-day.toml](../themes/vietnam-teachers-day.toml) | Chalk green and ochre |
-| Vietnam Culture Day | [vietnam-culture-day.toml](../themes/vietnam-culture-day.toml) | Lacquer brown, antique gold, jade |
-| Christmas | [christmas.toml](../themes/christmas.toml) | Evergreen, holly red, warm white |
-| International Peace Day | [international-peace-day.toml](../themes/international-peace-day.toml) | Sky blue and olive white |
-| International Family Day | [international-family-day.toml](../themes/international-family-day.toml) | Warm terracotta and sage |
-| Vietnam Family Day | [vietnam-family-day.toml](../themes/vietnam-family-day.toml) | Rice-paddy green and lantern amber |
-| Mother Day | [mother-day.toml](../themes/mother-day.toml) | Carnation pink and lilac |
-| Father Day | [father-day.toml](../themes/father-day.toml) | Indigo and leather tan |
-| Canada Thanksgiving | [canada-thanksgiving.toml](../themes/canada-thanksgiving.toml) | Maple gold and harvest sage |
-| US Thanksgiving | [us-thanksgiving.toml](../themes/us-thanksgiving.toml) | Russet and corn gold |
-| Tet Nguyen Dan | [tet.toml](../themes/tet.toml) | Apricot-blossom yellow and lucky red |
-| Hung Kings Commemoration | [hung-kings.toml](../themes/hung-kings.toml) | Bronze and temple green |
-| Tet Doan Ngo | [tet-doan-ngo.toml](../themes/tet-doan-ngo.toml) | Herb-leaf green and midday gold |
-| Vu Lan | [vu-lan.toml](../themes/vu-lan.toml) | White rose and red rose |
-| Mid Autumn | [mid-autumn.toml](../themes/mid-autumn.toml) | Moonlit navy, lantern amber, peach |
-| Vesak | [vesak.toml](../themes/vesak.toml) | Saffron gold and pale lotus |
-| St Patrick Day | [st-patrick-day.toml](../themes/st-patrick-day.toml) | Shamrock green and gold |
-| Good Friday | [good-friday.toml](../themes/good-friday.toml) | Quiet violet and stone |
-| Easter | [easter.toml](../themes/easter.toml) | Daffodil yellow and spring sky |
-| Victoria Day | [victoria-day.toml](../themes/victoria-day.toml) | Royal plum and gold |
-| National Indigenous Peoples Day | [indigenous-peoples-day.toml](../themes/indigenous-peoples-day.toml) | Earth and summer sage; no borrowed sacred motifs |
-| Alberta Heritage Day | [alberta-heritage-day.toml](../themes/alberta-heritage-day.toml) | Prairie sky blue and wheat gold |
-| Canada Labour Day | [canada-labour-day.toml](../themes/canada-labour-day.toml) | Steel blue and copper |
-| National Day for Truth and Reconciliation | [truth-and-reconciliation.toml](../themes/truth-and-reconciliation.toml) | Orange and quiet linen |
-| Boxing Day | [boxing-day.toml](../themes/boxing-day.toml) | Ice blue and silver |
-| Birthday | [birthday.toml](../themes/birthday.toml) | Periwinkle and confetti pink |
-| Anniversary | [anniversary.toml](../themes/anniversary.toml) | Rose and champagne gold |
+| New Year | [new-year.toml](../themes/new-year.toml) | Midnight wall, champagne gold, ice blue |
+| Valentine | [valentine.toml](../themes/valentine.toml) | Rose wall, warm cream, soft red |
+| International Women Day | [international-women-day.toml](../themes/international-women-day.toml) | Violet wall, gold, lilac |
+| Earth Day | [earth-day.toml](../themes/earth-day.toml) | Forest wall, sun gold, river blue |
+| Vietnam Reunification | [vietnam-reunification.toml](../themes/vietnam-reunification.toml) | Flag-red wall, star gold |
+| International Labour Day | [international-labour-day.toml](../themes/international-labour-day.toml) | Brick wall, brass |
+| Vietnam Children Day | [vietnam-children-day.toml](../themes/vietnam-children-day.toml) | Pool-blue wall, sunshine yellow, aqua |
+| Canada Day | [canada-day.toml](../themes/canada-day.toml) | Maple-red wall, warm white |
+| Vietnam War Invalids and Martyrs Day | [vietnam-martyrs-day.toml](../themes/vietnam-martyrs-day.toml) | Quiet earth wall, incense gold, muted red |
+| Vietnam National Day | [vietnam-national-day.toml](../themes/vietnam-national-day.toml) | Ochre wall, star gold, flag red |
+| Vietnam Women Day | [vietnam-women-day.toml](../themes/vietnam-women-day.toml) | Lotus wall, pale pink, sage |
+| Halloween | [halloween.toml](../themes/halloween.toml) | Pumpkin wall, candle orange, violet |
+| Remembrance Day | [remembrance.toml](../themes/remembrance.toml) | Charcoal wall, poppy red, khaki |
+| Vietnam Teachers Day | [vietnam-teachers-day.toml](../themes/vietnam-teachers-day.toml) | Chalkboard wall, ochre |
+| Vietnam Culture Day | [vietnam-culture-day.toml](../themes/vietnam-culture-day.toml) | Lacquer wall, antique gold, jade |
+| Christmas | [christmas.toml](../themes/christmas.toml) | Pine wall, candle gold, holly red |
+| International Peace Day | [international-peace-day.toml](../themes/international-peace-day.toml) | Sky-blue wall, olive white |
+| International Family Day | [international-family-day.toml](../themes/international-family-day.toml) | Terracotta wall, apricot, sage |
+| Vietnam Family Day | [vietnam-family-day.toml](../themes/vietnam-family-day.toml) | Rice-paddy wall, lantern amber |
+| Mother Day | [mother-day.toml](../themes/mother-day.toml) | Carnation wall, blush, honey |
+| Father Day | [father-day.toml](../themes/father-day.toml) | Indigo wall, leather tan |
+| Canada Thanksgiving | [canada-thanksgiving.toml](../themes/canada-thanksgiving.toml) | Maple wall, gold, harvest sage |
+| US Thanksgiving | [us-thanksgiving.toml](../themes/us-thanksgiving.toml) | Russet wall, corn gold |
+| Tet Nguyen Dan | [tet.toml](../themes/tet.toml) | Lucky-red wall, apricot-blossom yellow |
+| Hung Kings Commemoration | [hung-kings.toml](../themes/hung-kings.toml) | Bronze wall, gold, temple green |
+| Tet Doan Ngo | [tet-doan-ngo.toml](../themes/tet-doan-ngo.toml) | Herb-leaf wall, midday gold |
+| Vu Lan | [vu-lan.toml](../themes/vu-lan.toml) | Plum wall, white rose, red rose |
+| Mid Autumn | [mid-autumn.toml](../themes/mid-autumn.toml) | Moonlit navy wall, lantern amber, peach |
+| Vesak | [vesak.toml](../themes/vesak.toml) | Saffron wall, gold, pale lotus |
+| St Patrick Day | [st-patrick-day.toml](../themes/st-patrick-day.toml) | Shamrock wall, gold |
+| Good Friday | [good-friday.toml](../themes/good-friday.toml) | Quiet violet wall, stone |
+| Easter | [easter.toml](../themes/easter.toml) | Spring-sky wall, daffodil yellow |
+| Victoria Day | [victoria-day.toml](../themes/victoria-day.toml) | Royal plum wall, gold |
+| National Indigenous Peoples Day | [indigenous-peoples-day.toml](../themes/indigenous-peoples-day.toml) | Earth wall, summer sage; no borrowed symbols |
+| Alberta Heritage Day | [alberta-heritage-day.toml](../themes/alberta-heritage-day.toml) | Prairie-sky wall, wheat gold |
+| Canada Labour Day | [canada-labour-day.toml](../themes/canada-labour-day.toml) | Steel-blue wall, copper |
+| National Day for Truth and Reconciliation | [truth-and-reconciliation.toml](../themes/truth-and-reconciliation.toml) | Orange wall, quiet linen |
+| Boxing Day | [boxing-day.toml](../themes/boxing-day.toml) | Winter-blue wall, ice, brass |
+| Birthday | [birthday.toml](../themes/birthday.toml) | Periwinkle wall, candle yellow, confetti pink |
+| Anniversary | [anniversary.toml](../themes/anniversary.toml) | Rose wall, champagne gold |

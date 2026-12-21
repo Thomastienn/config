@@ -74,40 +74,6 @@ offset-y = 0
 ; Background ARGB color (e.g. #f00, #ff992a, #ddff1023)
 background = ${color.bar}
 
-; The line: Polybar runs this gradient from the top border (y=8) to y=height (36),
-; so 29 stops are one per pixel row. Stops 17-19 draw a soft 2px rule through the
-; bar's middle, across the whole screen. Beads and plates cover it; stops sit on it.
-; Recount the stops if height or border-top-size changes.
-background-0 = #00000000
-background-1 = #00000000
-background-2 = #00000000
-background-3 = #00000000
-background-4 = #00000000
-background-5 = #00000000
-background-6 = #00000000
-background-7 = #00000000
-background-8 = #00000000
-background-9 = #00000000
-background-10 = #00000000
-background-11 = #00000000
-background-12 = #00000000
-background-13 = #00000000
-background-14 = #00000000
-background-15 = #00000000
-background-16 = #00000000
-background-17 = #B3{{hex.primary}}
-background-18 = #B3{{hex.primary}}
-background-19 = #B3{{hex.primary}}
-background-20 = #00000000
-background-21 = #00000000
-background-22 = #00000000
-background-23 = #00000000
-background-24 = #00000000
-background-25 = #00000000
-background-26 = #00000000
-background-27 = #00000000
-background-28 = #00000000
-
 ; Foreground ARGB color (e.g. #f00, #ff992a, #ddff1023)
 foreground = ${color.foreground}
 
@@ -120,8 +86,7 @@ foreground = ${color.foreground}
 ; doesn't get rounded
 ; Individual top/bottom values can be defined using:
 ;   radius-{top,bottom}
-radius-top = 0
-radius-bottom = 0
+radius = 12
 
 ; Under-/overline pixel size and argb color
 ; Individual values can be defined using:
@@ -142,7 +107,7 @@ underline-color = ${color.foreground}
 ; following horizontal space on the bar:
 ;   width - border-right-size - border-left-size
 border-size = 0
-; Transparent borders line the islands up with i3 window edges (gaps 15 x dpi 1.5).
+; Transparent borders line the pills up with i3 window edges (gaps 15 x dpi 1.5).
 border-color = #00000000
 border-left-size = 22
 border-right-size = 22
@@ -170,31 +135,27 @@ module-margin-right = 0
 ;   font-3 = FontAwesome:size=10
 ; See the Fonts wiki page for more details
 
-; Propo keeps Comic text monospaced while reserving full icon widths.
-font-0 = "{{fonts.proportional}}:style=Regular:pixelsize=12;3"
-font-1 = "{{fonts.proportional}}:style=Bold:size=24;5"
-font-2 = "{{fonts.proportional}}:style=Bold:size=16;4"
-; Island caps: sized so the rounded ends fill the 36px bar height.
-font-3 = "{{fonts.proportional}}:style=Regular:pixelsize=29;0"
-; Station bullets, all one size. A bullet's advance equals its pixelsize in this
-; font, which the ink disc under each one relies on.
-font-4 = "{{fonts.proportional}}:style=Regular:pixelsize=20;4"
-; Clock digits.
-font-5 = "{{fonts.proportional}}:style=Bold:pixelsize=13;3"
-; Every bead icon, all from the Material Design set, matching the 16px tray icons.
-font-6 = "{{fonts.proportional}}:style=Regular:pixelsize=14;3"
+font-0 = "{{fonts.ui}}:style=Regular:pixelsize=14;2"
+font-1 = "{{fonts.ui}}:style=Bold:pixelsize=14;2"
+; Icons, matching the 16px tray icons.
+font-2 = "{{fonts.proportional}}:style=Regular:pixelsize=16;1"
+; Symbols in window titles that the interface font lacks.
+font-3 = "DejaVu Sans:pixelsize=13;2"
+; Pill ends: Polybar draws these half circles 1.62 times their size, so 22.6 fills the 36px bar.
+font-4 = "{{fonts.proportional}}:style=Regular:pixelsize=22.6;4"
+; Square behind the current workspace.
+font-5 = "{{fonts.proportional}}:style=Regular:pixelsize=25;4"
 
 ; Modules are added to one of the available blocks
 ;   modules-left = cpu ram
 ;   modules-center = xwindow xbacklight
 ;   modules-right = ipc clock
 
-; One bead per item, with the line showing between them. Beads are split between
-; the two sides so the stops in the middle keep room as workspaces are added.
-modules-left = title sep lcap tray rcap sep lcap playerctl rcap sep lcap microphone rcap sep lcap keyboard rcap
-modules-center = workspaces
-; Click Wi-Fi or battery for the eww quick-settings flyout (brightness, updates, GPU live there).
-modules-right = mod-key dnd afk lcap network rcap sep lcap vga rcap sep lcap refresh-rate rcap sep lcap alsa rcap sep lcap battery rcap timer sep date
+; Media, microphone, tray and mode modules take no room while they have nothing to say.
+; Display rate and GPU live in Quick Settings: click Wi-Fi, battery or the clock.
+modules-left = left-end workspaces right-end title
+modules-center =
+modules-right = left-end mod-key dnd afk timer playerctl microphone keyboard tray network alsa battery right-end gap left-end date right-end
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
@@ -214,7 +175,7 @@ wm-name =
 ; Expects a valid libc locale, for example: sv_SE.UTF-8
 locale =
 
-; System tray styling lives in module/tray, within the rounded rail.
+; System tray styling lives in module/tray.
 
 ; Restack the bar window and put it above the
 ; selected window manager's root

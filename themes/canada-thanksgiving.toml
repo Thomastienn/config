@@ -1,43 +1,45 @@
-# Canada Thanksgiving: Maple gold and harvest sage.
+# Canada Thanksgiving: Maple wall, gold, harvest sage.
 # Apply with: theme apply themes/canada-thanksgiving.toml
 name = "Canada Thanksgiving Harvest"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1C1A18"
-surface = "#2E2A24"
-text = "#EEE8DC"
-muted = "#B2ACA2"
-primary = "#DFC08A"
-secondary = "#BCCA9A"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#96562A"
+background = "#261810"
+surface = "#35261C"
+text = "#F1E8D6"
+muted = "#B4A69D"
+primary = "#E8B04A"
+secondary = "#B9C48A"
 warning = "#DAC38B"
 error = "#DEA2A5"
-border = "#564E42"
-separator = "#716655"
-selection = "#443B29"
+border = "#58463B"
+separator = "#786459"
+selection = "#543C2D"
 urgent_background = "#3C2725"
-pane_border = "#37322B"
-gradient_start = "#332B20"
-gradient_end = "#302B20"
+pane_border = "#3A2A20"
+gradient_start = "#3A261A"
+gradient_end = "#302016"
 menu_text = "#FFFFFF"
-panel_separator = "#6A6255"
-shade1 = "#282420"
-shade3 = "#342F29"
-shade4 = "#39342C"
-shade5 = "#443B2F"
-shade6 = "#494034"
-shade7 = "#4E4539"
+panel_separator = "#705F56"
+shade1 = "#2D1F17"
+shade3 = "#3A2A20"
+shade4 = "#413025"
+shade5 = "#46352A"
+shade6 = "#4C3A2F"
+shade7 = "#513F34"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Sand"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1C1A18", "#DF7074", "#9ABB6F", "#E6C283",
-  "#83B3C0", "#9880AA", "#83B3C0", "#EEE8DC",
-  "#564E42", "#E88587", "#A0C86B", "#F0C982",
+  "#261810", "#DF7074", "#9ABB6F", "#E6C283",
+  "#83B3C0", "#9880AA", "#83B3C0", "#F1E8D6",
+  "#817167", "#E88587", "#A0C86B", "#F0C982",
   "#82C2D5", "#AC91C3", "#82C2D5", "#F6F0E8",
 ]
 bat = "Monokai Extended"

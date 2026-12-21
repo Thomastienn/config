@@ -1,43 +1,45 @@
-# National Indigenous Peoples Day: Earth and summer sage; no borrowed sacred motifs.
+# National Indigenous Peoples Day: Earth wall, summer sage; no borrowed symbols.
 # Apply with: theme apply themes/indigenous-peoples-day.toml
 name = "National Indigenous Peoples Day"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1C1A18"
-surface = "#2E2A24"
-text = "#EFE8DC"
-muted = "#B2ACA2"
-primary = "#D9C196"
-secondary = "#A2C9B8"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#86543A"
+background = "#261811"
+surface = "#35251D"
+text = "#F1E8D6"
+muted = "#B5A69E"
+primary = "#E3BD82"
+secondary = "#9CC4A8"
 warning = "#D9C38B"
 error = "#DEA1A7"
-border = "#564E42"
-separator = "#716755"
-selection = "#403C30"
+border = "#59463C"
+separator = "#79645A"
+selection = "#553C2F"
 urgent_background = "#3C2726"
-pane_border = "#37322B"
-gradient_start = "#332B20"
-gradient_end = "#2D2C23"
+pane_border = "#3A2A21"
+gradient_start = "#3A261B"
+gradient_end = "#311F17"
 menu_text = "#FFFFFF"
-panel_separator = "#696255"
-shade1 = "#282420"
-shade3 = "#342F29"
-shade4 = "#39342C"
-shade5 = "#433B2F"
-shade6 = "#484034"
-shade7 = "#4D4539"
+panel_separator = "#705F57"
+shade1 = "#2D1F18"
+shade3 = "#3A2A21"
+shade4 = "#422F26"
+shade5 = "#47342B"
+shade6 = "#4C3A30"
+shade7 = "#523F35"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Sand"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1C1A18", "#DE7077", "#98BC74", "#E4C286",
-  "#80B3C4", "#9780AD", "#80B3C4", "#EFE8DC",
-  "#564E42", "#E6868B", "#9EC870", "#EFC985",
+  "#261811", "#DE7077", "#98BC74", "#E4C286",
+  "#80B3C4", "#9780AD", "#80B3C4", "#F1E8D6",
+  "#827068", "#E6868B", "#9EC870", "#EFC985",
   "#7FC2DA", "#AA91C6", "#7FC2DA", "#F6F0E8",
 ]
 bat = "Monokai Extended"

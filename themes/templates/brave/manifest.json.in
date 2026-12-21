@@ -11,8 +11,8 @@
       "background_tab_inactive": [{{rgb.background}}],
       "toolbar": [{{rgb.surface}}],
       "toolbar_text": [{{rgb.text}}],
-      "toolbar_button_icon": [{{rgb.primary}}],
-      "tab_text": [{{rgb.primary}}],
+      "toolbar_button_icon": [{{rgb.muted}}],
+      "tab_text": [{{rgb.text}}],
       "tab_background_text": [{{rgb.muted}}],
       "tab_background_text_inactive": [{{rgb.muted}}],
       "bookmark_text": [{{rgb.text}}],
@@ -22,7 +22,7 @@
       "ntp_background": [{{rgb.background}}],
       "ntp_text": [{{rgb.text}}],
       "ntp_link": [{{rgb.primary}}],
-      "ntp_header": [{{rgb.secondary}}]
+      "ntp_header": [{{rgb.text}}]
     }
   }
 }

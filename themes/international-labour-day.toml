@@ -1,43 +1,45 @@
-# International Labour Day: Iron brown, brick, brass.
+# International Labour Day: Brick wall, brass.
 # Apply with: theme apply themes/international-labour-day.toml
 name = "International Labour Day"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1C1A18"
-surface = "#2F2925"
-text = "#F1E7DD"
-muted = "#B6ABA4"
-primary = "#E6AD94"
-secondary = "#DFC08A"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#7D3F31"
+background = "#271714"
+surface = "#362420"
+text = "#F1E8D6"
+muted = "#B6A5A1"
+primary = "#E5B04F"
+secondary = "#E09478"
 warning = "#DDC28A"
 error = "#DEA2A6"
-border = "#5A4C45"
-separator = "#77635A"
-selection = "#46392E"
+border = "#5A443F"
+separator = "#7A635D"
+selection = "#563A34"
 urgent_background = "#3C2728"
-pane_border = "#39312D"
-gradient_start = "#362923"
-gradient_end = "#322920"
+pane_border = "#3B2924"
+gradient_start = "#3B251F"
+gradient_end = "#311E1A"
 menu_text = "#FFFFFF"
-panel_separator = "#6E5F58"
-shade1 = "#292321"
-shade3 = "#362E2A"
-shade4 = "#3C332E"
-shade5 = "#483932"
-shade6 = "#4C3E37"
-shade7 = "#52433D"
+panel_separator = "#715E5A"
+shade1 = "#2E1E1B"
+shade3 = "#3B2924"
+shade4 = "#432E2A"
+shade5 = "#48332F"
+shade6 = "#4E3934"
+shade7 = "#533E39"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Orange"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1C1A18", "#E06E76", "#9EBA6D", "#E8C185",
-  "#87B2BE", "#9B7FAD", "#87B2BE", "#F1E7DD",
-  "#5A4C45", "#E9848A", "#A6C76A", "#F4C785",
+  "#271714", "#E06E76", "#9EBA6D", "#E8C185",
+  "#87B2BE", "#9B7FAD", "#87B2BE", "#F1E8D6",
+  "#836F6B", "#E9848A", "#A6C76A", "#F4C785",
   "#87C1D4", "#AE8FC6", "#87C1D4", "#F6F0E8",
 ]
 bat = "Monokai Extended"

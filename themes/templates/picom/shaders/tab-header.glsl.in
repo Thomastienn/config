@@ -3,68 +3,39 @@ in vec2 texcoord;
 uniform sampler2D tex;
 vec4 default_post_processing(vec4 color);
 
-// Matches window-edge.glsl, which continues this frame below the header.
+// Physical width of "border pixel 1" in the i3 template; window-edge.glsl continues this frame below.
 const float WIDTH = 2.0;
-// Gap above and below a bead, and between a bead and its tab's edge.
-const float INSET = 2.0;
-const float PAD = 3.0;
-const vec3 STRIP = vec3({{float.background}}) / 255.0;
-const vec3 LINE = vec3({{float.primary}}) / 255.0;
-const vec3 TRANSFER = vec3({{float.secondary}}) / 255.0;
-const vec3 IDLE = vec3({{float.border}}) / 255.0;
+const float RADIUS = 12.0;
+const vec3 FOCUSED = vec3({{float.primary}}) / 255.0;
+const vec3 IDLE = vec3({{float.pane_border}}) / 255.0;
+const vec3 ACTIVE_TAB = vec3({{float.surface}}) / 255.0;
 
-// Row 0 is each tab's own colour: titles never reach it.
-vec3 plate(float x) {
-    return texelFetch(tex, ivec2(x, 0), 0).rgb;
-}
-
-bool differs(vec3 a, vec3 b) {
-    return any(greaterThan(abs(a - b), vec3(0.02)));
+bool focused(vec3 color) {
+    return all(lessThan(abs(color - FOCUSED), vec3(0.01)));
 }
 
 vec4 window_shader() {
     vec2 size = vec2(textureSize(tex, 0));
     vec4 color = texelFetch(tex, ivec2(texcoord), 0);
-    // shortcut: a stacked header holds one title per row and stays flat; bead each row if stacks get used.
-    vec3 here = plate(texcoord.x);
-    if (size.y <= 40.0 && differs(here, STRIP)) {
-        // Every tab that is not idle is a bead on the strip: find how far its plate runs each way.
-        float reach = size.y / 2.0 - INSET;
-        float left = reach + PAD;
-        float right = reach + PAD;
-        for (int step = 1; step <= 24; step++) {
-            float offset = float(step);
-            if (offset > reach + PAD) {
-                break;
-            }
-            if (left > offset && (texcoord.x - offset < 0.0 || differs(plate(texcoord.x - offset), here))) {
-                left = offset - 0.5;
-            }
-            if (right > offset && (texcoord.x + offset >= size.x || differs(plate(texcoord.x + offset), here))) {
-                right = offset - 0.5;
-            }
-        }
-        vec2 inside = vec2(min(left, right) - PAD, min(texcoord.y, size.y - texcoord.y) - INSET);
-        float bead = length(max(vec2(reach) - inside, vec2(0.0))) - reach;
-        color.rgb = mix(STRIP, color.rgb, clamp(0.5 - bead, 0.0, 1.0));
+    // i3 outlines the focused title to mark it for this shader; the tab itself stays flat.
+    if (focused(color.rgb)) {
+        color.rgb = ACTIVE_TAB;
     }
     color = default_post_processing(color);
-    float radius = min(14.0, min(size.x, size.y) / 2.0);
     vec2 edge = vec2(min(texcoord.x, size.x - texcoord.x), texcoord.y);
-    float distance = length(max(vec2(radius) - edge, vec2(0.0))) - radius;
+    float distance = length(max(vec2(RADIUS) - edge, vec2(0.0))) - RADIUS;
     float band = clamp(distance + WIDTH + 0.5, 0.0, 1.0);
     if (band > 0.0) {
-        // The frame is focused when any tab carries the line colour; 48 samples find tabs down to 1/48 of the strip.
-        bool focused = false;
-        for (int probe = 0; probe < 48 && !focused; probe++) {
-            focused = !differs(plate((float(probe) + 0.5) * size.x / 48.0), LINE);
-        }
+        // Tabs meet the top edge, stacked titles the left one; 48 samples find tabs down to 1/48 of the strip.
         vec3 border = IDLE;
-        if (focused) {
-            border = mix(LINE, TRANSFER, smoothstep(0.15, 0.85, texcoord.x / size.x * 0.5));
+        for (int probe = 0; probe < 48; probe++) {
+            vec2 at = (float(probe) + 0.5) / 48.0 * size;
+            if (focused(texelFetch(tex, ivec2(at.x, 0), 0).rgb) || focused(texelFetch(tex, ivec2(0, at.y), 0).rgb)) {
+                border = FOCUSED;
+                break;
+            }
         }
         color = mix(color, vec4(border, 1.0) * color.a, band);
     }
-    color *= clamp(1.0 - distance, 0.0, 1.0);
-    return color;
+    return color * clamp(1.0 - distance, 0.0, 1.0);
 }

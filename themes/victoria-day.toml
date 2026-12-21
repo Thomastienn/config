@@ -1,43 +1,45 @@
-# Victoria Day: Royal plum and gold.
+# Victoria Day: Royal plum wall, gold.
 # Apply with: theme apply themes/victoria-day.toml
 name = "Victoria Day"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1B1A1C"
-surface = "#2B292F"
-text = "#EFE7E1"
-muted = "#B3AAB3"
-primary = "#BFAFD6"
-secondary = "#DCC38A"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#543C62"
+background = "#201825"
+surface = "#2E2534"
+text = "#F1E8D6"
+muted = "#AEA6B3"
+primary = "#E3BA5C"
+secondary = "#C7AFD8"
 warning = "#DDC28A"
 error = "#DBA0AB"
-border = "#514D5A"
-separator = "#6B6477"
-selection = "#413849"
+border = "#504657"
+separator = "#6F6476"
+selection = "#4A3C52"
 urgent_background = "#382834"
-pane_border = "#343139"
-gradient_start = "#2E2A36"
-gradient_end = "#2F2833"
+pane_border = "#332A38"
+gradient_start = "#322638"
+gradient_end = "#29202F"
 menu_text = "#FFFFFF"
-panel_separator = "#65606E"
-shade1 = "#252429"
-shade3 = "#312F36"
-shade4 = "#36333C"
-shade5 = "#3E3A47"
-shade6 = "#433F4C"
-shade7 = "#484451"
+panel_separator = "#685F6E"
+shade1 = "#271F2C"
+shade3 = "#332A38"
+shade4 = "#3A3040"
+shade5 = "#3F3545"
+shade6 = "#443A4A"
+shade7 = "#493F50"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Purple"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1B1A1C", "#DD6F83", "#9DBA6D", "#E4C190",
-  "#87B2BE", "#957FB8", "#87B2BE", "#EFE7E1",
-  "#514D5A", "#E68595", "#A4C76A", "#EFC991",
+  "#201825", "#DD6F83", "#9DBA6D", "#E4C190",
+  "#87B2BE", "#957FB8", "#87B2BE", "#F1E8D6",
+  "#7A7080", "#E68595", "#A4C76A", "#EFC991",
   "#86C1D3", "#A98FD1", "#86C1D3", "#F6F0E8",
 ]
 bat = "Monokai Extended"

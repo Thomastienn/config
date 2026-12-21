@@ -1,43 +1,45 @@
-# Mother Day: Carnation pink and lilac.
+# Mother Day: Carnation wall, blush, honey.
 # Apply with: theme apply themes/mother-day.toml
 name = "Mother Day Carnation"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1C191B"
-surface = "#2F282B"
-text = "#F1E6DD"
-muted = "#B7A9A9"
-primary = "#D8A2B4"
-secondary = "#C1AED4"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#A05567"
+background = "#26171A"
+surface = "#362327"
+text = "#F1E8D6"
+muted = "#B6A4A7"
+primary = "#F0B9BE"
+secondary = "#E5C08A"
 warning = "#DFC18A"
 error = "#DCA1A8"
-border = "#594A50"
-separator = "#776169"
-selection = "#473640"
+border = "#5A4448"
+separator = "#796266"
+selection = "#56393F"
 urgent_background = "#3B272D"
-pane_border = "#393034"
-gradient_start = "#36282E"
-gradient_end = "#32282F"
+pane_border = "#3B282C"
+gradient_start = "#3B2429"
+gradient_end = "#311E22"
 menu_text = "#FFFFFF"
-panel_separator = "#6E5E63"
-shade1 = "#282326"
-shade3 = "#362D31"
-shade4 = "#3B3236"
-shade5 = "#47383E"
-shade6 = "#4C3D43"
-shade7 = "#514248"
+panel_separator = "#715D61"
+shade1 = "#2E1E21"
+shade3 = "#3B282C"
+shade4 = "#422D32"
+shade5 = "#483337"
+shade6 = "#4D383C"
+shade7 = "#533D41"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Pink"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1C191B", "#DF6E7D", "#9CBA79", "#E7C18B",
-  "#84B1C9", "#997EB3", "#84B1C9", "#F1E6DD",
-  "#594A50", "#E88490", "#A3C775", "#F3C78B",
+  "#26171A", "#DF6E7D", "#9CBA79", "#E7C18B",
+  "#84B1C9", "#997EB3", "#84B1C9", "#F1E8D6",
+  "#836E72", "#E88490", "#A3C775", "#F3C78B",
   "#84C0DE", "#AD8ECC", "#84C0DE", "#F6F0E8",
 ]
 bat = "Monokai Extended"

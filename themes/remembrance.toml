@@ -1,43 +1,45 @@
-# Remembrance Day: Poppy red and khaki on charcoal.
+# Remembrance Day: Charcoal wall, poppy red, khaki.
 # Apply with: theme apply themes/remembrance.toml
 name = "Remembrance Day Poppy"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1B1A1A"
-surface = "#2D2B2A"
-text = "#EBE6E4"
-muted = "#B2AFAD"
-primary = "#D9604F"
-secondary = "#BDB38E"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#45423E"
+background = "#1D1C1A"
+surface = "#2A2927"
+text = "#F1E8D6"
+muted = "#AAA9A7"
+primary = "#E57258"
+secondary = "#C2B58A"
 warning = "#DDC28A"
 error = "#DDA1A8"
-border = "#555250"
-separator = "#716B68"
-selection = "#45302C"
+border = "#4C4A48"
+separator = "#6A6966"
+selection = "#44423F"
 urgent_background = "#3C2725"
-pane_border = "#363433"
-gradient_start = "#352725"
-gradient_end = "#2C2B26"
+pane_border = "#2F2E2C"
+gradient_start = "#2D2B29"
+gradient_end = "#252422"
 menu_text = "#FFFFFF"
-panel_separator = "#696664"
-shade1 = "#272625"
-shade3 = "#333130"
-shade4 = "#393635"
-shade5 = "#433F3D"
-shade6 = "#484442"
-shade7 = "#4D4947"
+panel_separator = "#646361"
+shade1 = "#242321"
+shade3 = "#2F2E2C"
+shade4 = "#353432"
+shade5 = "#3A3937"
+shade6 = "#403E3C"
+shade7 = "#454341"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Red"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1B1A1A", "#E16D7A", "#9CBA73", "#E9C08A",
-  "#85B2C4", "#9B7EB0", "#85B2C4", "#EBE6E4",
-  "#555250", "#EA828D", "#A2C76F", "#F5C789",
+  "#1D1C1A", "#E16D7A", "#9CBA73", "#E9C08A",
+  "#85B2C4", "#9B7EB0", "#85B2C4", "#F1E8D6",
+  "#767472", "#EA828D", "#A2C76F", "#F5C789",
   "#83C1D8", "#AF8ECA", "#83C1D8", "#F6F0E8",
 ]
 bat = "Monokai Extended"

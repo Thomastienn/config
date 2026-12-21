@@ -63,7 +63,7 @@ def main():
     labels = [str(Path("~") / path.relative_to(home)) if path.is_relative_to(home)
               else str(path) for path in paths]
     choice = subprocess.run(
-        ["rofi", "-dmenu", "-i", "-no-custom", "-format", "i",
+        ["rofi", "-dmenu", "-i", "-p", "", "-no-custom", "-format", "i",
          "-theme-str", 'entry { placeholder: "Open folder…"; }'],
         input="\n".join(labels), capture_output=True, text=True,
     )

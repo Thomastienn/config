@@ -1,43 +1,45 @@
-# Anniversary: Rose and champagne gold.
+# Anniversary: Rose wall, champagne gold.
 # Apply with: theme apply themes/anniversary.toml
 name = "Anniversary Rose Gold"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1C1A1C"
-surface = "#2D292E"
-text = "#F2E6DE"
-muted = "#B7A9AB"
-primary = "#D5A3BB"
-secondary = "#DEC28A"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#8A4C5D"
+background = "#26171A"
+surface = "#362328"
+text = "#F1E8D6"
+muted = "#B5A4A8"
+primary = "#E6C079"
+secondary = "#E3A3AE"
 warning = "#DDC28A"
 error = "#DCA0A9"
-border = "#584B53"
-separator = "#75616D"
-selection = "#473641"
+border = "#594349"
+separator = "#796267"
+selection = "#553940"
 urgent_background = "#3A2730"
-pane_border = "#373036"
-gradient_start = "#332832"
-gradient_end = "#34272C"
+pane_border = "#3A282C"
+gradient_start = "#3B2429"
+gradient_end = "#311E22"
 menu_text = "#FFFFFF"
-panel_separator = "#6C5E66"
-shade1 = "#272327"
-shade3 = "#342E33"
-shade4 = "#3A3239"
-shade5 = "#443842"
-shade6 = "#4A3D47"
-shade7 = "#4F424B"
+panel_separator = "#715D62"
+shade1 = "#2E1E21"
+shade3 = "#3A282C"
+shade4 = "#422D32"
+shade5 = "#473338"
+shade6 = "#4D383D"
+shade7 = "#523D42"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Pink"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1C1A1C", "#DF6E7E", "#9EBA6D", "#E6C08C",
-  "#87B2BE", "#997EB4", "#87B2BE", "#F2E6DE",
-  "#584B53", "#E98390", "#A5C76A", "#F2C78C",
+  "#26171A", "#DF6E7E", "#9EBA6D", "#E6C08C",
+  "#87B2BE", "#997EB4", "#87B2BE", "#F1E8D6",
+  "#826E73", "#E98390", "#A5C76A", "#F2C78C",
   "#86C1D4", "#AD8ECD", "#86C1D4", "#F6F0E8",
 ]
 bat = "Monokai Extended"

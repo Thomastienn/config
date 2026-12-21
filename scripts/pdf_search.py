@@ -53,7 +53,7 @@ def main(query=""):
         raise RuntimeError("PDF content search needs recollcmd. Run ~/thomas_config/setup.sh apply.")
     message = "Search words inside PDFs · Ctrl+Tab: filenames · Ctrl+R: refresh index"
     while True:
-        prompt = subprocess.run(["rofi", "-dmenu", "-filter", query, "-format", "f",
+        prompt = subprocess.run(["rofi", "-dmenu", "-filter", query, "-format", "f", "-p", "",
                                  "-kb-mode-next", "", "-kb-custom-1", "Control+Tab",
                                  "-kb-custom-2", "Control+r", "-mesg", html.escape(message),
                                  "-theme-str", 'listview { lines: 0; } entry { placeholder: "Search PDF contents…"; }'],
@@ -80,7 +80,7 @@ def main(query=""):
             message = "No matching text PDFs. Try other words, or Ctrl+R to refresh."
             continue
         labels = [str(path).replace(str(Path.home()) + "/", "~/", 1).replace("\n", " ") for path in paths]
-        choice = subprocess.run(["rofi", "-dmenu", "-i", "-format", "i",
+        choice = subprocess.run(["rofi", "-dmenu", "-i", "-p", "", "-format", "i",
                                  "-kb-mode-next", "", "-kb-custom-1", "Control+Tab", "-mesg",
                                  html.escape(f"PDF contents: {query} · Top {len(paths)} matches · Esc: edit query")],
                                 input="\n".join(labels), capture_output=True, text=True)

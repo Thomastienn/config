@@ -20,7 +20,7 @@ cd ~/thomas_config
 `apply` asks for sudo for system packages. It installs the APT manifest, the
 `Brewfile`, the recorded Flatpak apps, and pinned builds of Picom 12.5, Dunst,
 Eww, ble.sh, i3lock-color, betterlockscreen, and tmux plugins. It installs the
-same ComicShannsMono font files as this machine, the Mint themes/cursors, config
+same ComicShannsMono font files as this machine, Lato, the Mint themes/cursors, config
 links, GTK/GSettings/CopyQ preferences, Firefox styles, and PDF indexing services.
 Source builds can take time. Rerun after a failure; successful builds are skipped.
 
@@ -131,6 +131,11 @@ If selected assets are missing, activation stops before changing appearance;
 install them through the existing setup manifests first. Switching downloads
 nothing. `theme check` exits nonzero while generated output differs.
 
+`colors.wall` is the paint behind the gecko. Applying a preset lays its picture
+(`wallpapers/gecko.png`, a cut-out) on that color and saves the result as
+`wallpaper.png` in the theme state folder; an opaque picture covers the wall. The
+presets mix their dark tones from the wall, so change both together.
+
 The preset controls colors, wallpaper, fonts, GTK themes, icons, cursors, and
 existing bat/Taskwarrior skin names. Claude Code's theme and status line follow
 it too. The optional `colors.accent` sets Claude's second accent (permission,
@@ -216,41 +221,40 @@ It takes about 1–3 s once loaded and about 7 s on first use. Ollama unloads it
 5 idle minutes, which frees about 4.5 GB of GPU memory. Extras setup pulls the model when
 Ollama is running. Nothing leaves the machine.
 
-## The line: windows, tmux, Rofi, prompt and lockscreen
+## Shared look
 
-One visual language runs through the desktop, in every preset's colours. The
-primary colour is the line; a bead on it marks what is current; amber marks a
-mode that bends normal behaviour.
+A gecko in front of a painted wall, with solid dark cards on top: no gradients, glow or
+glass. Each preset has its own wall colour. Lato for the interface and ComicShannsMono in the terminal. The primary colour marks what is current, amber marks a mode that
+changes normal behaviour, and red marks an error.
 
-- **Windows:** the focused frame is a 2px line running from the primary colour
-  (top left) into the secondary (bottom right). An armed split (`Super+S`/`Super+V`)
-  turns that side amber. In tabbed containers the active tab is a bead on a dark strip.
-- **tmux:** the session is the badge on the left (amber while the prefix is held),
-  windows are numbered stops, and copy mode or synchronised panes show an amber bead
-  on the right and recolour the active pane border.
-- **Rofi:** the chosen row is a bead, modes are stops along the bottom, and the power
-  menu (`Super+Shift+E`) is five stops on one line.
-- **Prompt:** `● folder ── branch ── virtualenv`, then `❯`. While the folder stays
-  the same, scrollback keeps only `❯ command`; remove `prompt_ps1_transient` from
-  `blerc` to keep every full prompt.
-- **Lockscreen:** clock and date sit above one line across the screen. Keys pulse
-  along it; it turns to the secondary colour while checking and rose when wrong.
+- **Windows:** thin frames with rounded corners; the focused one has the primary colour. In
+  tabbed containers the active tab is a lighter block.
+- **Desktop:** a large clock and one column of cards on the right. See [`conky/README.md`](../conky/README.md).
+- **tmux:** the session name is on the left (amber while the prefix is held), windows are
+  in the middle, and copy mode or synchronised panes show an amber word on the right.
+- **Prompt:** `folder  branch  virtualenv`, then `❯`. While the folder stays the same,
+  scrollback keeps only `❯ command`; remove `prompt_ps1_transient` from `blerc` to keep
+  every full prompt.
+- **Lockscreen:** the clock sits where the desktop clock does. The ring reacts to typing.
 
-The frame and beads are drawn by the picom shaders from the colours i3 paints:
-keep `border pixel` in `themes/templates/i3/config.in` equal to `WIDTH` in
-`themes/templates/picom/shaders/`, and each `client.*` title border equal to its
-background. Stacked containers keep flat titles.
+The picom shaders round the frames and join tabs to their windows. `WIDTH` in
+`themes/templates/picom/shaders/` is the physical width of `border pixel` in
+`themes/templates/i3/config.in` (1 is 2 pixels at 120 dpi), and the tab shader finds the
+focused tab by its `$focus-border-color`.
+
+After pulling this look onto a machine with the older desktop widgets, log out and in
+once so the old panels stop.
 
 ## Clean mode for screen sharing
 
-`Super+Shift+I`, `clean-mode` or the Eww **Clean mode** tile toggles a plain look
+`Super+Shift+I`, `clean-mode` or the Eww **Clean mode** row toggles a plain look
 for interviews and screen shares; `clean-mode on|off|status` also work. While it is on:
 
 - i3 has no gaps and flat grey frames and tabs (`i3/clean-mode.conf`). Picom runs the
   effect-free Battery Saver profile: no shaders, corners, blur, shadows or fades.
 - Polybar shows a plain text bar: workspaces, Wi-Fi, battery, clock. Click the clock
   for Quick Settings, which turn flat, square and icon-free.
-- Conky panels hide. The Conky tile reads "Clean mode"; its own On/Off choice returns
+- Desktop widgets hide. The Widgets row reads "Clean mode"; its own On/Off choice returns
   when clean mode ends.
 - Kitty uses a solid background and DejaVu Sans Mono (`kitty/clean-mode.py`).
 - tmux shows only ` 1 nvim  2 bash `, without the session badge or glyphs.
@@ -265,13 +269,12 @@ are unchanged; turn on Do not disturb separately.
 
 ## Polybar and Eww Quick Settings
 
-Polybar is one line across the screen. The window title is the coloured plate at
-its left end, workspaces are numbered stops in the middle (the active stop is
-coloured and underlined), each status item is a bead, and the clock ends the line.
-Beads are split between the two sides so the stops keep room: tray, media,
-microphone and keyboard on the left; Wi-Fi, GPU, display, volume and battery on
-the right. Volume and battery are icons, not numbers. The battery percentage
-appears in Polybar only at 15% or below; the exact volume is in Quick Settings.
+Polybar is a row of pills. Workspaces and the window title are on the left; status icons
+and the date and clock are on the right. Most icons are neutral, and amber marks a mode
+that changes normal behaviour: Do not disturb, AFK or a locked Win key. Media, the
+timer and the microphone appear only when they have something to say; the microphone
+icon means muted, and clicking it unmutes. The battery percentage appears at 15% or
+below. The exact volume, GPU mode and display rate are in Quick Settings.
 
 Click the clock, Wi-Fi, or battery to toggle Quick Settings. Click outside the
 panel, use its Close button, or press **Super+Escape** to close it. Escape alone
@@ -286,10 +289,10 @@ runs only while the panel is open and resets an unresponsive Eww process; Close 
 timeouts, locking, and passive click detection. The existing Eww links and
 generated i3 configuration carry these changes.
 
-**Controls → Conky** stops or restarts all desktop Conky panels. While off, the
+**Controls → Widgets** hides or shows the desktop widgets (Conky). While off, the
 flag `~/.local/state/thomas-config/conky-off` keeps i3 reloads and later logins
-from starting them; switch the tile back on (or delete the file and run
-`~/thomas_config/conky/run.sh`) to restore them. The tile is disabled while
+from starting them; switch it back on (or delete the file and run
+`~/thomas_config/conky/run.sh`) to restore them. It is disabled while
 Battery Saver is on.
 
 ## Mod key warning
@@ -297,10 +300,10 @@ Battery Saver is on.
 ASUS gaming laptops lock the Win (Super) key in firmware with `Fn+Win`, with no
 light, and the lock may survive a reboot. Press `Fn+Win` again to unlock it.
 
-Polybar shows an amber **Win locked? Fn+Win** pill when you lock a working key, and it
+Polybar shows an amber **Win locked? Fn+Win** warning when you lock a working key, and it
 stays. Unlocking and pressing a locked key send the same code, so either one hides the
-pill after 3 seconds; a working Super press hides it at once. If pressing Super brings
-the pill back, the key is still locked. Clicking the pill shows the steps; Linux has no
+warning after 3 seconds; a working Super press hides it at once. If pressing Super brings
+it back, the key is still locked. Clicking the warning shows the steps; Linux has no
 known way to release the lock itself.
 
 It cannot show the lock before a key press, does not appear in clean mode, and does not

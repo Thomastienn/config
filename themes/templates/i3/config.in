@@ -5,7 +5,7 @@
 # GENERAL SETTINGS
 # ================================================================
 set $mod Mod4
-font pango:{{fonts.proportional}} 12
+font pango:{{fonts.ui}} Bold 11
 title_align center
 floating_modifier $mod
 focus_follows_mouse no
@@ -56,28 +56,26 @@ bindsym $mod+Shift+Return exec $HOME/thomas_config/polybar/shapes/scripts/keyboa
 exec --no-startup-id ibus-daemon -drx
 
 # ================================================================
-# THEME COLORS (Cozy Mint)
+# THEME COLORS
 # ================================================================
 set $bg-color            {{colors.surface}}
 set $inactive-bg-color   {{colors.background}}
-set $inactive-border-color {{colors.border}}
+set $inactive-border-color {{colors.pane_border}}
 set $text-color          {{colors.text}}
 set $inactive-text-color {{colors.muted}}
 set $urgent-bg-color     {{colors.urgent_background}}
 set $urgent-color        {{colors.error}}
-# Amber marks a mode that bends normal behaviour: here, an armed split.
-set $indicator-color     {{colors.warning}}
-set $border-color        {{colors.primary}}
+# Side where the next window opens. i3 also paints it on every lone window, so it stays quiet.
+set $indicator-color     {{colors.muted}}
+set $focus-border-color  {{colors.primary}}
 
-# The picom shaders read these colours back: the frame painted in $border-color
-# becomes the line-to-transfer gradient, and every tab whose title border differs
-# from $inactive-bg-color becomes a bead. Keep each title border equal to its
-# background, and idle tabs entirely on $inactive-bg-color.
+# The tab-header shader finds the focused tab by its $focus-border-color title border
+# and hides that outline; keep every other title border equal to its background.
 # Window colors         border              background          text                 indicator           child_border
-client.focused          $border-color       $border-color       $inactive-bg-color   $indicator-color    $border-color
-client.focused_tab_title $border-color      $border-color       $inactive-bg-color
+client.focused          $focus-border-color $bg-color           $text-color          $indicator-color    $focus-border-color
+client.focused_tab_title $focus-border-color $bg-color          $text-color
 client.unfocused        $inactive-bg-color  $inactive-bg-color  $inactive-text-color $inactive-bg-color  $inactive-border-color
-client.focused_inactive $bg-color           $bg-color           $border-color        $inactive-bg-color  $inactive-border-color
+client.focused_inactive $bg-color           $bg-color           $text-color          $inactive-bg-color  $inactive-border-color
 client.urgent           $urgent-bg-color    $urgent-bg-color    $text-color          $urgent-color       $urgent-color
 
 # ================================================================
@@ -183,7 +181,7 @@ bindsym $mod+u exec --no-startup-id /usr/bin/python3 $HOME/thomas_config/scripts
 # shortcut: Open terminal
 bindsym $mod+Return exec kitty
 # shortcut: Open Brave browser
-bindsym $mod+b exec brave; exec --no-startup-id "sleep 0.5 && i3-msg '[class=^Brave-browser$] border pixel 2'"
+bindsym $mod+b exec brave; exec --no-startup-id "sleep 0.5 && i3-msg '[class=^Brave-browser$] border pixel 1'"
 # shortcut: Open Nemo file explorer
 bindsym $mod+Shift+m exec $HOME/thomas_config/scripts/app-scope.sh nemo
 # shortcut: Open Discord
@@ -429,18 +427,17 @@ bindsym Ctrl+Mod1+Delete exec --no-startup-id $HOME/thomas_config/polybar/shapes
 # ================================================================
 # Native icons and padded titles also apply to tabbed and stacked layouts.
 for_window [all] title_window_icon padding 6px
-# for_window [class=".*"] title_format "  <b>%title</b>  "
-for_window [class=".*"] title_format "<span font='11' weight='bold'>%title</span>"
 
-# Border settings: the width matches WIDTH in the picom shaders.
-default_border pixel 2
-default_floating_border pixel 2
-for_window [class=".*"] border pixel 2
-gaps inner 10
-gaps outer 3
+# Border settings: 1 is 2 physical pixels at 120 dpi, matching WIDTH in the picom shaders.
+default_border pixel 1
+default_floating_border pixel 1
+for_window [class=".*"] border pixel 1
+# 15 px between windows and 22 px to the screen edge at 120 dpi, like the bar.
+gaps inner 12
+gaps outer 5
 
 # Force borders on Brave - match exact class names
-for_window [class="Brave-browser"] border pixel 2
+for_window [class="Brave-browser"] border pixel 1
 
 # Floating windows
 for_window [class="^quick-tools$"] floating enable, resize set 80 ppt 75 ppt, move position center

@@ -58,7 +58,7 @@ def choose(documents=False, query=""):
                if documents else ["-format", "s", "-no-custom"])
     try:
         choice = subprocess.run(
-            ["rofi", "-dmenu", "-i", "-matching", "fuzzy", "-sort",
+            ["rofi", "-dmenu", "-i", "-p", "", "-matching", "fuzzy", "-sort",
              "-async-pre-read", "0", *options, "-theme-str",
              'entry { placeholder: "' + ("Open document…" if documents else "Open folder in Nemo…") + '"; }'],
             stdin=scan.stdout, capture_output=True, text=True,

@@ -25,7 +25,7 @@ REPO = Path(__file__).resolve().parents[1]
 THEMES = REPO / "themes"
 SELECTOR = THEMES / "active"
 COLOR_KEYS = {
-    "background", "surface", "text", "muted", "primary", "secondary", "warning", "error",
+    "wall", "background", "surface", "text", "muted", "primary", "secondary", "warning", "error",
     "border", "separator", "selection", "urgent_background", "pane_border", "gradient_start",
     "gradient_end", "menu_text", "panel_separator", "shade1", "shade3", "shade4", "shade5",
     "shade6", "shade7",
@@ -37,6 +37,19 @@ TOKEN = re.compile(r"\{\{([a-zA-Z0-9_.]+)\}\}")
 
 def state():
     return Path(os.environ.get("XDG_STATE_HOME", str(Path.home() / ".local/state"))) / "thomas-config/theme"
+
+
+def wallpaper(data):
+    """Paint the preset's wall behind its picture; an unchanged pair is not painted again. Returns its fingerprint."""
+    source, target, marker = REPO / data["wallpaper"], state() / "wallpaper.png", state() / "wallpaper.sha256"
+    fingerprint = hashlib.sha256(source.read_bytes() + data["colors"]["wall"].encode()).hexdigest()
+    if target.is_file() and marker.is_file() and marker.read_text() == fingerprint:
+        return fingerprint
+    painted = target.with_name(".wallpaper.png")
+    if command(["convert", source, "-background", data["colors"]["wall"], "-flatten", painted], timeout=60):
+        painted.replace(target)
+        atomic(marker, fingerprint.encode())
+    return fingerprint
 
 
 def load(file=None):
@@ -103,7 +116,7 @@ def gsettings(data):
     return {
         "org.cinnamon.desktop.interface": dict(shared),
         "org.cinnamon.desktop.wm.preferences": {"theme": repr(desktop["wm"]), "titlebar-font": repr(fonts["gtk3"])},
-        "org.gnome.desktop.interface": {**shared, "monospace-font-name": repr(fonts["gtk3"]),
+        "org.gnome.desktop.interface": {**shared, "monospace-font-name": repr(fonts["terminal"] + " 10"),
                                         "color-scheme": repr("prefer-" + data["mode"])},
     }
 
@@ -127,7 +140,7 @@ def capture_settings(values, serialize):
 
 def render(data, preset):
     values = {"name": data["name"], "name_json": json.dumps(data["name"]), "mode": data["mode"],
-              "wallpaper": str(REPO / data["wallpaper"]), "wallpaper_shell": shlex.quote(str(REPO / data["wallpaper"]))}
+              "wallpaper": str(state() / "wallpaper.png"), "wallpaper_shell": shlex.quote(str(state() / "wallpaper.png"))}
     icons = [Path.home() / ".local/share/icons" / data["desktop"]["icons"],
              Path.home() / ".icons" / data["desktop"]["icons"],
              Path("/usr/share/icons") / data["desktop"]["icons"]]
@@ -307,6 +320,7 @@ def apply(file=None, live=True):
                     previous = target.read_bytes() if target.exists() else None
                     atomic(target, (Path(temporary) / name).read_bytes())
                     old[target] = previous
+            wallpaper(data)
             if live:
                 changed_settings = apply_settings(data)
             if file is not None:
@@ -355,6 +369,8 @@ def check(file=None):
     differences = [f"theme: {name}" for name, text in outputs.items()
                    if not (state() / "generated" / name).is_file()
                    or (state() / "generated" / name).read_text() != text]
+    if not (state() / "wallpaper.png").is_file():
+        differences.append("theme: wallpaper.png")
     return differences
 
 
@@ -399,7 +415,7 @@ def reload_desktop(data):
         print("Pending: run theme apply inside the desktop session for live activation.")
         return
     success = bool(os.environ.get("DBUS_SESSION_BUS_ADDRESS"))
-    success = command(["feh", "--bg-scale", REPO / data["wallpaper"]]) and success
+    success = command(["feh", "--bg-scale", state() / "wallpaper.png"]) and success
     cursor = data["desktop"]
     resources = f"Xcursor.theme: {cursor['cursor']}\nXcursor.size: {cursor['cursor_size']}\n"
     success = command(["xrdb", "-merge"], input=resources.encode()) and success
@@ -417,7 +433,7 @@ def reload_desktop(data):
                 success = False
                 print(f"Pending: {name} reload: {error}")
     if processes("polybar"):
-        success = command(["polybar-msg", "cmd", "restart"]) and success
+        success = command([REPO / "polybar/shapes/launch.sh"], start_new_session=True) and success
     if processes("dunst"):
         success = command(["/usr/bin/python3", REPO / "scripts/desktop-controls.py", "reload-dnd"]) and success
     if processes("eww"):
@@ -438,10 +454,10 @@ def reload_desktop(data):
         except (OSError, ImportError, subprocess.SubprocessError) as error:
             success = False
             print(f"Pending: Conky refresh: {error}")
-    fingerprint = hashlib.sha256((REPO / data["wallpaper"]).read_bytes()).hexdigest()
+    fingerprint = wallpaper(data)
     marker = state() / "lock-wallpaper.sha256"
     if not marker.is_file() or marker.read_text() != fingerprint:
-        if command(["betterlockscreen", "-u", REPO / data["wallpaper"]], timeout=180):
+        if command(["betterlockscreen", "-u", state() / "wallpaper.png"], timeout=180):
             atomic(marker, fingerprint.encode())
         else:
             success = False

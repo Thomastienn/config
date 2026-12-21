@@ -1,43 +1,45 @@
-# International Family Day: Warm terracotta and sage.
+# International Family Day: Terracotta wall, apricot, sage.
 # Apply with: theme apply themes/international-family-day.toml
 name = "International Family Day"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1C1A18"
-surface = "#2F2925"
-text = "#F0E7DC"
-muted = "#B4ACA3"
-primary = "#E0B995"
-secondary = "#A2CCB8"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#A2583F"
+background = "#261813"
+surface = "#36251F"
+text = "#F1E8D6"
+muted = "#B6A5A0"
+primary = "#EDB77A"
+secondary = "#9CC4A8"
 warning = "#D8C48B"
 error = "#DEA2A6"
-border = "#594D43"
-separator = "#756556"
-selection = "#413B32"
+border = "#5A453E"
+separator = "#79635C"
+selection = "#563B32"
 urgent_background = "#3C2728"
-pane_border = "#39312C"
-gradient_start = "#352A22"
-gradient_end = "#2F2B24"
+pane_border = "#3B2923"
+gradient_start = "#3B251E"
+gradient_end = "#311F19"
 menu_text = "#FFFFFF"
-panel_separator = "#6C6056"
-shade1 = "#292421"
-shade3 = "#362E2A"
-shade4 = "#3B332E"
-shade5 = "#473A31"
-shade6 = "#4B3F36"
-shade7 = "#50443B"
+panel_separator = "#715F58"
+shade1 = "#2E1F19"
+shade3 = "#3B2923"
+shade4 = "#422F28"
+shade5 = "#48342D"
+shade6 = "#4D3932"
+shade7 = "#533E37"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Sand"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1C1A18", "#DF6F77", "#97BC74", "#E6C286",
-  "#80B3C4", "#9880AE", "#80B3C4", "#F0E7DC",
-  "#594D43", "#E8858A", "#9EC970", "#F1C986",
+  "#261813", "#DF6F77", "#97BC74", "#E6C286",
+  "#80B3C4", "#9880AE", "#80B3C4", "#F1E8D6",
+  "#837069", "#E8858A", "#9EC970", "#F1C986",
   "#7FC2DA", "#AC90C7", "#7FC2DA", "#F6F0E8",
 ]
 bat = "Monokai Extended"

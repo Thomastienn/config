@@ -1,43 +1,45 @@
-# Vu Lan: White rose and red rose.
+# Vu Lan: Plum wall, white rose, red rose.
 # Apply with: theme apply themes/vu-lan.toml
 name = "Vu Lan Rose"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1B1A1C"
-surface = "#2B292F"
-text = "#EFE8DD"
-muted = "#B3ACA3"
-primary = "#E7E2D9"
-secondary = "#D35E66"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#5E3A48"
+background = "#25171C"
+surface = "#34242A"
+text = "#F1E8D6"
+muted = "#B4A4AA"
+primary = "#EFE6DA"
+secondary = "#E88088"
 warning = "#DFC18A"
 error = "#DDA1A8"
-border = "#524E50"
-separator = "#6B6767"
-selection = "#413844"
+border = "#58444B"
+separator = "#77626A"
+selection = "#543A43"
 urgent_background = "#3A2730"
-pane_border = "#363138"
-gradient_start = "#2F2A31"
-gradient_end = "#312831"
+pane_border = "#39282E"
+gradient_start = "#39242C"
+gradient_end = "#301E25"
 menu_text = "#FFFFFF"
-panel_separator = "#666162"
-shade1 = "#262428"
-shade3 = "#322E35"
-shade4 = "#38333A"
-shade5 = "#3F3A41"
-shade6 = "#443F46"
-shade7 = "#49454A"
+panel_separator = "#6F5E64"
+shade1 = "#2D1E23"
+shade3 = "#39282E"
+shade4 = "#412E35"
+shade5 = "#46333A"
+shade6 = "#4B383F"
+shade7 = "#513D44"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Grey"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1B1A1C", "#DC717C", "#A1B975", "#E2C38A",
-  "#89B0C5", "#9581B1", "#89B0C5", "#EFE8DD",
-  "#524E50", "#E5868F", "#A7C671", "#EECA8A",
+  "#25171C", "#DC717C", "#A1B975", "#E2C38A",
+  "#89B0C5", "#9581B1", "#89B0C5", "#F1E8D6",
+  "#816F75", "#E5868F", "#A7C671", "#EECA8A",
   "#88C0DA", "#A891CB", "#88C0DA", "#F6F0E8",
 ]
 bat = "Monokai Extended"

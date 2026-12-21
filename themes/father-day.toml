@@ -1,43 +1,45 @@
-# Father Day: Indigo and leather tan.
+# Father Day: Indigo wall, leather tan.
 # Apply with: theme apply themes/father-day.toml
 name = "Father Day Indigo"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#191B1D"
-surface = "#272B30"
-text = "#ECE8E1"
-muted = "#A8AEB2"
-primary = "#A1BFDD"
-secondary = "#DBBD96"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#2F4466"
+background = "#151C28"
+surface = "#212A38"
+text = "#F1E8D6"
+muted = "#A2AAB7"
+primary = "#D9A66E"
+secondary = "#9DBBDD"
 warning = "#DDC28A"
 error = "#DBA0AA"
-border = "#46505B"
-separator = "#5B6A79"
-selection = "#323D4A"
+border = "#404B5C"
+separator = "#5E6A7B"
+selection = "#354359"
 urgent_background = "#352838"
-pane_border = "#2D343A"
-gradient_start = "#252D38"
-gradient_end = "#242C35"
+pane_border = "#252E3C"
+gradient_start = "#212C3E"
+gradient_end = "#1B2433"
 menu_text = "#FFFFFF"
-panel_separator = "#59646F"
-shade1 = "#212529"
-shade3 = "#2B3137"
-shade4 = "#2F353D"
-shade5 = "#343E49"
-shade6 = "#39434E"
-shade7 = "#3E4853"
+panel_separator = "#5B6472"
+shade1 = "#1B232F"
+shade3 = "#252E3C"
+shade4 = "#2B3544"
+shade5 = "#303A4A"
+shade6 = "#353F4F"
+shade7 = "#3A4455"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Blue"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#191B1D", "#DA7282", "#9EBA70", "#DFC390",
-  "#87B2C1", "#9082B6", "#87B2C1", "#ECE8E1",
-  "#46505B", "#E28795", "#A5C76C", "#EACB90",
+  "#151C28", "#DA7282", "#9EBA70", "#DFC390",
+  "#87B2C1", "#9082B6", "#87B2C1", "#F1E8D6",
+  "#6C7584", "#E28795", "#A5C76C", "#EACB90",
   "#86C1D6", "#A592CF", "#86C1D6", "#F6F0E8",
 ]
 bat = "Monokai Extended"

@@ -1,43 +1,45 @@
-# Vesak: Saffron gold and pale lotus.
+# Vesak: Saffron wall, gold, pale lotus.
 # Apply with: theme apply themes/vesak.toml
 name = "Vesak Lotus"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1B1A18"
-surface = "#2D2A24"
-text = "#EEE8DC"
-muted = "#B1ADA2"
-primary = "#D8C48B"
-secondary = "#E3B98D"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#9A6A28"
+background = "#231A0E"
+surface = "#32271A"
+text = "#F1E8D6"
+muted = "#B2A79B"
+primary = "#EBC05A"
+secondary = "#EDC0AE"
 warning = "#DEC28A"
 error = "#DFA2A5"
-border = "#544F42"
-separator = "#6F6754"
-selection = "#443B2A"
+border = "#554838"
+separator = "#756656"
+selection = "#503F29"
 urgent_background = "#3C2726"
-pane_border = "#36332B"
-gradient_start = "#312C1F"
-gradient_end = "#312A20"
+pane_border = "#372C1E"
+gradient_start = "#372816"
+gradient_end = "#2E2113"
 menu_text = "#FFFFFF"
-panel_separator = "#686254"
-shade1 = "#272420"
-shade3 = "#333028"
-shade4 = "#38342C"
-shade5 = "#423C2E"
-shade6 = "#464133"
-shade7 = "#4C4638"
+panel_separator = "#6D6153"
+shade1 = "#2B2115"
+shade3 = "#372C1E"
+shade4 = "#3E3222"
+shade5 = "#443727"
+shade6 = "#493C2C"
+shade7 = "#4E4131"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Sand"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1B1A18", "#DE7174", "#9FBA6F", "#E4C383",
-  "#89B2C0", "#9881A9", "#89B2C0", "#EEE8DC",
-  "#544F42", "#E78686", "#A6C76B", "#F0C982",
+  "#231A0E", "#DE7174", "#9FBA6F", "#E4C383",
+  "#89B2C0", "#9881A9", "#89B2C0", "#F1E8D6",
+  "#7E7264", "#E78686", "#A6C76B", "#F0C982",
   "#88C1D6", "#AC91C3", "#88C1D6", "#F6F0E8",
 ]
 bat = "Monokai Extended"

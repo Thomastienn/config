@@ -52,7 +52,7 @@ def main():
     if not rows:
         raise RuntimeError("No shortcuts found in the i3 configuration.")
     choice = subprocess.run(
-        ["rofi", "-dmenu", "-i", "-matching", "fuzzy", "-sort", "-no-custom", "-format", "i",
+        ["rofi", "-dmenu", "-i", "-p", "", "-matching", "fuzzy", "-sort", "-no-custom", "-format", "i",
          "-theme-str", 'window { width: 780px; } entry { placeholder: "Find shortcut…"; }'],
         input="\n".join(rows), capture_output=True, text=True,
     )

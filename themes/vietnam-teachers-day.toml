@@ -1,43 +1,45 @@
-# Vietnam Teachers Day: Chalk green and ochre.
+# Vietnam Teachers Day: Chalkboard wall, ochre.
 # Apply with: theme apply themes/vietnam-teachers-day.toml
 name = "Vietnam Teachers Day"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#191B19"
-surface = "#282C26"
-text = "#EDE8DC"
-muted = "#AEAEA3"
-primary = "#BFCA98"
-secondary = "#E2BB8B"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#3B5E4B"
+background = "#121F18"
+surface = "#1E2D25"
+text = "#F1E8D6"
+muted = "#A0ADA5"
+primary = "#E6B865"
+secondary = "#BFD09E"
 warning = "#DEC28A"
 error = "#DEA2A6"
-border = "#4D5144"
-separator = "#656B58"
-selection = "#393F2E"
+border = "#3E4F45"
+separator = "#5C6E63"
+selection = "#31493B"
 urgent_background = "#392929"
-pane_border = "#31342D"
-gradient_start = "#292F23"
-gradient_end = "#2B2C22"
+pane_border = "#233229"
+gradient_start = "#1D3026"
+gradient_end = "#18281F"
 menu_text = "#FFFFFF"
-panel_separator = "#616557"
-shade1 = "#232621"
-shade3 = "#2E322B"
-shade4 = "#32362E"
-shade5 = "#393F32"
-shade6 = "#3E4437"
-shade7 = "#43493C"
+panel_separator = "#58685F"
+shade1 = "#19261F"
+shade3 = "#233229"
+shade4 = "#28392F"
+shade5 = "#2D3E34"
+shade6 = "#324339"
+shade7 = "#37483E"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#191B19", "#DC7277", "#9FBA6F", "#E1C484",
-  "#88B2C0", "#9482AC", "#88B2C0", "#EDE8DC",
-  "#4D5144", "#E48889", "#A6C76B", "#EDCB84",
+  "#121F18", "#DC7277", "#9FBA6F", "#E1C484",
+  "#88B2C0", "#9482AC", "#88B2C0", "#F1E8D6",
+  "#697970", "#E48889", "#A6C76B", "#EDCB84",
   "#88C1D5", "#A793C5", "#88C1D5", "#F6F0E8",
 ]
 bat = "Monokai Extended"

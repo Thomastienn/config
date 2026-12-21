@@ -50,9 +50,9 @@ application. Running `omniroute` manually binds all interfaces unless
 
 `Super+Enter`: terminal · `Super+D`: launcher · `Super+F1`: shortcut finder.
 Click Polybar controls for audio, network, battery saver and timer.
-`Super+Shift+I`, `clean-mode` or the Eww **Clean mode** tile toggles a [plain desktop and terminal](docs/desktop.md#clean-mode-for-screen-sharing) for screen sharing.
+`Super+Shift+I`, `clean-mode` or the Eww **Clean mode** row toggles a [plain desktop and terminal](docs/desktop.md#clean-mode-for-screen-sharing) for screen sharing.
 `Super+Shift+/` or the Eww **Listen** tile buffers the last minute of audio; `Super+/` [asks Claude about it](docs/desktop.md#listen-mode).
-Amber **Win locked?** pill: Super is off; [press `Fn+Win`](docs/desktop.md#mod-key-warning).
+Amber **Win locked?** in Polybar: Super is off; [press `Fn+Win`](docs/desktop.md#mod-key-warning).
 `Ctrl+Alt+Delete` or right-click the clock: power menu without Super.
 `Super+Shift+T` [translates highlighted text to Vietnamese](docs/desktop.md#translate-highlighted-text).
 **Login History** (`Super+Ctrl+Shift+L`) keeps seven days of encrypted records;
@@ -65,7 +65,7 @@ and survive history clearing. New apps are silenced by default, including critic
 alerts. Turning DND off restores new popups without replaying missed ones.
 Theme updates preserve DND; restarting Dunst or using `dunstctl reload` resets it
 to Off. Opening the app picker never turns DND on.
-A rounded **bell-slash icon** appears in Polybar while DND is enabled; click it to turn DND off.
+An amber **bell-slash icon** appears in Polybar while DND is enabled; click it to turn DND off.
 App-exception editing waits while Dunst has a separate notification pause active.
 
 ```sh

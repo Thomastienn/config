@@ -1,43 +1,45 @@
-# Tet Doan Ngo: Herb-leaf green and midday gold.
+# Tet Doan Ngo: Herb-leaf wall, midday gold.
 # Apply with: theme apply themes/tet-doan-ngo.toml
 name = "Tet Doan Ngo"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1B1C1A"
-surface = "#2C2F29"
-text = "#EAF0E1"
-muted = "#B0B4AA"
-primary = "#A3C78A"
-secondary = "#E3BD6E"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#4B6B36"
+background = "#171E12"
+surface = "#242D1E"
+text = "#F1E8D6"
+muted = "#A4AC9F"
+primary = "#E8C05A"
+secondary = "#B3CF8E"
 warning = "#DCC38A"
 error = "#DBA0AB"
-border = "#53584C"
-separator = "#6E7563"
-selection = "#363F2E"
+border = "#434E3D"
+separator = "#626D5B"
+selection = "#394731"
 urgent_background = "#392929"
-pane_border = "#353831"
-gradient_start = "#283024"
-gradient_end = "#302C21"
+pane_border = "#283122"
+gradient_start = "#242F1D"
+gradient_end = "#1E2718"
 menu_text = "#FFFFFF"
-panel_separator = "#676C5F"
-shade1 = "#262823"
-shade3 = "#32352E"
-shade4 = "#383B33"
-shade5 = "#404539"
-shade6 = "#464B3E"
-shade7 = "#4B5043"
+panel_separator = "#5D6758"
+shade1 = "#1E2619"
+shade3 = "#283122"
+shade4 = "#2D3827"
+shade5 = "#333D2C"
+shade6 = "#384232"
+shade7 = "#3D4837"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1B1C1A", "#DE6E81", "#9DBA6F", "#E4C190",
-  "#86B2BF", "#967FB7", "#86B2BF", "#EAF0E1",
-  "#53584C", "#E78495", "#A3C76A", "#F0C890",
+  "#171E12", "#DE6E81", "#9DBA6F", "#E4C190",
+  "#86B2BF", "#967FB7", "#86B2BF", "#F1E8D6",
+  "#6E7869", "#E78495", "#A3C76A", "#F0C890",
   "#85C1D4", "#AA8FD0", "#85C1D4", "#F6F0E8",
 ]
 bat = "Monokai Extended"

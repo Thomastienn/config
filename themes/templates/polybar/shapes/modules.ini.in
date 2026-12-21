@@ -53,16 +53,16 @@ interval = 5
 ;   <ramp-volume>
 ;   <bar-volume>
 format-volume = <ramp-volume>
-format-volume-background = ${color.background}
-format-volume-padding = 2px
+format-volume-padding = 8px
+format-volume-background = ${color.ink}
 
 ; Available tags:
 ;   <label-muted> (default)
 ;   <ramp-volume>
 ;   <bar-volume>
 format-muted = <label-muted>
-format-muted-background = ${color.background}
-format-muted-padding = 2px
+format-muted-padding = 8px
+format-muted-background = ${color.ink}
 
 ; Available tokens:
 ;   %percentage% (default)
@@ -70,21 +70,19 @@ label-volume = "%percentage%% "
 
 ; Available tokens:
 ;   %percentage% (default
-label-muted = %{T7}󰖁%{T-}
-label-muted-foreground = ${color.urgent}
+label-muted = %{T3}󰖁%{T-}
+label-muted-foreground = ${color.muted}
 
 ; Only applies if <ramp-volume> is used
-ramp-volume-0 = %{T7}󰕿%{T-}
-ramp-volume-1 = %{T7}󰖀%{T-}
-ramp-volume-2 = %{T7}󰕾%{T-}
+ramp-volume-0 = %{T3}󰕿%{T-}
+ramp-volume-1 = %{T3}󰖀%{T-}
+ramp-volume-2 = %{T3}󰕾%{T-}
 
 ; If defined, it will replace <ramp-volume> when
 ; headphones are plugged in to `headphone_control_numid`
 ; If undefined, <ramp-volume> will be used for both
 ; Only applies if <ramp-volume> is used
 ramp-headphones-0 = 
-format-volume-foreground = ${color.foreground}
-ramp-volume-foreground = ${color.primary}
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
@@ -154,35 +152,31 @@ time-format = %H:%M
 ;   <bar-capacity>
 ;   <ramp-capacity>
 ;   <animation-charging>
-format-charging = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}<animation-charging>%{A}"
-format-charging-background = ${color.background}
-format-charging-padding = 2px
+format-charging = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}%{O8}<label-charging>%{O8}%{A}"
+format-charging-background = ${color.ink}
 
 ; Available tags:
 ;   <label-discharging> (default)
 ;   <bar-capacity>
 ;   <ramp-capacity>
 ;   <animation-discharging>
-format-discharging = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}<ramp-capacity>%{A}"
-format-discharging-background = ${color.background}
-format-discharging-padding = 2px
+format-discharging = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}%{O8}<ramp-capacity>%{O8}%{A}"
+format-discharging-background = ${color.ink}
 
 ; Available tags:
 ;   <label-full> (default)
 ;   <bar-capacity>
 ;   <ramp-capacity>
-format-full = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}<label-full>%{A}"
-format-low = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}<label-low>%{A}"
-format-low-background = ${color.background}
-format-low-padding = 2px
-format-full-background = ${color.background}
-format-full-padding = 2px
+format-full = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}%{O8}<label-full>%{O8}%{A}"
+format-full-background = ${color.ink}
+format-low = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}%{O8}<label-low>%{O8}%{A}"
+format-low-background = ${color.ink}
 
 ; Available tokens:
 ;   %percentage% (default)
 ;   %time%
 ;   %consumption% (shows current charge rate in watts)
-label-charging = "%percentage%% "
+label-charging = %{T3}󰂄%{T-}
 
 ; Available tokens:
 ;   %percentage% (default)
@@ -192,35 +186,24 @@ label-discharging = "%percentage%% "
 
 ; Available tokens:
 ;   %percentage% (default)
-label-full = %{T7}󰁹%{T-}
-label-full-foreground = ${color.primary}
-label-low = "%{T7}󰂃%{T-} %percentage%%"
+label-full = %{T3}󰁹%{T-}
+label-low = "%{T3}󰂃%{T-}%{O6}%percentage%%"
 label-low-foreground = ${color.urgent}
 
 ; Only applies if <ramp-capacity> is used
-ramp-capacity-0 = %{T7}󰁺%{T-}
-ramp-capacity-1 = %{T7}󰁻%{T-}
-ramp-capacity-2 = %{T7}󰁼%{T-}
-ramp-capacity-3 = %{T7}󰁽%{T-}
-ramp-capacity-4 = %{T7}󰁾%{T-}
-ramp-capacity-5 = %{T7}󰁿%{T-}
-ramp-capacity-6 = %{T7}󰂀%{T-}
-ramp-capacity-7 = %{T7}󰂁%{T-}
-ramp-capacity-8 = %{T7}󰂂%{T-}
-ramp-capacity-9 = %{T7}󰁹%{T-}
+ramp-capacity-0 = %{T3}󰁺%{T-}
+ramp-capacity-1 = %{T3}󰁻%{T-}
+ramp-capacity-2 = %{T3}󰁼%{T-}
+ramp-capacity-3 = %{T3}󰁽%{T-}
+ramp-capacity-4 = %{T3}󰁾%{T-}
+ramp-capacity-5 = %{T3}󰁿%{T-}
+ramp-capacity-6 = %{T3}󰂀%{T-}
+ramp-capacity-7 = %{T3}󰂁%{T-}
+ramp-capacity-8 = %{T3}󰂂%{T-}
+ramp-capacity-9 = %{T3}󰁹%{T-}
 
 ; Only applies if <bar-capacity> is used
 ;bar-capacity-width = 10
-
-; Only applies if <animation-charging> is used
-animation-charging-0 = %{T7}󰂆%{T-}
-animation-charging-1 = %{T7}󰂈%{T-}
-animation-charging-2 = %{T7}󰂉%{T-}
-animation-charging-3 = %{T7}󰂊%{T-}
-animation-charging-4 = %{T7}󰂅%{T-}
-
-; Framerate in milliseconds
-animation-charging-framerate = 750
 
 ; Only applies if <animation-discharging> is used
 ;;animation-discharging-0 = ${battery.anim0}
@@ -351,11 +334,6 @@ animation-charging-framerate = 750
 ;;label-separator = |
 ;;label-separator-padding = 2
 ;;label-separator-foreground = #ffb52a
-format-charging-foreground = ${color.foreground}
-format-discharging-foreground = ${color.foreground}
-format-full-foreground = ${color.foreground}
-ramp-capacity-foreground = ${color.primary}
-animation-charging-foreground = ${color.primary}
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
@@ -400,13 +378,9 @@ type = custom/script
 exec = exec /usr/bin/python3 $HOME/thomas_config/scripts/mod-key.py
 tail = true
 format = <label>
-format-prefix = "%{T4}%{T-}"
-format-prefix-foreground = ${color.warning}
-format-suffix = "%{T4}%{T-}%{O6}"
-format-suffix-foreground = ${color.warning}
-format-background = ${color.bar}
-label-background = ${color.warning}
-label-foreground = ${color.ink}
+label-foreground = ${color.warning}
+format-padding = 8px
+format-background = ${color.ink}
 click-left = notify-send -a "Mod key" "Win key may be locked" "Press Win. If this warning stays, press Fn+Win, then Win again."
 
 [module/dnd]
@@ -414,13 +388,9 @@ type = custom/script
 exec = /usr/bin/python3 $HOME/thomas_config/scripts/desktop-controls.py watch-dnd
 tail = true
 format = <label>
-format-prefix = "%{T4}%{T-}"
-format-prefix-foreground = ${color.warning}
-format-suffix = "%{T4}%{T-}%{O6}"
-format-suffix-foreground = ${color.warning}
-format-background = ${color.bar}
-label-background = ${color.warning}
-label-foreground = ${color.ink}
+label-foreground = ${color.warning}
+format-padding = 8px
+format-background = ${color.ink}
 click-left = /usr/bin/python3 $HOME/thomas_config/scripts/desktop-controls.py dnd
 
 [module/afk]
@@ -428,15 +398,10 @@ type = custom/ipc
 hook-0 = /usr/bin/python3 $HOME/thomas_config/scripts/afk.py bar
 initial = 1
 format = <output>
-format-padding = 0
-format-prefix = "%{T4}%{T-}"
-format-prefix-foreground = ${color.warning}
-format-prefix-background = ${color.bar}
-format-suffix = "%{T4}%{T-}%{O6}"
-format-suffix-foreground = ${color.warning}
-format-suffix-background = ${color.bar}
-format-background = ${color.warning}
-format-foreground = ${color.ink}
+format-padding = 8px
+format-background = ${color.ink}
+format-foreground = ${color.warning}
+format-font = 2
 click-left = /usr/bin/python3 $HOME/thomas_config/scripts/afk.py toggle
 
 [module/timer]
@@ -444,14 +409,8 @@ type = custom/script
 exec = /usr/bin/python3 $HOME/thomas_config/scripts/polybar-timer.py watch
 tail = true
 format = <label>
-format-prefix = "%{O4} %{T4}%{T-}"
-format-prefix-foreground = ${color.background}
-format-suffix = "%{T4}%{T-}"
-format-suffix-foreground = ${color.background}
-format-background = ${color.bar}
-label-padding = 4px
-label-background = ${color.background}
-label-foreground = ${color.primary}
+format-padding = 8px
+format-background = ${color.ink}
 click-left = /usr/bin/python3 $HOME/thomas_config/scripts/polybar-timer.py menu
 click-middle = /usr/bin/python3 $HOME/thomas_config/scripts/polybar-timer.py toggle
 click-right = /usr/bin/python3 $HOME/thomas_config/scripts/polybar-timer.py clear
@@ -468,29 +427,26 @@ interval = 30
 ;;date = %Y-%m-%d%
 
 ; Optional time format
-time = "%I:%M"
-date = "%p"
+time = "%l:%M %p"
+date = "%a %e %b"
 
 ; if `date-alt` or `time-alt` is defined, clicking
 ; the module will toggle between formats
 ;;date-alt = %A, %d %B %Y
-;; Click opens the eww quick-settings flyout, which shows the full date.
+;; Click opens the eww quick-settings flyout.
 ;;time-alt = " %a, %d %b %Y "
 
 ; Available tags:
 ;   <label> (default)
-; Caps live inside the click area so the whole pill opens the flyout.
-format = "%{A3:$HOME/thomas_config/polybar/shapes/scripts/powermenu.sh &:}%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}%{T4}%{F{{colors.primary}}}%{T-}%{F-}<label>%{T4}%{F{{colors.secondary}}}%{T-}%{F-}%{A}%{A}"
-format-background = ${color.bar}
-format-padding = 0
+; Offsets live inside the click area so it reaches the edge of the bar.
+format = "%{A3:$HOME/thomas_config/polybar/shapes/scripts/powermenu.sh &:}%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}<label>%{A}%{A}"
+format-background = ${color.ink}
 
 ; Available tokens:
 ;   %date%
 ;   %time%
 ; Default: %date%
-label = "%{B{{colors.primary}}} %{T6}%time%%{T-} %{B{{colors.secondary}}}%{T4}%{F{{colors.primary}}}%{T-}%{F{{colors.background}}}%date% %{B-}"
-label-foreground = ${color.ink}
-label-padding = 0
+label = "%{F{{colors.muted}}}%date%%{F-}%{O10}%{T2}%time%%{T-}"
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
@@ -881,16 +837,13 @@ unknown-as-up = true
 ; Available tags:
 ;   <label-connected> (default)
 ;   <ramp-signal>
-format-connected = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}<ramp-signal>%{A}"
-format-connected-background = ${color.background}
-format-connected-padding = 2px
+format-connected = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}%{O8}<ramp-signal>%{O8}%{A}"
+format-connected-background = ${color.ink}
 
 ; Available tags:
 ;   <label-disconnected> (default)
-format-disconnected = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}<label-disconnected>%{A}"
-format-disconnected-prefix = %{T7}󰖪%{T-}
-format-disconnected-background = ${color.background}
-format-disconnected-padding = 2px
+format-disconnected = "%{A1:$HOME/thomas_config/eww/scripts/qs.sh toggle &:}%{O8}<label-disconnected>%{O8}%{A}"
+format-disconnected-background = ${color.ink}
 
 ; Available tags:
 ;   <label-connected> (default)
@@ -913,7 +866,8 @@ label-connected = "%{A1:networkmanager_dmenu &:}%essid:0:14:…% %{A}"
 ; Available tokens:
 ;   %ifname%    [wireless+wired]
 ; Default: (none)
-label-disconnected = ""
+label-disconnected = %{T3}󰖪%{T-}
+label-disconnected-foreground = ${color.urgent}
 ;;label-disconnected-foreground = #66ffffff
 
 ; Available tokens:
@@ -930,10 +884,10 @@ label-disconnected = ""
 ;label-packetloss-foreground = #eefafafa
 
 ; Only applies if <ramp-signal> is used
-ramp-signal-0 = %{T7}󰤟%{T-}
-ramp-signal-1 = %{T7}󰤢%{T-}
-ramp-signal-2 = %{T7}󰤥%{T-}
-ramp-signal-3 = %{T7}󰤨%{T-}
+ramp-signal-0 = %{T3}󰤟%{T-}
+ramp-signal-1 = %{T3}󰤢%{T-}
+ramp-signal-2 = %{T3}󰤥%{T-}
+ramp-signal-3 = %{T3}󰤨%{T-}
 
 ; Only applies if <animation-packetloss> is used
 ;;animation-packetloss-0 = ⚠
@@ -942,10 +896,6 @@ ramp-signal-3 = %{T7}󰤨%{T-}
 ;;animation-packetloss-1-foreground = #000000
 ; Framerate in milliseconds
 ;;animation-packetloss-framerate = 500
-format-connected-foreground = ${color.foreground}
-ramp-signal-foreground = ${color.primary}
-format-disconnected-foreground = ${color.foreground}
-format-disconnected-prefix-foreground = ${color.urgent}
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
@@ -1070,9 +1020,8 @@ format = <output>
 hook-0 = ~/.config/polybar/shapes/scripts/keyboard-display.sh
 initial = 1
 click-left = ~/.config/polybar/shapes/scripts/keyboard-switch.sh
-format-background = ${color.background}
-format-foreground = ${color.foreground}
-format-padding = 2px
+format-padding = 8px
+format-background = ${color.ink}
 label-indicator-on-foreground = ${color.foreground}
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
@@ -1083,9 +1032,8 @@ format = <output>
 hook-0 = ~/.config/polybar/shapes/scripts/mic-status.sh
 initial = 1
 click-left = pactl set-source-mute @DEFAULT_SOURCE@ toggle && polybar-msg action microphone hook 0
-format-background = ${color.background}
-format-foreground = ${color.foreground}
-format-padding = 2px
+format-padding = 8px
+format-background = ${color.ink}
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
@@ -1094,24 +1042,16 @@ type = internal/xwindow
 
 ; Available tags:
 ;   <label> (default)
-format = "%{T4}%{F{{colors.secondary}}}%{T-}%{B{{colors.secondary}}}%{F{{colors.background}}}%{T7}󰍎%{T-}<label>%{B-}%{T4}%{F{{colors.secondary}}}%{T-}%{F-}"
-format-background = ${color.bar}
-format-foreground = ${color.ink}
-format-padding = 0
+format = <label>
 
 ; Available tokens:
 ;   %title%
 ; Default: %title%
-label = " %title%"
-label-background = {{colors.secondary}}
-label-maxlen = 16
+; Its own pill, drawn inside the label so it disappears with the title.
+label = "%{O10}%{F{{colors.background}}}%{T5}%{T-}%{F-}%{B{{colors.background}}}%title:0:80:…%%{B-}%{F{{colors.background}}}%{T5}%{T-}%{F-}"
 
 ; Used instead of label when there is no window title
-label-empty = " Desktop"
-label-empty-foreground = ${color.ink}
-label-empty-background = {{colors.secondary}}
-label-minlen = 16
-label-alignment = left
+label-empty = 
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
@@ -1134,29 +1074,12 @@ enable-click = true
 ; Default: true
 enable-scroll = true
 
-; icon-[0-9]+ = <desktop-name>;<icon>
-; NOTE: The desktop name needs to match the name configured by the WM
-; You can get a list of the defined desktops using:
-; $ xprop -root _NET_DESKTOP_NAMES
-icon-0 = 1;󰲠
-icon-1 = 2;󰲢
-icon-2 = 3;󰲤
-icon-3 = 4;󰲦
-icon-4 = 5;󰲨
-icon-5 = 6;󰲪
-icon-6 = 7;󰲬
-icon-7 = 8;󰲮
-icon-8 = 9;󰲰
-icon-9 = 10;󰿬
-icon-default = 󰄯
-
-
 ; Available tags:
 ;   <label-monitor>
 ;   <label-state> - gets replaced with <label-(active|urgent|occupied|empty)>
 ; Default: <label-state>
 format = <label-state>
-format-prefix = "%{O10}"
+format-background = ${color.ink}
 
 ; Available tokens:
 ;   %name%
@@ -1168,45 +1091,45 @@ label-monitor = %name%
 ;   %icon%
 ;   %index%
 ; Default: %icon%  %name%
-label-active = "%{T5}%{F{{colors.background}}}󰄯%{O-20}%{F{{colors.primary}}}%icon%%{T-}%{F-}%{O10}"
+label-active = "%{F{{colors.primary}}}%{T6}󱓻%{T-}%{B-}%{O-17}%{F{{colors.background}}}%{T2}%name%%{T-}%{F-}%{O7}%{B{{colors.background}}}%{O4}"
 
 ; Available tokens:
 ;   %name%
 ;   %icon%
 ;   %index%
 ; Default: %icon%  %name%
-label-occupied = "%{T5}%{F{{colors.background}}}󰄯%{O-20}%{F{{colors.text}}}%icon%%{T-}%{F-}%{O10}"
+label-occupied = %name%
 
 ; Available tokens:
 ;   %name%
 ;   %icon%
 ;   %index%
 ; Default: %icon%  %name%
-label-urgent = "%{T5}%{F{{colors.background}}}󰄯%{O-20}%{F{{colors.error}}}%icon%%{T-}%{F-}%{O10}"
+label-urgent = %name%
 
 ; Available tokens:
 ;   %name%
 ;   %icon%
 ;   %index%
 ; Default: %icon%  %name%
-label-empty = "%{T5}%{F{{colors.background}}}󰄯%{O-20}%{F{{colors.separator}}}%icon%%{T-}%{F-}%{O10}"
+label-empty = %name%
 
-label-active-underline = ${color.primary}
-label-active-padding = 0
-label-urgent-padding = 0
-label-occupied-padding = 0
-label-empty-padding = 0
-format-background = ${color.bar}
-format-padding = 0
+label-occupied-foreground = ${color.foreground}
+label-urgent-font = 2
+label-urgent-foreground = ${color.urgent}
+label-empty-foreground = ${color.muted}
+label-active-padding = 8px
+label-urgent-padding = 8px
+label-occupied-padding = 8px
+label-empty-padding = 8px
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
 [module/playerctl]
 type = custom/script
-format-padding = 2px
+format-padding = 8px
+format-background = ${color.ink}
 exec = ~/.config/polybar/shapes/scripts/playerctl-status.sh
 tail = true
 click-left = bash -c 'playerctl play-pause; s=$(playerctl status); [ "$s" = "Playing" ] && i="" || i=""; notify-send -r 1 -t 500 "$i  $s"'
-format-foreground = ${color.foreground}
-format-background = ${color.background}
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_

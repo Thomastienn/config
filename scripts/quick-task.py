@@ -11,7 +11,7 @@ def main():
     message = "Example: Read chapter 3 due:fri"
     while True:
         prompt = subprocess.run(
-            ["rofi", "-dmenu", "-filter", text, "-mesg", html.escape(message),
+            ["rofi", "-dmenu", "-p", "", "-filter", text, "-mesg", html.escape(message),
              "-theme-str", 'listview { lines: 0; fixed-height: false; } '
              'entry { placeholder: "Add task…"; }'],
             input="", capture_output=True, text=True,

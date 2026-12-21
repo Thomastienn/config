@@ -1,43 +1,45 @@
-# Vietnam Reunification: Flag red and star gold.
+# Vietnam Reunification: Flag-red wall, star gold.
 # Apply with: theme apply themes/vietnam-reunification.toml
 name = "Vietnam Reunification"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1D1A19"
-surface = "#302A28"
-text = "#F1E1DD"
-muted = "#B7A9A6"
-primary = "#DA5E4E"
-secondary = "#E5C35F"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#A0392D"
+background = "#271715"
+surface = "#362421"
+text = "#F1E8D6"
+muted = "#B6A5A2"
+primary = "#E9BE4A"
+secondary = "#E8907A"
 warning = "#DBC38A"
 error = "#DDA1A8"
-border = "#5B4D49"
-separator = "#79645F"
-selection = "#4A3530"
+border = "#5A4440"
+separator = "#7A635E"
+selection = "#573A35"
 urgent_background = "#3C2729"
-pane_border = "#3A3230"
-gradient_start = "#382725"
-gradient_end = "#342C22"
+pane_border = "#3B2825"
+gradient_start = "#3C2421"
+gradient_end = "#321E1B"
 menu_text = "#FFFFFF"
-panel_separator = "#6F605C"
-shade1 = "#292423"
-shade3 = "#372F2D"
-shade4 = "#3C3331"
-shade5 = "#483A37"
-shade6 = "#4D3F3C"
-shade7 = "#524441"
+panel_separator = "#715E5B"
+shade1 = "#2E1E1B"
+shade3 = "#3B2825"
+shade4 = "#432E2B"
+shade5 = "#483330"
+shade6 = "#4E3835"
+shade7 = "#533E3A"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Red"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1D1A19", "#E16D78", "#9EBA6A", "#E9C088",
-  "#88B3BC", "#9C7EAF", "#88B3BC", "#F1E1DD",
-  "#5B4D49", "#EA838C", "#A4C766", "#F4C788",
+  "#271715", "#E16D78", "#9EBA6A", "#E9C088",
+  "#88B3BC", "#9C7EAF", "#88B3BC", "#F1E8D6",
+  "#836F6C", "#EA838C", "#A4C766", "#F4C788",
   "#88C1D0", "#AF8EC8", "#88C1D0", "#F6F0E8",
 ]
 bat = "Monokai Extended"

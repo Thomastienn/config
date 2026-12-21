@@ -1,7 +1,7 @@
-# Firefox: Cozy Mint Gradient
+# Firefox: Cozy Mint
 
-The desktop palette with a quiet dark sage-to-lavender gradient, mint accents,
-cream text and ComicShannsMono in Firefox's interface and new-tab page.
+The desktop palette on flat dark surfaces, with cream text, the preset's primary color for focus and
+the desktop's interface font in Firefox's interface and new-tab page.
 
 The CSS and manifest are generated from the selected desktop TOML preset. Run
 setup before linking or loading them. Use `theme apply` to generate another
@@ -40,9 +40,7 @@ version was checked with Firefox 157.
 
 ## Firefox theme package
 
-`manifest.json` is a Firefox-native, data-only theme with the same colors and
-header gradient. Firefox 156+ is required for its gradient sizing properties.
-It declares no extension scripts, permissions or external resources.
+`manifest.json` is a Firefox-native, data-only theme with the same colors. It declares no extension scripts, permissions or external resources.
 
 For a temporary preview, open `about:debugging#/runtime/this-firefox`, choose
 **Load Temporary Add-on**, then select this `manifest.json`. Temporary themes

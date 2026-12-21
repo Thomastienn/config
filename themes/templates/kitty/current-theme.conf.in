@@ -16,10 +16,10 @@ cursor_text_color               {{colors.background}}
 # kitty window border colors
 # OS Window titlebar colors
 # Tab bar colors
-active_tab_foreground           {{colors.background}}
-active_tab_background           {{colors.primary}}
+active_tab_foreground           {{colors.text}}
+active_tab_background           {{colors.surface}}
 inactive_tab_foreground         {{colors.muted}}
-inactive_tab_background         {{colors.surface}}
+inactive_tab_background         {{colors.background}}
 # Colors for marks (marked text in the terminal)
 # The basic 16 colors
 # black

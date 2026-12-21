@@ -108,17 +108,17 @@ git_prompt() {
     fi
     ((ahead)) && s+=" ↑${ahead#+}"
     ((behind)) && s+=" ↓${behind#-}"
-    printf ' ── \U000f062c %s' "$s"
+    printf '  \U000f062c %s' "$s"
 }
 
-# The prompt is a line of stops, like the bar and tmux: ● folder ── branch ── virtualenv.
+# Prompt: folder, branch, virtualenv, then ❯ on its own row.
 # ❯ is mint, rose after a failed command; prompt_status is set by the ble.sh PRECMD hook below.
 prompt_marks=("${THEME_COLOR4@E}" "${THEME_COLOR5@E}")
 
 # Disable default virtual environment prompt modification
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 
-# user@host is the first stop only while an SSH client is attached; locally it never changes.
+# user@host comes first only while an SSH client is attached; locally it never changes.
 # A tmux session keeps SSH_CONNECTION after the SSH client leaves, so inside tmux ask the attached client.
 prompt_update_host() {
     local ssh=$SSH_CONNECTION pid e env=()
@@ -132,13 +132,13 @@ prompt_update_host() {
     fi
     prompt_host=
     # Expanded inside PS1, so \[ \] and \u@\h are written as their raw forms.
-    [[ $ssh ]] && prompt_host=$'\001'"${THEME_COLOR3@E}"$'\002'"$USER@${HOSTNAME%%.*}"$'\001'"${THEME_COLOR1@E}"$'\002'" ── "
+    [[ $ssh ]] && prompt_host=$'\001'"${THEME_COLOR3@E}"$'\002'"$USER@${HOSTNAME%%.*}"$'\001'"${THEME_COLOR1@E}"$'\002'"  "
 }
 PROMPT_COMMAND="prompt_update_host; $PROMPT_COMMAND"
 
 if [ "$color_prompt" = yes ]; then
-	# Clock and system status live in the desktop bar/widgets. Glyphs: Material Design circle and Python.
-	PS1="\[${THEME_COLOR1}\]"$'\U000f012f'" \${prompt_host}\[${THEME_BOLD}${THEME_COLOR6}\]\w\[${THEME_RESET}${THEME_COLOR1}\]\$(git_prompt)\${VIRTUAL_ENV:+ ── \[${THEME_GRAY}\]"$'\U000f0320'" \${VIRTUAL_ENV##*/}}\[${THEME_RESET}\]\n\[\${prompt_marks[prompt_status > 0]}\]❯ \[${THEME_RESET}\]"
+	# Clock and system status live in the desktop bar/widgets. Glyph: Python.
+	PS1="\${prompt_host}\[${THEME_BOLD}${THEME_COLOR2}\]\w\[${THEME_RESET}${THEME_COLOR1}\]\$(git_prompt)\${VIRTUAL_ENV:+  \[${THEME_GRAY}\]"$'\U000f0320'" \${VIRTUAL_ENV##*/}}\[${THEME_RESET}\]\n\[\${prompt_marks[prompt_status > 0]}\]❯ \[${THEME_RESET}\]"
 else
     PS1='${VIRTUAL_ENV:+(${VIRTUAL_ENV##*/}) }\u@\h:\w$(git_prompt)\n> '
 fi
@@ -374,7 +374,7 @@ fi
 # Neovim terminals set $NVIM; keep the banner to real shells. Clean mode hides it too.
 if [ -z "$NVIM" ] && [ ! -e "$clean_mode_file" ]; then
     echo
-    echo -e "  ${THEME_COLOR3}${THEME_BOLD}${GREETING}${THEME_RESET}"
+    echo -e "  ${THEME_COLOR2}${THEME_BOLD}${GREETING}${THEME_RESET}"
     echo
     echo -e "${THEME_COLOR1}      ████████ ██   ██  ██████  ███    ███  █████  ███████${THEME_RESET}"
     echo -e "${THEME_COLOR1}         ██    ██   ██ ██    ██ ████  ████ ██   ██ ██     ${THEME_RESET}"

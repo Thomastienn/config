@@ -1,43 +1,45 @@
-# Good Friday: Quiet violet and stone.
+# Good Friday: Quiet violet wall, stone.
 # Apply with: theme apply themes/good-friday.toml
 name = "Good Friday Reflection"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1B1A1C"
-surface = "#2C292F"
-text = "#EFE7E0"
-muted = "#B4AAAF"
-primary = "#C3AFD1"
-secondary = "#C8C2BC"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#5A5068"
+background = "#1D1A23"
+surface = "#2B2732"
+text = "#F1E8D6"
+muted = "#ABA7B1"
+primary = "#D2C3A5"
+secondary = "#B8A9CC"
 warning = "#DCC38A"
 error = "#DBA0AA"
-border = "#524C59"
-separator = "#6D6476"
-selection = "#403947"
+border = "#4D4854"
+separator = "#6B6673"
+selection = "#463F4F"
 urgent_background = "#392732"
-pane_border = "#353139"
-gradient_start = "#2F2A35"
-gradient_end = "#2E2933"
+pane_border = "#302B36"
+gradient_start = "#2E2836"
+gradient_end = "#26212D"
 menu_text = "#FFFFFF"
-panel_separator = "#665F6D"
-shade1 = "#262428"
-shade3 = "#322E36"
-shade4 = "#37333B"
-shade5 = "#403946"
-shade6 = "#453E4B"
-shade7 = "#4A4350"
+panel_separator = "#65616C"
+shade1 = "#25212A"
+shade3 = "#302B36"
+shade4 = "#36313D"
+shade5 = "#3C3743"
+shade6 = "#413C48"
+shade7 = "#46414D"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Purple"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1B1A1C", "#DD6F80", "#9CBA74", "#E4C28F",
-  "#84B2C4", "#957FB6", "#84B2C4", "#EFE7E0",
-  "#524C59", "#E68593", "#A2C770", "#EEC98E",
+  "#1D1A23", "#DD6F80", "#9CBA74", "#E4C28F",
+  "#84B2C4", "#957FB6", "#84B2C4", "#F1E8D6",
+  "#77727D", "#E68593", "#A2C770", "#EEC98E",
   "#83C1DA", "#A990CF", "#83C1DA", "#F6F0E8",
 ]
 bat = "Monokai Extended"

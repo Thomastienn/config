@@ -1,43 +1,45 @@
-# Canada Labour Day: Steel blue and copper.
+# Canada Labour Day: Steel-blue wall, copper.
 # Apply with: theme apply themes/canada-labour-day.toml
 name = "Canada Labour Day"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#181B1C"
-surface = "#252C2F"
-text = "#ECE9DF"
-muted = "#A8AFAB"
-primary = "#A5C5CD"
-secondary = "#E5B38F"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#3F5F70"
+background = "#121E24"
+surface = "#1E2C33"
+text = "#F1E8D6"
+muted = "#9FABB2"
+primary = "#E0935C"
+secondary = "#A3C7D2"
 warning = "#DEC28A"
 error = "#DCA0A9"
-border = "#425257"
-separator = "#576C72"
-selection = "#363E40"
+border = "#3D4D56"
+separator = "#5B6C75"
+selection = "#304651"
 urgent_background = "#352931"
-pane_border = "#2B3538"
-gradient_start = "#212F35"
-gradient_end = "#272D2D"
+pane_border = "#223038"
+gradient_start = "#1C2E38"
+gradient_end = "#17262E"
 menu_text = "#FFFFFF"
-panel_separator = "#55666B"
-shade1 = "#202628"
-shade3 = "#293235"
-shade4 = "#2C373A"
-shade5 = "#313F45"
-shade6 = "#35444A"
-shade7 = "#3A494F"
+panel_separator = "#58666D"
+shade1 = "#19252B"
+shade3 = "#223038"
+shade4 = "#27373F"
+shade5 = "#2C3C44"
+shade6 = "#31414A"
+shade7 = "#36464F"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Aqua"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#181B1C", "#DA7280", "#A0B970", "#DFC48D",
-  "#89B2C1", "#9182B4", "#89B2C1", "#ECE9DF",
-  "#425257", "#E28892", "#A6C66B", "#EACB8D",
+  "#121E24", "#DA7280", "#A0B970", "#DFC48D",
+  "#89B2C1", "#9182B4", "#89B2C1", "#F1E8D6",
+  "#69777F", "#E28892", "#A6C66B", "#EACB8D",
   "#88C0D5", "#A592CE", "#88C0D5", "#F6F0E8",
 ]
 bat = "Monokai Extended"

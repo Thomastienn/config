@@ -14,9 +14,9 @@
   }
 
   body {
-    background: linear-gradient(125deg, {{colors.gradient_start}} 0%, {{colors.background}} 55%, {{colors.gradient_end}} 100%) fixed !important;
+    background: {{colors.background}} !important;
     color: {{colors.text}} !important;
-    font-family: "{{fonts.ui}}", monospace !important;
+    font-family: "{{fonts.ui}}", sans-serif !important;
   }
 
   .search-wrapper .search-handoff-button,

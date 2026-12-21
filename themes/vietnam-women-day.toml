@@ -1,43 +1,45 @@
-# Vietnam Women Day: Lotus pink and sage.
+# Vietnam Women Day: Lotus wall, pale pink, sage.
 # Apply with: theme apply themes/vietnam-women-day.toml
 name = "Vietnam Women Day Lotus"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1C1A1B"
-surface = "#2E282D"
-text = "#F2E6DF"
-muted = "#B6A9AD"
-primary = "#D2A5C1"
-secondary = "#AFCCAC"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#9C5575"
+background = "#25171D"
+surface = "#35242B"
+text = "#F1E8D6"
+muted = "#B4A4AA"
+primary = "#F0B5C4"
+secondary = "#B3D0AC"
 warning = "#D9C48B"
 error = "#DCA0A9"
-border = "#584B53"
-separator = "#74626E"
-selection = "#463641"
+border = "#58444C"
+separator = "#78626B"
+selection = "#543944"
 urgent_background = "#3A272F"
-pane_border = "#383036"
-gradient_start = "#342831"
-gradient_end = "#32272F"
+pane_border = "#39282F"
+gradient_start = "#3A242D"
+gradient_end = "#301E25"
 menu_text = "#FFFFFF"
-panel_separator = "#6C5E67"
-shade1 = "#282326"
-shade3 = "#352E33"
-shade4 = "#3A3238"
-shade5 = "#453841"
-shade6 = "#4A3D46"
-shade7 = "#4F424B"
+panel_separator = "#705D65"
+shade1 = "#2D1E24"
+shade3 = "#39282F"
+shade4 = "#412E36"
+shade5 = "#46333B"
+shade6 = "#4C3840"
+shade7 = "#513D45"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Pink"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1C1A1B", "#E06D7E", "#99BB73", "#E7C08E",
-  "#81B3C3", "#9A7EB4", "#81B3C3", "#F2E6DF",
-  "#584B53", "#E98392", "#9FC86E", "#F3C78E",
+  "#25171D", "#E06D7E", "#99BB73", "#E7C08E",
+  "#81B3C3", "#9A7EB4", "#81B3C3", "#F1E8D6",
+  "#816E76", "#E98392", "#9FC86E", "#F3C78E",
   "#80C2D8", "#AD8ECE", "#80C2D8", "#F6F0E8",
 ]
 bat = "Monokai Extended"

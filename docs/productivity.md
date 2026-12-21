@@ -193,7 +193,7 @@ and microphones; selecting one moves active streams as well as changing the defa
 Desktop-audio capture streams are preserved when changing microphones.
 
 The larger quick-settings panel has **Controls**, **Audio**, and **History**
-pages, shown as stops on the line near the bottom. Controls holds media, the
+pages, chosen with the tabs at the top. Controls holds media, the
 volume and brightness sliders (drag anywhere on the track; click the speaker to
 mute), and a grid of toggles. Select a page directly; there are no collapsed
 sections or nested scroll areas. Tab/Shift+Tab and Enter/Space work throughout. The panel fits the display

@@ -1,43 +1,45 @@
-# International Women Day: Violet, lilac, gold.
+# International Women Day: Violet wall, gold, lilac.
 # Apply with: theme apply themes/international-women-day.toml
 name = "International Women Day"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1B1A1C"
-surface = "#2C292F"
-text = "#F0E7E2"
-muted = "#B3AAB3"
-primary = "#C1AFD5"
-secondary = "#DDC28A"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#5B4A78"
+background = "#1E1926"
+surface = "#2B2636"
+text = "#F1E8D6"
+muted = "#ABA7B5"
+primary = "#E6B84F"
+secondary = "#C3ABDD"
 warning = "#DCC38A"
 error = "#DBA0AC"
-border = "#524C59"
-separator = "#6C6476"
-selection = "#443746"
+border = "#4D4759"
+separator = "#6C6579"
+selection = "#463D55"
 urgent_background = "#382733"
-pane_border = "#343139"
-gradient_start = "#2F2A36"
-gradient_end = "#312831"
+pane_border = "#302B3A"
+gradient_start = "#2E273B"
+gradient_end = "#262131"
 menu_text = "#FFFFFF"
-panel_separator = "#66606D"
-shade1 = "#262429"
-shade3 = "#322E36"
-shade4 = "#37333B"
-shade5 = "#3F3A47"
-shade6 = "#443F4C"
-shade7 = "#494351"
+panel_separator = "#656070"
+shade1 = "#25202E"
+shade3 = "#302B3A"
+shade4 = "#363142"
+shade5 = "#3C3647"
+shade6 = "#413B4D"
+shade7 = "#464052"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Purple"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1B1A1C", "#DE6E83", "#9FBA6C", "#E4C192",
-  "#88B2BD", "#957FB8", "#88B2BD", "#F0E7E2",
-  "#524C59", "#E68496", "#A5C768", "#EFC892",
+  "#1E1926", "#DE6E83", "#9FBA6C", "#E4C192",
+  "#88B2BD", "#957FB8", "#88B2BD", "#F1E8D6",
+  "#777182", "#E68496", "#A5C768", "#EFC892",
   "#87C1D2", "#AA8FD1", "#87C1D2", "#F6F0E8",
 ]
 bat = "Monokai Extended"

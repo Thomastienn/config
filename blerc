@@ -4,10 +4,10 @@ if [[ -f "$HOME/thomas_config/theme.sh" ]]; then
 fi
 
 # ================================================================
-# BLE.SH THEME CONFIGURATION (THE LINE)
+# BLE.SH THEME CONFIGURATION
 # ================================================================
-# Follows the selected desktop preset: line colour for commands, transfer
-# colour for names, amber for anything selected or in a mode
+# Follows the selected desktop preset: primary for commands, secondary
+# for names, amber for anything selected or in a mode
 # ================================================================
 
 # General text and defaults
@@ -107,7 +107,7 @@ bleopt exec_errexit_mark="${THEME_COLOR5@E}── "$'\U000f0159'" exit %d${THEME
 bleopt exec_elapsed_mark="${THEME_GRAY@E}── "$'\U000f051b'" %s (CPU %s%%)${THEME_RESET@E}"
 bleopt exec_exit_mark="${THEME_GRAY@E}── "$'\U000f0343'" exit${THEME_RESET@E}"
 
-# Scrollback keeps only "❯ command" while the folder stays the same; the full line of stops returns after a cd.
+# Scrollback keeps only "❯ command" while the folder stays the same; the full prompt returns after a cd.
 bleopt prompt_ps1_transient=same-dir:trim
 
 # Vi mode shown by cursor shape (bar insert, block normal) instead of a "-- INSERT --" line.

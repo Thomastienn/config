@@ -1,43 +1,45 @@
-# Earth Day: Forest green, leaf green, river blue.
+# Earth Day: Forest wall, sun gold, river blue.
 # Apply with: theme apply themes/earth-day.toml
 name = "Earth Day Canopy"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#181B1A"
-surface = "#252C29"
-text = "#ECE9DC"
-muted = "#AAAFA5"
-primary = "#AACCAA"
-secondary = "#93C7D4"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#2F5D45"
+background = "#112017"
+surface = "#1D2E24"
+text = "#F1E8D6"
+muted = "#9FADA5"
+primary = "#E0B65C"
+secondary = "#84BCD0"
 warning = "#D9C48B"
 error = "#DEA2A6"
-border = "#46534A"
-separator = "#5C6D5F"
-selection = "#2B413A"
+border = "#3C5044"
+separator = "#5A6F63"
+selection = "#2E493A"
 urgent_background = "#332B2B"
-pane_border = "#2D3530"
-gradient_start = "#223029"
-gradient_end = "#202F2C"
+pane_border = "#213229"
+gradient_start = "#1B3125"
+gradient_end = "#16291F"
 menu_text = "#FFFFFF"
-panel_separator = "#5A675C"
-shade1 = "#212624"
-shade3 = "#2A322E"
-shade4 = "#2E3732"
-shade5 = "#324138"
-shade6 = "#37463D"
-shade7 = "#3C4A42"
+panel_separator = "#57685E"
+shade1 = "#18271E"
+shade3 = "#213229"
+shade4 = "#26392E"
+shade5 = "#2B3E33"
+shade6 = "#304439"
+shade7 = "#35493E"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#181B1A", "#D9747B", "#95BC78", "#DFC588",
-  "#7DB3C8", "#9183B0", "#7DB3C8", "#ECE9DC",
-  "#46534A", "#E2898D", "#9CC975", "#E9CC88",
+  "#112017", "#D9747B", "#95BC78", "#DFC588",
+  "#7DB3C8", "#9183B0", "#7DB3C8", "#F1E8D6",
+  "#68796F", "#E2898D", "#9CC975", "#E9CC88",
   "#7CC2DD", "#A493C8", "#7CC2DD", "#F6F0E8",
 ]
 bat = "Monokai Extended"

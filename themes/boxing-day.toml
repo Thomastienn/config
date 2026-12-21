@@ -1,43 +1,45 @@
-# Boxing Day: Ice blue and silver.
+# Boxing Day: Winter-blue wall, ice, brass.
 # Apply with: theme apply themes/boxing-day.toml
 name = "Boxing Day Winter"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#181B1C"
-surface = "#252B2F"
-text = "#EBE8E0"
-muted = "#A5B0AF"
-primary = "#9DC7D8"
-secondary = "#C5CDD3"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#42647A"
+background = "#111D26"
+surface = "#1D2B35"
+text = "#F1E8D6"
+muted = "#9FABB4"
+primary = "#B5DCE8"
+secondary = "#E3C07A"
 warning = "#DDC28A"
 error = "#DBA0AA"
-border = "#44525A"
-separator = "#566C76"
-selection = "#2E3E4A"
+border = "#3C4D58"
+separator = "#5A6C78"
+selection = "#2F4654"
 urgent_background = "#352936"
-pane_border = "#2C3439"
-gradient_start = "#212E36"
-gradient_end = "#262C31"
+pane_border = "#21303A"
+gradient_start = "#1B2E3A"
+gradient_end = "#162630"
 menu_text = "#FFFFFF"
-panel_separator = "#56666D"
-shade1 = "#212529"
-shade3 = "#2A3136"
-shade4 = "#2D363C"
-shade5 = "#313F47"
-shade6 = "#36444C"
-shade7 = "#3B4952"
+panel_separator = "#57666F"
+shade1 = "#18252D"
+shade3 = "#21303A"
+shade4 = "#263641"
+shade5 = "#2B3C46"
+shade6 = "#30414C"
+shade7 = "#354651"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Aqua"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#181B1C", "#D87382", "#9BBA78", "#DDC48F",
-  "#84B2C8", "#9082B5", "#84B2C8", "#EBE8E0",
-  "#44525A", "#E18894", "#A2C775", "#E9CC8F",
+  "#111D26", "#D87382", "#9BBA78", "#DDC48F",
+  "#84B2C8", "#9082B5", "#84B2C8", "#F1E8D6",
+  "#687781", "#E18894", "#A2C775", "#E9CC8F",
   "#83C1DD", "#A392CF", "#83C1DD", "#F6F0E8",
 ]
 bat = "Monokai Extended"

@@ -4,7 +4,7 @@
 display_on=0
 span_image=false
 lock_timeout=300
-fx_list=(dim blur dimblur pixel dimpixel color)
+fx_list=(dimblur)
 dim_level=40
 blur_level=1
 pixel_scale=10,1000
@@ -13,12 +13,11 @@ bgcolor={{hex.background}}ff
 loginbox=00000000
 loginshadow=00000000
 
-# The line: one rule across the screen in the line colour. Keys pulse along it;
-# it turns lavender while the password is checked and rose when it is wrong.
+# The ring is neutral at rest, primary on key presses and while checking, error on a wrong password.
 font="{{fonts.lock}}"
 insidecolor=00000000
-ringcolor={{hex.primary}}ff
-ringvercolor={{hex.secondary}}ff
+ringcolor={{hex.border}}ff
+ringvercolor={{hex.primary}}ff
 ringwrongcolor={{hex.error}}ff
 insidevercolor=00000000
 insidewrongcolor=00000000
@@ -27,58 +26,51 @@ timecolor={{hex.text}}ff
 greetercolor={{hex.muted}}ff
 layoutcolor={{hex.muted}}ff
 keyhlcolor={{hex.primary}}ff
-bshlcolor={{hex.warning}}ff
-verifcolor={{hex.secondary}}ff
+bshlcolor={{hex.text}}ff
+verifcolor={{hex.text}}ff
 wrongcolor={{hex.error}}ff
 modifcolor={{hex.warning}}ff
 
-# Station sign above the line, unlock feedback below it
-time_format="%H:%M"
+time_format="%-I:%M"
 date_format="%A, %-d %B"
 locktext="Type password to unlock"
 veriftext="Checking..."
 wrongtext="Try again"
 
 # Override Betterlockscreen's fixed bottom-left layout with i3lock-color options.
-# ix:iy is where the sign meets the line; every text hangs off that point.
+# ix:iy is the ring centre; every text hangs off that point and shares its left edge. The clock sits where
+# conky/desktop.lua draws it, so locking keeps it in place.
 lockargs=(
     -n
-    --ind-pos="x+w*0.09:y+h*0.62"
-    --bar-indicator
-    --bar-orientation=horizontal
-    --bar-direction=2
-    --bar-pos="x:y+h*0.62"
-    --bar-total-width="w"
-    --bar-count=96
-    --bar-base-width=2
-    --bar-max-height=26
-    --bar-step=9
-    --bar-periodic-step=3
-    --bar-color="$ringcolor"
-    --redraw-thread
-    --time-pos="ix:iy-84"
+    --ind-pos="x+w-432:y+210"
+    --indicator
+    --radius=10
+    --ring-width=3
+    --time-pos="ix-14:iy-67"
     --time-align=1
     --time-font="{{fonts.lock_clock}}"
-    --time-size=112
-    --date-pos="ix+4:iy-40"
+    --time-size=117
+    --date-pos="ix-9:iy-37"
     --date-align=1
     --date-str="$date_format"
-    --date-color="$layoutcolor"
+    --date-color="$timecolor"
     --date-font="$font"
     --date-size=18
-    --greeter-pos="ix+4:iy+52"
+    --greeter-pos="ix+26:iy+5"
     --greeter-align=1
-    --greeter-size=14
-    --verif-pos="ix+4:iy+80"
+    --greeter-size=16
+    --verif-pos="ix+26:iy+33"
     --verif-align=1
-    --verif-size=14
-    --wrong-pos="ix+4:iy+80"
+    --verif-size=16
+    --wrong-pos="ix+26:iy+33"
     --wrong-align=1
-    --wrong-size=14
-    --modif-pos="ix+4:iy+108"
+    --wrong-size=16
+    --modif-pos="ix+26:iy+61"
     --modif-align=1
-    --layout-pos="ix+4:iy+136"
+    --modif-size=16
+    --layout-pos="ix+26:iy+89"
     --layout-align=1
+    --layout-size=16
 )
 
 # Wait for the foreground locker, preserving the existing sleep-inhibitor handoff.

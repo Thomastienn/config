@@ -8,15 +8,20 @@
 dir="~/.config/polybar/shapes/scripts/rofi"
 uptime=$(uptime -p | sed -e 's/up //g')
 
-# Five stops on the line; icons from the Material Design set.
-rofi_command="rofi -i -theme $HOME/.config/rofi/powermenu.rasi"
+# Each option is an icon above its label, so options are separated by | instead of newlines.
+rofi_command="rofi -i -sep | -eh 2 -markup-rows -theme $HOME/.config/rofi/powermenu.rasi"
 
 # Options
-shutdown="󰐥  Shutdown"
-reboot="󰜉  Restart"
-lock="󰌾  Lock"
-suspend="󰤄  Sleep"
-logout="󰍃  Logout"
+shutdown="<span size='x-large'>󰐥</span>
+Shut down"
+reboot="<span size='x-large'>󰜉</span>
+Restart"
+lock="<span size='x-large'>󰌾</span>
+Lock"
+suspend="<span size='x-large'>󰤄</span>
+Sleep"
+logout="<span size='x-large'>󰍃</span>
+Log out"
 
 # Confirmation
 confirm_exit() {
@@ -32,9 +37,9 @@ msg() {
 }
 
 # Variable passed to rofi
-options="$lock\n$suspend\n$logout\n$reboot\n$shutdown"
+options="$lock|$suspend|$logout|$reboot|$shutdown"
 
-chosen="$(echo -e "$options" | $rofi_command -p "Uptime: $uptime" -dmenu -selected-row 0)"
+chosen="$(echo -n "$options" | $rofi_command -p "Up $uptime" -dmenu -selected-row 0)"
 ans="yes"
 case $chosen in
     $shutdown)

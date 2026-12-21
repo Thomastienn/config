@@ -1,43 +1,45 @@
-# Alberta Heritage Day: Prairie sky blue and wheat gold.
+# Alberta Heritage Day: Prairie-sky wall, wheat gold.
 # Apply with: theme apply themes/alberta-heritage-day.toml
 name = "Alberta Heritage Day"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#191B1D"
-surface = "#262B30"
-text = "#ECE8E1"
-muted = "#A5AFB5"
-primary = "#9FBFDE"
-secondary = "#DBC38A"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#3F7199"
+background = "#111D27"
+surface = "#1D2B37"
+text = "#F1E8D6"
+muted = "#9FABB6"
+primary = "#E8BE5C"
+secondary = "#A9CBE2"
 warning = "#DDC28A"
 error = "#DBA0AB"
-border = "#47505B"
-separator = "#5B6A79"
-selection = "#313E49"
+border = "#3C4C5A"
+separator = "#5A6B7A"
+selection = "#2F4557"
 urgent_background = "#342939"
-pane_border = "#2E333A"
-gradient_start = "#242D38"
-gradient_end = "#242C34"
+pane_border = "#22303B"
+gradient_start = "#1B2D3C"
+gradient_end = "#172632"
 menu_text = "#FFFFFF"
-panel_separator = "#59646F"
-shade1 = "#222529"
-shade3 = "#2C3137"
-shade4 = "#2F353D"
-shade5 = "#343D49"
-shade6 = "#39424E"
-shade7 = "#3E4853"
+panel_separator = "#576571"
+shade1 = "#18242F"
+shade3 = "#22303B"
+shade4 = "#263643"
+shade5 = "#2B3B49"
+shade6 = "#31404E"
+shade7 = "#364653"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Blue"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#191B1D", "#D87384", "#9DBA6C", "#DEC492",
-  "#87B2BD", "#9082B7", "#87B2BD", "#ECE8E1",
-  "#47505B", "#E18897", "#A5C769", "#E9CB91",
+  "#111D27", "#D87384", "#9DBA6C", "#DEC492",
+  "#87B2BD", "#9082B7", "#87B2BD", "#F1E8D6",
+  "#687683", "#E18897", "#A5C769", "#E9CB91",
   "#86C1D2", "#A492D1", "#86C1D2", "#F6F0E8",
 ]
 bat = "Monokai Extended"

@@ -1,43 +1,45 @@
-# New Year: Midnight blue, champagne gold, ice blue.
+# New Year: Midnight wall, champagne gold, ice blue.
 # Apply with: theme apply themes/new-year.toml
 name = "Midnight New Year"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#191A1D"
-surface = "#272B30"
-text = "#EEE8DC"
-muted = "#B1ADA2"
-primary = "#D9C48B"
-secondary = "#9BC1DD"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#2F4777"
+background = "#151C28"
+surface = "#222938"
+text = "#F1E8D6"
+muted = "#A2AAB7"
+primary = "#E3BC5E"
+secondary = "#A9C7DB"
 warning = "#DAC38B"
 error = "#DFA2A4"
-border = "#524F42"
-separator = "#6D6855"
-selection = "#323D4C"
+border = "#414B5C"
+separator = "#5F697B"
+selection = "#374259"
 urgent_background = "#352838"
-pane_border = "#2F3438"
-gradient_start = "#272D32"
-gradient_end = "#252C36"
+pane_border = "#262E3C"
+gradient_start = "#222B3E"
+gradient_end = "#1C2433"
 menu_text = "#FFFFFF"
-panel_separator = "#676355"
-shade1 = "#222529"
-shade3 = "#2B3137"
-shade4 = "#30363B"
-shade5 = "#393D40"
-shade6 = "#3E4242"
-shade7 = "#454745"
+panel_separator = "#5B6473"
+shade1 = "#1C2330"
+shade3 = "#262E3C"
+shade4 = "#2C3444"
+shade5 = "#31394A"
+shade6 = "#363F4F"
+shade7 = "#3B4455"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Blue"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#191A1D", "#DE7072", "#96BC7B", "#E4C283",
-  "#7FB3CA", "#9981A8", "#7FB3CA", "#EEE8DC",
-  "#524F42", "#E78685", "#9CC876", "#F0CA82",
+  "#151C28", "#DE7072", "#96BC7B", "#E4C283",
+  "#7FB3CA", "#9981A8", "#7FB3CA", "#F1E8D6",
+  "#6C7584", "#E78685", "#9CC876", "#F0CA82",
   "#7DC2DF", "#AC91C2", "#7DC2DF", "#F6F0E8",
 ]
 bat = "Monokai Extended"

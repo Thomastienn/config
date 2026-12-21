@@ -1,43 +1,45 @@
-# Mid Autumn: Moonlit navy, lantern amber, peach.
+# Mid Autumn: Moonlit navy wall, lantern amber, peach.
 # Apply with: theme apply themes/mid-autumn.toml
 name = "Mid Autumn Lanterns"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#191A1D"
-surface = "#282A30"
-text = "#EEE8DC"
-muted = "#B2ACA2"
-primary = "#DFC18A"
-secondary = "#E5AB96"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#304671"
+background = "#151C28"
+surface = "#222938"
+text = "#F1E8D6"
+muted = "#A2AAB7"
+primary = "#EDB04A"
+secondary = "#E79A78"
 warning = "#DFC18A"
 error = "#DEA2A5"
-border = "#564D45"
-separator = "#726655"
-selection = "#393A4C"
+border = "#414B5C"
+separator = "#5F697B"
+selection = "#374259"
 urgent_background = "#352837"
-pane_border = "#31323A"
-gradient_start = "#2A2B37"
-gradient_end = "#2A2A35"
+pane_border = "#262E3C"
+gradient_start = "#222B3E"
+gradient_end = "#1C2433"
 menu_text = "#FFFFFF"
-panel_separator = "#6A6255"
-shade1 = "#232429"
-shade3 = "#2E3037"
-shade4 = "#33343D"
-shade5 = "#3B3B46"
-shade6 = "#414048"
-shade7 = "#47454A"
+panel_separator = "#5B6473"
+shade1 = "#1C2330"
+shade3 = "#262E3C"
+shade4 = "#2C3444"
+shade5 = "#31394A"
+shade6 = "#363F4F"
+shade7 = "#3B4455"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Orange"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#191A1D", "#DF7073", "#A2B971", "#E5C283",
-  "#8BB1C2", "#9880AA", "#8BB1C2", "#EEE8DC",
-  "#564D45", "#E88586", "#A8C66D", "#F1C982",
+  "#151C28", "#DF7073", "#A2B971", "#E5C283",
+  "#8BB1C2", "#9880AA", "#8BB1C2", "#F1E8D6",
+  "#6C7584", "#E88586", "#A8C66D", "#F1C982",
   "#89C0D6", "#AC91C3", "#89C0D6", "#F6F0E8",
 ]
 bat = "Monokai Extended"

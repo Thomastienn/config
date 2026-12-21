@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "{{name}} Gradient",
+  "name": "{{name}}",
   "version": "1.0.0",
-  "description": "Dark sage, cream text, mint accents and a subtle lavender gradient matching the Cozy Mint desktop.",
+  "description": "Flat dark surfaces, cream text and mint accents matching the desktop palette.",
   "browser_specific_settings": {
     "gecko": {
       "id": "cozy-mint-gradient@thomas-config.local",
@@ -10,29 +10,24 @@
     }
   },
   "theme": {
-    "images": {
-      "additional_backgrounds": [
-        { "linear-gradient": "110deg, {{colors.gradient_start}} 0%, {{colors.background}} 55%, {{colors.gradient_end}} 100%" }
-      ]
-    },
     "colors": {
       "frame": "{{colors.background}}",
       "frame_inactive": "{{colors.background}}",
-      "toolbar": "rgba({{rgb.surface}}, 0.84)",
+      "toolbar": "{{colors.background}}",
       "toolbar_text": "{{colors.text}}",
       "tab_selected": "{{colors.surface}}",
-      "tab_text": "{{colors.primary}}",
+      "tab_text": "{{colors.text}}",
       "tab_background_text": "{{colors.muted}}",
       "tab_line": "{{colors.primary}}",
-      "tab_loading": "{{colors.secondary}}",
-      "icons": "{{colors.primary}}",
-      "icons_attention": "{{colors.secondary}}",
+      "tab_loading": "{{colors.primary}}",
+      "icons": "{{colors.muted}}",
+      "icons_attention": "{{colors.warning}}",
       "toolbar_field": "{{colors.background}}",
       "toolbar_field_text": "{{colors.text}}",
       "toolbar_field_border": "{{colors.border}}",
       "toolbar_field_focus": "{{colors.surface}}",
       "toolbar_field_text_focus": "{{colors.text}}",
-      "toolbar_field_border_focus": "{{colors.secondary}}",
+      "toolbar_field_border_focus": "{{colors.primary}}",
       "toolbar_field_highlight": "{{colors.border}}",
       "toolbar_field_highlight_text": "{{colors.text}}",
       "toolbar_top_separator": "{{colors.border}}",
@@ -54,10 +49,6 @@
       "sidebar_highlight_text": "{{colors.text}}"
     },
     "properties": {
-      "additional_backgrounds_alignment": ["right top"],
-      "additional_backgrounds_tiling": ["no-repeat"],
-      "additional_backgrounds_size": ["100% 100%"],
-      "backgrounds_area": "top_toolbars",
       "color_scheme": "{{mode}}",
       "content_color_scheme": "{{mode}}"
     }

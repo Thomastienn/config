@@ -1,43 +1,45 @@
-# St Patrick Day: Shamrock green and gold.
+# St Patrick Day: Shamrock wall, gold.
 # Apply with: theme apply themes/st-patrick-day.toml
 name = "St Patrick Day Shamrock"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#181B1A"
-surface = "#262C28"
-text = "#EAE9DC"
-muted = "#A8B0A6"
-primary = "#A7CCAE"
-secondary = "#DAC38B"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#2C6646"
+background = "#111F17"
+surface = "#1D2E24"
+text = "#F1E8D6"
+muted = "#9FADA4"
+primary = "#E2BC5A"
+secondary = "#9CCF9F"
 warning = "#DDC28A"
 error = "#DEA1A7"
-border = "#46534A"
-separator = "#5B6D60"
-selection = "#314133"
+border = "#3D5044"
+separator = "#5B6F62"
+selection = "#2F4939"
 urgent_background = "#312C2B"
-pane_border = "#2D3530"
-gradient_start = "#223029"
-gradient_end = "#242E26"
+pane_border = "#223228"
+gradient_start = "#1B3124"
+gradient_end = "#17291E"
 menu_text = "#FFFFFF"
-panel_separator = "#59675D"
-shade1 = "#212624"
-shade3 = "#2A322E"
-shade4 = "#2E3733"
-shade5 = "#324139"
-shade6 = "#37463D"
-shade7 = "#3C4B42"
+panel_separator = "#58685D"
+shade1 = "#18271E"
+shade3 = "#223228"
+shade4 = "#27392E"
+shade5 = "#2C3E33"
+shade6 = "#314438"
+shade7 = "#36493D"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#181B1A", "#D8757B", "#9EBA6C", "#DDC687",
-  "#87B2BD", "#8F83AF", "#87B2BD", "#EAE9DC",
-  "#46534A", "#E08A8D", "#A5C768", "#E9CC88",
+  "#111F17", "#D8757B", "#9EBA6C", "#DDC687",
+  "#87B2BD", "#8F83AF", "#87B2BD", "#F1E8D6",
+  "#69796E", "#E08A8D", "#A5C768", "#E9CC88",
   "#86C1D2", "#A394C9", "#86C1D2", "#F6F0E8",
 ]
 bat = "Monokai Extended"

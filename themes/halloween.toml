@@ -1,43 +1,45 @@
-# Halloween: Pumpkin orange and violet.
+# Halloween: Pumpkin wall, candle orange, violet.
 # Apply with: theme apply themes/halloween.toml
 name = "Harvest Halloween"
 mode = "dark"
-wallpaper = "wallpapers/hoppers.png"
+wallpaper = "wallpapers/gecko.png"
 
 [colors]
-background = "#1C1A1C"
-surface = "#2D292E"
-text = "#F0E7DC"
-muted = "#B4ACA3"
-primary = "#E4B78C"
-secondary = "#C3ADD3"
+# The painted wall behind the gecko; every dark tone below is mixed from it.
+wall = "#B05A28"
+background = "#261811"
+surface = "#35251D"
+text = "#F1E8D6"
+muted = "#B5A69E"
+primary = "#EBA040"
+secondary = "#B79AC8"
 warning = "#E0C08B"
 error = "#DFA2A5"
-border = "#5A4C45"
-separator = "#766458"
-selection = "#433746"
+border = "#59463C"
+separator = "#79645A"
+selection = "#553C2F"
 urgent_background = "#3A272F"
-pane_border = "#3A3031"
-gradient_start = "#37282B"
-gradient_end = "#302832"
+pane_border = "#3A2A21"
+gradient_start = "#3A261B"
+gradient_end = "#311F17"
 menu_text = "#FFFFFF"
-panel_separator = "#6D6057"
-shade1 = "#282326"
-shade3 = "#362D30"
-shade4 = "#3C3233"
-shade5 = "#483838"
-shade6 = "#4D3D3C"
-shade7 = "#524240"
+panel_separator = "#705F57"
+shade1 = "#2D1F18"
+shade3 = "#3A2A21"
+shade4 = "#422F26"
+shade5 = "#47342B"
+shade6 = "#4C3A30"
+shade7 = "#523F35"
 
 [fonts]
-ui = "ComicShannsMono Nerd Font"
+ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
 terminal = "ComicShannsMonoNerdFont"
 terminal_size = 12.0
 gtk2 = "Sans 10"
-gtk3 = "ComicShannsMono Nerd Font 10"
+gtk3 = "Lato 10"
 lock = "Lato"
-lock_clock = "Lato Light"
+lock_clock = "Lato Black"
 
 [desktop]
 gtk2 = "Mint-Y-Dark-Orange"
@@ -50,9 +52,9 @@ wm = "Mint-Y"
 
 [terminal]
 ansi = [
-  "#1C1A1C", "#E16E71", "#9FB97D", "#E7C184",
-  "#87B0CD", "#9C7FA9", "#87B0CD", "#F0E7DC",
-  "#5A4C45", "#EA8485", "#A5C679", "#F4C883",
+  "#261811", "#E16E71", "#9FB97D", "#E7C184",
+  "#87B0CD", "#9C7FA9", "#87B0CD", "#F1E8D6",
+  "#827068", "#EA8485", "#A5C679", "#F4C883",
   "#86BFE3", "#AF90C1", "#86BFE3", "#F6F0E8",
 ]
 bat = "Monokai Extended"

@@ -1,0 +1,60 @@
+local function output(command)
+    local pipe = io.popen(command .. ' 2>/dev/null')
+    local text = pipe and pipe:read('*a') or ''
+    if pipe then pipe:close() end
+    return text
+end
+
+-- shortcut: Conky aligns to its first head; set xinerama_head when the primary monitor is not that one.
+local monitors = output('xrandr --current')
+local width, height = monitors:match('primary (%d+)x(%d+)')
+if not width then width, height = monitors:match(' connected (%d+)x(%d+)') end
+-- Conky multiplies sizes by Xft.dpi/96; dividing it out keeps the column in place at any zoom.
+local zoom = (tonumber(output('xrdb -query'):match('Xft%.dpi:%s*([%d.]+)')) or 96) / 96
+-- A unit is one pixel of a 1920x1080 screen; desktop.lua draws in the same units.
+local unit = math.min((tonumber(width) or 1920) / 1920, (tonumber(height) or 1080) / 1080)
+local function size(units) return math.floor(units * unit / zoom + 0.5) end
+
+conky.config = {
+    -- A column down the right edge, below Polybar, whose 52 px do not follow the screen size.
+    alignment = 'top_right',
+    gap_x = 0,
+    gap_y = math.floor(52 / zoom + 0.5),
+    minimum_width = size(552),
+    maximum_width = size(552),
+    minimum_height = size(1028),
+    border_inner_margin = 0,
+    border_outer_margin = 0,
+    border_width = 0,
+
+    own_window = true,
+    own_window_class = 'Conky',
+    own_window_type = 'override',
+    own_window_transparent = false,
+    own_window_argb_visual = true,
+    own_window_argb_value = 0,
+    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+
+    background = false,
+    double_buffer = true,
+    use_xft = true,
+    font = '{{fonts.ui}}:size=9',
+    default_color = '{{hex.text}}',
+    lua_load = os.getenv('HOME') .. '/thomas_config/conky/desktop.lua',
+    lua_draw_hook_post = 'draw_desktop',
+    use_spacer = 'none',
+    extra_newline = false,
+    text_buffer_size = 4096,
+    update_interval = 2,
+    cpu_avg_samples = 2,
+    no_buffers = true,
+    draw_borders = false,
+    draw_graph_borders = false,
+    draw_outline = false,
+    draw_shades = false,
+}
+
+-- desktop.lua draws everything; the text only feeds it readings. Threads keep slow ones out of the drawing loop.
+-- The empty conditions make Conky sample CPU and memory before the first draw, which would otherwise show 0%.
+conky.text = [[${if_match ${cpu cpu0} < 0}${endif}${if_match ${memperc} < 0}${endif}\
+${texecpi 60 python3 $HOME/thomas_config/conky/weather.py}${texecpi 5 /usr/bin/python3 $HOME/thomas_config/conky/telemetry.py}]]

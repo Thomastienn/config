@@ -6,17 +6,17 @@ source "$HOME/thomas_config/theme.sh"
 engine=$(ibus engine 2>/dev/null) || engine=""
 
 if [[ -z "$engine" ]]; then
-    echo " --"
+    echo "%{F${THEME_MUTED}}--%{F-}"
     setsid -f "$(dirname "$0")/retry-hook.sh" keyboard ibus engine >/dev/null 2>&1
     exit 0
 fi
 
 case $engine in
     Unikey)
-        echo "%{F${THEME_SECONDARY}}VI%{F-}"
+        echo "VI"
         ;;
     *us*)
-        echo "US"
+        echo "%{F${THEME_MUTED}}US%{F-}"
         ;;
     *)
         echo "${engine##*:}"

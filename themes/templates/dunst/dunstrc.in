@@ -1,4 +1,4 @@
-# Cozy Mint notifications: quiet cards, clear titles, compact system controls.
+# Lengths are scaled by Xft.dpi / 96: 1.25 on the main display, so offset 18 is the 22px margin.
 [global]
     monitor = 0
     follow = none
@@ -6,7 +6,7 @@
     width = 360
     height = (0, 240)
     origin = top-right
-    offset = (24, 58)
+    offset = (18, 48)
     scale = 0
     notification_limit = 3
 
@@ -14,21 +14,21 @@
     progress_bar_height = 6
     progress_bar_frame_width = 0
     progress_bar_min_width = 200
-    progress_bar_max_width = 324
+    progress_bar_max_width = 334
     progress_bar_corner_radius = 3
 
     icon_position = left
-    min_icon_size = 32
-    max_icon_size = 32
+    min_icon_size = 26
+    max_icon_size = 26
     enable_recursive_icon_lookup = true
     icon_theme = {{desktop.icons}}, Adwaita
-    default_icon = dialog-information
+    default_icon = {{icons_root}}/symbolic/status/dialog-information-symbolic.svg
     icon_corner_radius = 0
 
-    font = {{fonts.ui}} 10
+    font = {{fonts.ui}} 11
     line_height = 3
     markup = full
-    format = "<b><span size='large'>%s</span></b>\n<span alpha='85%%'>%b</span>\n<span size='small' alpha='80%%'>%a</span>"
+    format = "<b>%s</b>\n<span alpha='85%%'>%b</span>\n<span size='small' alpha='80%%'>%a</span>"
     alignment = left
     vertical_alignment = center
     show_age_threshold = 60
@@ -41,13 +41,13 @@
     separator_height = 0
     padding = 16
     horizontal_padding = 18
-    text_icon_padding = 14
+    text_icon_padding = 13
     frame_width = 1
-    gap_size = 12
+    gap_size = 10
     separator_color = frame
     sort = yes
     transparency = 0
-    corner_radius = 14
+    corner_radius = 18
 
     sticky_history = yes
     history_length = 30
@@ -69,25 +69,26 @@
     per_monitor_dpi = false
 
 [urgency_low]
-    background = "{{colors.background}}D9"
+    background = "{{colors.background}}"
     foreground = "{{colors.muted}}"
     frame_color = "{{colors.border}}"
     highlight = "{{colors.primary}}"
     timeout = 4
 
 [urgency_normal]
-    background = "{{colors.background}}D9"
+    background = "{{colors.background}}"
     foreground = "{{colors.text}}"
-    frame_color = "{{colors.secondary}}"
+    frame_color = "{{colors.border}}"
     highlight = "{{colors.primary}}"
     timeout = 6
 
 [urgency_critical]
     override_pause_level = 60
-    background = "{{colors.urgent_background}}E6"
+    background = "{{colors.background}}"
     foreground = "{{colors.text}}"
     frame_color = "{{colors.error}}"
     highlight = "{{colors.error}}"
+    default_icon = {{icons_root}}/symbolic/status/dialog-warning-symbolic.svg
     timeout = 0
 
 [command-results]
@@ -110,14 +111,14 @@
 [volume-up]
     appname = "volume"
     summary = "Volume Up"
-    format = "<b>Volume</b>  <span foreground='{{colors.primary}}'>%n%%</span>"
+    format = "<b>Volume</b>  %n%%"
     default_icon = {{icons_root}}/48x48/status/notification-audio-volume-high.svg
     timeout = 2
 
 [volume-down]
     appname = "volume"
     summary = "Volume Down"
-    format = "<b>Volume</b>  <span foreground='{{colors.primary}}'>%n%%</span>"
+    format = "<b>Volume</b>  %n%%"
     default_icon = {{icons_root}}/48x48/status/notification-audio-volume-low.svg
     timeout = 2
 
@@ -133,24 +134,21 @@
     summary = "Muted"
     format = "<b>Volume muted</b>"
     foreground = "{{colors.muted}}"
-    frame_color = "{{colors.border}}"
     default_icon = {{icons_root}}/48x48/status/notification-audio-volume-muted.svg
     timeout = 2
 
 [brightness-up]
     appname = "brightness"
     summary = "Brightness Up"
-    format = "<b>Brightness</b>  <span foreground='{{colors.secondary}}'>%n%%</span>"
+    format = "<b>Brightness</b>  %n%%"
     default_icon = {{icons_root}}/48x48/status/notification-display-brightness-high.svg
-    highlight = "{{colors.secondary}}"
     timeout = 2
 
 [brightness-down]
     appname = "brightness"
     summary = "Brightness Down"
-    format = "<b>Brightness</b>  <span foreground='{{colors.secondary}}'>%n%%</span>"
+    format = "<b>Brightness</b>  %n%%"
     default_icon = {{icons_root}}/48x48/status/notification-display-brightness-low.svg
-    highlight = "{{colors.secondary}}"
     timeout = 2
 
 [mic-unmuted]
@@ -165,7 +163,6 @@
     summary = "*Muted*"
     format = "<b>Microphone muted</b>"
     foreground = "{{colors.muted}}"
-    frame_color = "{{colors.border}}"
     default_icon = {{icons_root}}/48x48/status/microphone-sensitivity-muted.svg
     timeout = 2
 
@@ -188,7 +185,7 @@
 [battery]
     appname = "*attery*"
     urgency = critical
-    background = "{{colors.urgent_background}}E6"
+    background = "{{colors.background}}"
     foreground = "{{colors.text}}"
     frame_color = "{{colors.error}}"
     default_icon = {{icons_root}}/48x48/status/notification-battery-low.svg
@@ -216,17 +213,14 @@
 
 [claude-code]
     appname = "Claude Code"
-    format = "<b><span foreground='#D97757'>✻ Claude</span>  <span alpha='70%%'>%s</span></b>\n<span alpha='85%%'>%b</span>"
-    frame_color = "#D97757"
-    highlight = "#D97757"
+    format = "<b><span foreground='{{colors.primary}}'>✻</span> Claude  <span alpha='70%%'>%s</span></b>\n<span alpha='85%%'>%b</span>"
     timeout = 5
 
 # Claude is blocked on a permission or question: stay until dismissed.
 [claude-code-needs-you]
     appname = "Claude Code"
     msg_urgency = critical
-    format = "<b><span foreground='#D97757'>✻ Claude needs you</span>  <span alpha='70%%'>%s</span></b>\n<span alpha='85%%'>%b</span>"
-    background = "{{colors.urgent_background}}E6"
+    format = "<b><span foreground='{{colors.error}}'>✻</span> Claude needs you  <span alpha='70%%'>%s</span></b>\n<span alpha='85%%'>%b</span>"
     timeout = 0
 
 [brave]
