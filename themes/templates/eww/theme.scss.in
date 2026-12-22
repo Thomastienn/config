@@ -1,3 +1,4 @@
+$wall: {{colors.wall}};
 $bg: {{colors.background}};
 $surface: {{colors.surface}};
 $surface-hi: {{colors.shade4}};
@@ -5,6 +6,7 @@ $border: {{colors.border}};
 $fg: {{colors.text}};
 $dim: {{colors.muted}};
 $mint: {{colors.primary}};
+$rose: {{colors.secondary}};
 $ink: {{colors.background}};
 $amber: {{colors.warning}};
 $theme-font: "{{fonts.ui}}";

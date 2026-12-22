@@ -1,6 +1,6 @@
 @import "theme.scss";
 
-// Neutral surfaces; primary marks what is on, amber marks modes that bend normal behaviour.
+// Dark cards on the painted wall; primary marks what is on, amber marks modes that bend normal behaviour.
 $radius: 12px;
 $ease: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -14,15 +14,22 @@ $ease: cubic-bezier(0.16, 1, 0.3, 1);
 .icon { font-family: $icon-font; font-size: 20px; }
 
 .qs-panel {
-  background-color: $bg;
-  border: 1px solid $border;
+  background-color: $wall;
+  // The panel has the colour of the wallpaper, so this frame is its edge.
+  border: 2px solid $mint;
   // Matches corner-radius-rules in picom/picom.conf, which clips this window.
   border-radius: 18px;
-  padding: 24px;
+  padding: 11px;
 }
+.card, .tabs, .tile, .mini, .footer { background-color: $bg; border-radius: $radius; }
+.card { padding: 14px; }
 
-.clock { font-size: 28px; font-weight: bold; }
-.strong, .tile-text, .section-label, .notice-title { font-weight: bold; }
+.head { padding: 0 0 2px 10px; }
+.clock { font-size: 60px; font-weight: 900; margin: -8px 0; }
+// Text on the wall itself stays bold and large: some walls are mid-tone.
+.date { font-size: 19px; font-weight: bold; }
+.strong, .tile-text, .mini-text, .section-label, .notice-title { font-weight: bold; }
+.mini-text { font-size: 14px; }
 .detail { font-size: 14px; }
 .detail, .muted { color: $dim; }
 
@@ -40,70 +47,65 @@ button {
   &:disabled { opacity: 1; }
 }
 
+.tabs { padding: 4px; }
 .tab {
-  padding: 8px;
+  padding: 7px;
+  border-radius: 9px;
   label { color: $dim; }
-  &:hover label, &.here label { color: $fg; }
-  &.here { background-color: $surface; label { font-weight: bold; } }
+  &:hover label { color: $fg; }
+  &.here { background-color: $mint; label { color: $ink; font-weight: bold; } }
 }
 
-.media {
-  padding: 8px;
-  border-radius: $radius;
-  background-color: $surface;
+.media { padding: 10px; }
+.cover {
+  min-width: 48px;
+  min-height: 48px;
+  margin-right: 8px;
+  border-radius: 10px;
+  background-color: $surface-hi;
+  color: $dim;
+  &.lit { background-color: $rose; color: $ink; }
 }
 
-// The trough's padding takes clicks but stays unpainted, so the slim track keeps a 32px target.
+// A thick bar that carries its own icon; the fill's edge is the handle.
 scale {
-  trough {
-    min-height: 8px;
-    padding: 12px 0;
-    // The radius is measured at the padding edge: 16px less 12px padding leaves 4px on the track.
-    border-radius: #{"4px / 16px"};
-    background-color: $surface-hi;
-    background-clip: content-box;
-  }
-  highlight { border-radius: 4px; background-color: $mint; }
-  slider { min-width: 16px; min-height: 16px; margin: -4px 0; border-radius: 8px; background-color: $fg; }
+  trough { min-height: 40px; border-radius: $radius; background-color: $surface-hi; }
+  highlight { min-width: 12px; border-radius: $radius; background-color: $mint; }
   &.dim highlight { background-color: $border; }
 }
-.slider { padding: 0 16px 0 8px; }
+.icon-btn.over { label { color: $ink; } &:hover { background-color: rgba($ink, 0.2); } }
 .slider-value { font-feature-settings: "tnum"; }
 
-.tile {
-  padding: 8px 16px;
-  background-color: $surface;
-  .icon { color: $dim; }
-  &:hover { background-color: $surface-hi; }
-  &.on { background-color: $mint; }
-  &.mode { background-color: $amber; }
-  &.on:hover { background-color: mix($mint, $fg, 65%); }
-  &.mode:hover { background-color: mix($amber, $fg, 65%); }
-  &.on label, &.mode label { color: $ink; }
+.badge {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 20px;
+  background-color: $surface-hi;
+  color: $dim;
 }
+.on .badge { background-color: $mint; color: $ink; }
+.mode .badge { background-color: $amber; color: $ink; }
+
+.tile { padding: 10px 12px; }
+.mini { padding: 12px 4px 10px; .badge { margin-bottom: 6px; } }
+.tile:hover, .mini:hover { background-color: $surface; }
 .tile-more {
   margin-right: 8px;
   min-width: 40px;
   min-height: 40px;
   label { color: $dim; }
-  &.lit label { color: $ink; }
-  &:hover { background-color: rgba($ink, 0.34); }
-}
-
-.mini {
-  padding: 8px 16px;
-  .icon { color: $dim; }
-  &:hover { background-color: $surface; }
-  &.on .icon { color: $mint; }
-  &.mode .icon { color: $amber; }
-}
-
-.footer { padding-left: 16px; }
-.footer-btn {
-  padding: 8px 12px;
-  label { font-size: 14px; color: $dim; }
   &:hover { background-color: $surface-hi; label { color: $fg; } }
 }
+
+.footer { padding: 4px 4px 4px 14px; }
+.gpu { font-size: 14px; }
+.footer-btn {
+  padding: 8px 14px;
+  label { font-size: 14px; }
+  &:hover { background-color: $surface-hi; }
+}
+.ask { padding: 2px 0 2px 10px; label { font-size: 19px; } .icon-btn label { color: $fg; font-size: 20px; } }
+.head .icon-btn { background-color: $bg; label { color: $fg; } &:hover { background-color: $surface-hi; } }
 
 // Audio, History and Allowed apps pages.
 .device {
@@ -121,15 +123,19 @@ scale {
 // Clean mode (scripts/clean-mode.sh): flat and neutral for screen sharing; tiles also drop their icons.
 .qs-panel.clean {
   background-color: $ink;
+  border: 1px solid $border;
   border-radius: 0;
+  padding: 12px;
+  .clock { font-size: 28px; font-weight: bold; margin: 0; }
+  .tile, .mini, .card, .tabs, .footer { background-color: $surface; }
+  .tab.here { background-color: $border; label { color: $fg; } }
   &, * { font-family: "DejaVu Sans Mono"; }
   * { border-radius: 0; transition: none; }
-  .tile.on, .tile.mode, scale highlight { background-color: $border; }
-  .tile label, .tile-more label, .device.selected label { color: $fg; }
+  .tile.on, .tile.mode, .mini.on, .mini.mode, scale highlight { background-color: $border; }
+  .tile label, .mini label, .tile-more label, .icon-btn label, .device.selected label { color: $fg; }
 }
 
 button:focus, scale:focus { outline: 2px solid $fg; outline-offset: -2px; -gtk-outline-radius: $radius; }
-.tile.on:focus, .tile.mode:focus { outline-color: $ink; outline-offset: -4px; }
 button:disabled { opacity: 0.5; }
 scrollbar { padding-left: 4px; }
 scrollbar slider { background-color: $border; border-radius: 4px; min-width: 4px; min-height: 20px; }

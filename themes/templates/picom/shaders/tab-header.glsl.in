@@ -7,8 +7,7 @@ vec4 default_post_processing(vec4 color);
 const float WIDTH = 2.0;
 const float RADIUS = 12.0;
 const vec3 FOCUSED = vec3({{float.primary}}) / 255.0;
-const vec3 IDLE = vec3({{float.pane_border}}) / 255.0;
-const vec3 ACTIVE_TAB = vec3({{float.surface}}) / 255.0;
+const vec3 IDLE = vec3({{float.separator}}) / 255.0;
 
 bool focused(vec3 color) {
     return all(lessThan(abs(color - FOCUSED), vec3(0.01)));
@@ -16,12 +15,7 @@ bool focused(vec3 color) {
 
 vec4 window_shader() {
     vec2 size = vec2(textureSize(tex, 0));
-    vec4 color = texelFetch(tex, ivec2(texcoord), 0);
-    // i3 outlines the focused title to mark it for this shader; the tab itself stays flat.
-    if (focused(color.rgb)) {
-        color.rgb = ACTIVE_TAB;
-    }
-    color = default_post_processing(color);
+    vec4 color = default_post_processing(texelFetch(tex, ivec2(texcoord), 0));
     vec2 edge = vec2(min(texcoord.x, size.x - texcoord.x), texcoord.y);
     float distance = length(max(vec2(RADIUS) - edge, vec2(0.0))) - RADIUS;
     float band = clamp(distance + WIDTH + 0.5, 0.0, 1.0);

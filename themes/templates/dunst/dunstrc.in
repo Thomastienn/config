@@ -18,8 +18,8 @@
     progress_bar_corner_radius = 3
 
     icon_position = left
-    min_icon_size = 26
-    max_icon_size = 26
+    min_icon_size = 40
+    max_icon_size = 40
     enable_recursive_icon_lookup = true
     icon_theme = {{desktop.icons}}, Adwaita
     default_icon = {{icons_root}}/symbolic/status/dialog-information-symbolic.svg
@@ -42,7 +42,7 @@
     padding = 16
     horizontal_padding = 18
     text_icon_padding = 13
-    frame_width = 1
+    frame_width = 2
     gap_size = 10
     separator_color = frame
     sort = yes
@@ -71,20 +71,20 @@
 [urgency_low]
     background = "{{colors.background}}"
     foreground = "{{colors.muted}}"
-    frame_color = "{{colors.border}}"
+    frame_color = "{{colors.primary}}"
     highlight = "{{colors.primary}}"
     timeout = 4
 
 [urgency_normal]
     background = "{{colors.background}}"
     foreground = "{{colors.text}}"
-    frame_color = "{{colors.border}}"
+    frame_color = "{{colors.primary}}"
     highlight = "{{colors.primary}}"
     timeout = 6
 
 [urgency_critical]
     override_pause_level = 60
-    background = "{{colors.background}}"
+    background = "{{colors.urgent_background}}"
     foreground = "{{colors.text}}"
     frame_color = "{{colors.error}}"
     highlight = "{{colors.error}}"
@@ -185,7 +185,7 @@
 [battery]
     appname = "*attery*"
     urgency = critical
-    background = "{{colors.background}}"
+    background = "{{colors.urgent_background}}"
     foreground = "{{colors.text}}"
     frame_color = "{{colors.error}}"
     default_icon = {{icons_root}}/48x48/status/notification-battery-low.svg

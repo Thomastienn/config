@@ -94,6 +94,7 @@ bind r source-file ~/.tmux.conf \; display-message "Config reloaded!"
 %hidden edge="{{colors.separator}}"
 %hidden surface="{{colors.surface}}"
 %hidden idle="{{colors.pane_border}}"
+%hidden pill="{{colors.shade5}}"
 
 # ----------------------------------------------------------------
 # STATUS BAR
@@ -104,16 +105,18 @@ set -g status-style "bg=default,fg=$text"
 set -g status-left-length 100
 set -g status-right-length 100
 
+# Pills, as in Polybar: U+E0B6 and U+E0B4 are the rounded ends.
 # Left: the session (amber while prefix is held), then the ssh target of an ssh'd pane.
-set -g status-left "#{?client_prefix,#[fg=$mode],#[fg=$text]}#[bold]#S#[nobold]  #(ps -t #{pane_tty} -o command= 2>/dev/null | awk '\$1 ~ \"(^|/)ssh\$\" {print \"#[fg=$dim]ssh \" (\$2 == \"--\" ? \$3 : \$2); exit}')"
+set -g status-left "#{?client_prefix,#[fg=$mode],#[fg=$pill]}\uE0B6#{?client_prefix,#[bg=$mode]#[fg=$ink],#[bg=$pill]#[fg=$text]}#[bold]#S#[nobold]#[bg=default]#{?client_prefix,#[fg=$mode],#[fg=$pill]}\uE0B4 #(ps -t #{pane_tty} -o command= 2>/dev/null | awk '\$1 ~ \"(^|/)ssh\$\" {print \"#[fg=$pill]\uE0B6#[bg=$pill]#[fg=$dim]ssh \" (\$2 == \"--\" ? \$3 : \$2) \"#[bg=default]#[fg=$pill]\uE0B4 \"; exit}')"
 
 # Right: the active modes. System status lives in Polybar and Conky; Git state in the shell prompt.
-set -g status-right "#[fg=$mode]#{?pane_synchronized,sync,}#{?pane_in_mode,  #{s/-mode//:pane_mode},}"
+set -g status-right "#[fg=$mode]#{?pane_synchronized,\uE0B6#[reverse]#[bold]sync#[noreverse]#[nobold]\uE0B4,}#{?pane_in_mode, \uE0B6#[reverse]#[bold]#{s/-mode//:pane_mode}#[noreverse]#[nobold]\uE0B4,}"
 
+# All windows share one pill, and the current one is a primary pill inside it.
 # A bell turns a window red, activity brightens it.
-setw -g window-status-current-format "#[fg=$accent]#I #[fg=$text,bold]#W#{?window_zoomed_flag, #[fg=$mode]\U000F0293,}#[default]"
-setw -g window-status-format "#{?window_bell_flag,#[fg=$alert],#{?window_activity_flag,#[fg=$text],#[fg=$dim]}}#I #W#{?window_zoomed_flag, #[fg=$mode]\U000F0293,}#[default]"
-setw -g window-status-separator "    "
+setw -g window-status-current-format "#{?window_start_flag,,#[bg=$pill]}#[fg=$accent]\uE0B6#[bg=$accent]#[fg=$ink]#[bold]#I #W#{?window_zoomed_flag, \U000F0293,}#[nobold]#[fg=$accent]#{?window_end_flag,#[bg=default],#[bg=$pill]}\uE0B4#[default]"
+setw -g window-status-format "#{?window_start_flag,#[fg=$pill]\uE0B6#[bg=$pill],#[bg=$pill] }#{?window_bell_flag,#[fg=$alert],#{?window_activity_flag,#[fg=$text],#[fg=$dim]}}#I #W#{?window_zoomed_flag, #[fg=$mode]\U000F0293,}#{?window_end_flag,#[bg=default]#[fg=$pill]\uE0B4, }#[default]"
+setw -g window-status-separator ""
 # The formats above colour bells and activity themselves.
 setw -g window-status-activity-style default
 setw -g window-status-bell-style default
@@ -128,8 +131,9 @@ set -g automatic-rename-format '#{=/15/…:#{?#{==:#{pane_current_command},bash}
 # The active pane has the primary colour, amber in a mode, red while input is synchronised.
 set -g pane-border-lines single
 set -g pane-border-indicators colour
-set -g pane-border-style "fg=$idle"
-set -g pane-active-border-style "#{?pane_in_mode,fg=$mode,#{?pane_synchronized,fg=$alert,fg=$accent}}"
+set -g pane-border-style "fg=$edge"
+# The extra # keeps tmux from reading colours like #F0C95A as its #F and #D aliases.
+set -g pane-active-border-style "#{?pane_in_mode,fg=#$mode,#{?pane_synchronized,fg=#$alert,fg=#$accent}}"
 set -g pane-border-status off
 set -g display-panes-colour "$edge"
 set -g display-panes-active-colour "$accent"
@@ -137,13 +141,13 @@ set -g display-panes-active-colour "$accent"
 # ----------------------------------------------------------------
 # MESSAGES, MENUS AND POPUPS
 # ----------------------------------------------------------------
-set -g message-style "bg=$surface,fg=$text"
-set -g message-command-style "bg=$surface,fg=$mode"
+set -g message-style "bg=$pill,fg=$text"
+set -g message-command-style "bg=$pill,fg=$mode"
 set -g menu-style "fg=$text"
-set -g menu-selected-style "bg=$surface,fg=$text,bold"
-set -g menu-border-style "fg=$edge"
+set -g menu-selected-style "bg=$accent,fg=$ink,bold"
+set -g menu-border-style "fg=$accent"
 set -g menu-border-lines rounded
-set -g popup-border-style "fg=$edge"
+set -g popup-border-style "fg=$accent"
 set -g popup-border-lines rounded
 
 # ----------------------------------------------------------------
@@ -170,6 +174,12 @@ if-shell '[ -e "${XDG_STATE_HOME:-$HOME/.local/state}/thomas-config/clean-mode" 
     setw -g window-status-separator ""
     setw -g window-status-format " #I #W "
     setw -g window-status-current-format "#[bold] #I #W #[default]"
+    set -g pane-border-style "fg=$idle"
+    set -g message-style "bg=$surface,fg=$text"
+    set -g message-command-style "bg=$surface,fg=$mode"
+    set -g menu-selected-style "bg=$surface,fg=$text,bold"
+    set -g menu-border-style "fg=$edge"
+    set -g popup-border-style "fg=$edge"
 }
 
 # ----------------------------------------------------------------

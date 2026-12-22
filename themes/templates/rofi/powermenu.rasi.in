@@ -3,19 +3,24 @@
 
 mainbox {
     children: [ "inputbar", "listview" ];
-    spacing: 8px;
 }
 
+/* The title sits on the wall, not in a search field. */
 inputbar {
     children: [ "entry", "prompt" ];
+    padding: 6px 10px 4px;
+    background-color: transparent;
 }
 
 entry {
+    font: "{{fonts.ui}} Black 22";
     placeholder: "Power";
+    placeholder-color: @fg;
 }
 
 prompt {
-    font: "{{fonts.ui}} 11";
+    font: "{{fonts.ui}} Bold 12";
+    text-color: @fg;
 }
 
 listview {
@@ -24,6 +29,7 @@ listview {
     fixed-columns: true;
     fixed-height: false;
     spacing: 8px;
+    padding: 8px;
 }
 
 element {

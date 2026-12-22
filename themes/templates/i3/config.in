@@ -60,7 +60,7 @@ exec --no-startup-id ibus-daemon -drx
 # ================================================================
 set $bg-color            {{colors.surface}}
 set $inactive-bg-color   {{colors.background}}
-set $inactive-border-color {{colors.pane_border}}
+set $inactive-border-color {{colors.separator}}
 set $text-color          {{colors.text}}
 set $inactive-text-color {{colors.muted}}
 set $urgent-bg-color     {{colors.urgent_background}}
@@ -68,14 +68,15 @@ set $urgent-color        {{colors.error}}
 # Side where the next window opens. i3 also paints it on every lone window, so it stays quiet.
 set $indicator-color     {{colors.muted}}
 set $focus-border-color  {{colors.primary}}
+set $open-tab-color      {{colors.border}}
 
-# The tab-header shader finds the focused tab by its $focus-border-color title border
-# and hides that outline; keep every other title border equal to its background.
+# The focused tab is a $focus-border-color block, which the tab-header shader also looks for;
+# the open tab of an unfocused container is a grey one.
 # Window colors         border              background          text                 indicator           child_border
-client.focused          $focus-border-color $bg-color           $text-color          $indicator-color    $focus-border-color
-client.focused_tab_title $focus-border-color $bg-color          $text-color
-client.unfocused        $inactive-bg-color  $inactive-bg-color  $inactive-text-color $inactive-bg-color  $inactive-border-color
-client.focused_inactive $bg-color           $bg-color           $text-color          $inactive-bg-color  $inactive-border-color
+client.focused          $focus-border-color $focus-border-color $inactive-bg-color   $indicator-color    $focus-border-color
+client.focused_tab_title $focus-border-color $focus-border-color $inactive-bg-color
+client.unfocused        $inactive-bg-color  $inactive-bg-color  $inactive-text-color $inactive-border-color $inactive-border-color
+client.focused_inactive $open-tab-color     $open-tab-color     $text-color          $inactive-border-color $inactive-border-color
 client.urgent           $urgent-bg-color    $urgent-bg-color    $text-color          $urgent-color       $urgent-color
 
 # ================================================================

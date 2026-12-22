@@ -244,11 +244,16 @@ A gecko in front of a painted wall, with solid dark cards on top: no gradients, 
 glass. Each preset has its own wall colour. Lato for the interface and ComicShannsMono in the terminal. The primary colour marks what is current, amber marks a mode that
 changes normal behaviour, and red marks an error.
 
-- **Windows:** thin frames with rounded corners; the focused one has the primary colour. In
-  tabbed containers the active tab is a lighter block.
+- **Windows:** thin frames with rounded corners, grey when idle and primary when focused. In
+  tabbed containers the active tab is a primary block, or a grey one while the focus is elsewhere.
 - **Desktop:** a large clock and one column of cards on the right. See [`conky/README.md`](../conky/README.md).
-- **tmux:** the session name is on the left (amber while the prefix is held), windows are
-  in the middle, and copy mode or synchronised panes show an amber word on the right.
+- **Panels:** Quick Settings, Rofi and the power menu are pieces of the wall with dark cards
+  on them. The wallpaper has the same colour, so a primary frame marks their edge;
+  notifications have it too, red when critical. Text directly on the wall is bold or large,
+  because some walls are mid-tone.
+- **tmux:** pills, as in Polybar. The session is on the left (amber while the prefix is held),
+  the windows share one pill in the middle with the current one in primary, and copy mode or
+  synchronised panes show an amber pill on the right.
 - **Prompt:** `folder  branch  virtualenv`, then `❯`. While the folder stays the same,
   scrollback keeps only `❯ command`; remove `prompt_ps1_transient` from `blerc` to keep
   every full prompt.

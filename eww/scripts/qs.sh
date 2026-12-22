@@ -30,7 +30,7 @@ panel_height() {
     screen_height=$(timeout -k 1s 2s xrandr --current 2>/dev/null | awk '/^Screen / { for (i=1; i<=NF; i++) if ($i == "current") { gsub(/,/, "", $(i+3)); print $(i+3); exit } }')
     if [[ $screen_height =~ ^[0-9]+$ ]] && ((screen_height < height)); then height=$screen_height; fi
     height=$((height - 104))
-    ((height > ${1:-720})) && height=${1:-720}
+    ((height > ${1:-786})) && height=${1:-786}
     printf '%spx\n' "$height"
 }
 
