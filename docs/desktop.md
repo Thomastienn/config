@@ -136,6 +136,23 @@ nothing. `theme check` exits nonzero while generated output differs.
 `wallpaper.png` in the theme state folder; an opaque picture covers the wall. The
 presets mix their dark tones from the wall, so change both together.
 
+The optional `[gecko]` table dresses it: `skin` is the color of its lit side
+(without it the gecko keeps its natural green) and `wears` lists pictures from
+`wallpapers/gecko/`, drawn in that order:
+
+```toml
+[gecko]
+skin = "#B4DB5E"
+wears = ["witch-hat"]
+```
+
+The accessories are Blender models in `wallpapers/gecko/accessories.py`. Edit or add
+one there, then render it by name:
+
+```sh
+flatpak run org.blender.Blender -b --factory-startup -P wallpapers/gecko/accessories.py -- witch-hat
+```
+
 The preset controls colors, wallpaper, fonts, GTK themes, icons, cursors, and
 existing bat/Taskwarrior skin names. Claude Code's theme and status line follow
 it too. The optional `colors.accent` sets Claude's second accent (permission,

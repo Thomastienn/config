@@ -31,6 +31,10 @@ shade5 = "#48342D"
 shade6 = "#4D3932"
 shade7 = "#533E38"
 
+[gecko]
+skin = "#EFA078"
+wears = ["scarf", "straw-hat"]
+
 [fonts]
 ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"

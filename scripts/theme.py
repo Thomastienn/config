@@ -24,6 +24,7 @@ import tomllib
 REPO = Path(__file__).resolve().parents[1]
 THEMES = REPO / "themes"
 SELECTOR = THEMES / "active"
+GECKO = REPO / "wallpapers/gecko"
 COLOR_KEYS = {
     "wall", "background", "surface", "text", "muted", "primary", "secondary", "warning", "error",
     "border", "separator", "selection", "urgent_background", "pane_border", "gradient_start",
@@ -40,13 +41,21 @@ def state():
 
 
 def wallpaper(data):
-    """Paint the preset's wall behind its picture; an unchanged pair is not painted again. Returns its fingerprint."""
-    source, target, marker = REPO / data["wallpaper"], state() / "wallpaper.png", state() / "wallpaper.sha256"
-    fingerprint = hashlib.sha256(source.read_bytes() + data["colors"]["wall"].encode()).hexdigest()
+    """Paint the preset's gecko on its wall; an unchanged picture is not painted again. Returns its fingerprint."""
+    gecko, target, marker = data.get("gecko", {}), state() / "wallpaper.png", state() / "wallpaper.sha256"
+    source, layers, tint = REPO / data["wallpaper"], [], []
+    if gecko:
+        # The eyes keep their own colors above the tinted skin.
+        layers = [GECKO / f"{name}.png" for name in ["eyes", *gecko.get("wears", [])]]
+    if "skin" in gecko:
+        tint = ["(", "+clone", "-channel", "RGB", "-colorspace", "Gray", "-colorspace", "sRGB", "-level", "15%,88%",
+                "+level-colors", f"#231A3C,{gecko['skin']}", "+channel", ")", "-define", "compose:args=86", "-compose", "blend", "-composite"]
+    paint = ["convert", "-background", data["colors"]["wall"], "(", source, *tint, ")", "-compose", "over", *layers, "-flatten"]
+    fingerprint = hashlib.sha256(b"".join(file.read_bytes() for file in [source, *layers]) + repr(paint).encode()).hexdigest()
     if target.is_file() and marker.is_file() and marker.read_text() == fingerprint:
         return fingerprint
     painted = target.with_name(".wallpaper.png")
-    if command(["convert", source, "-background", data["colors"]["wall"], "-flatten", painted], timeout=60):
+    if command([*paint, painted], timeout=60):
         painted.replace(target)
         atomic(marker, fingerprint.encode())
     return fingerprint
@@ -73,7 +82,8 @@ def load(file=None):
 
 def validate(data):
     expected = {"name", "mode", "wallpaper", "colors", "fonts", "desktop", "terminal"}
-    if set(data) != expected or data["mode"] not in ("dark", "light"):
+    # gecko is optional: its skin color and the accessories it wears.
+    if set(data) - {"gecko"} != expected or data["mode"] not in ("dark", "light"):
         raise ValueError("Preset needs name, mode (dark/light), wallpaper, colors, fonts, desktop, terminal")
     for section, keys in [("colors", COLOR_KEYS), ("fonts", FONT_KEYS), ("desktop", DESKTOP_KEYS),
                           ("terminal", {"ansi", "bat", "taskwarrior"})]:
@@ -107,6 +117,15 @@ def validate(data):
             or Path(wallpaper).is_absolute() or not (REPO / wallpaper).resolve().is_relative_to(REPO)
             or not (REPO / wallpaper).is_file()):
         raise ValueError("wallpaper must name an existing image inside this repository")
+    gecko = data.get("gecko", {})
+    if not isinstance(gecko, dict) or not set(gecko) <= {"skin", "wears"}:
+        raise ValueError("gecko accepts only skin and wears")
+    if "skin" in gecko and (not isinstance(gecko["skin"], str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", gecko["skin"])):
+        raise ValueError(f"gecko.skin: expected #RRGGBB color, got {gecko['skin']!r}")
+    wears = gecko.get("wears", [])
+    if not isinstance(wears, list) or not all(isinstance(name, str) and re.fullmatch(r"[a-z-]+", name)
+                                              and (GECKO / f"{name}.png").is_file() for name in wears):
+        raise ValueError("gecko.wears must list pictures from wallpapers/gecko/, for example [\"santa-hat\"]")
 
 
 def gsettings(data):

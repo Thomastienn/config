@@ -32,6 +32,9 @@ shade7 = "#374554"
 # Optional second accent (Claude Code labels); defaults to secondary.
 accent = "#8CC7BE"
 
+[gecko]
+wears = ["scarf"]
+
 [fonts]
 ui = "Lato"
 proportional = "ComicShannsMono Nerd Font Propo"
